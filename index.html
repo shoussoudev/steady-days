@@ -6,8 +6,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<script src="shim.js?v=20261121105838"></script>
-<script type="module" src="boot.js?v=20261121105838"></script>
+<script src="shim.js?v=20261122132409"></script>
+<script type="module" src="boot.js?v=20261122132409"></script>
 <style>
 #sd-gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:var(--bg,#EEF1EA)}
 #sd-gate[hidden]{display:none}
@@ -174,6 +174,9 @@ button.hwd{font:inherit;font-size:.76rem;color:inherit;background:none;cursor:po
 .linkbtn::after,.subnav button::after,.favbtn::after,.starbtn::after,.maybebtn::after,.chip::after,.btn.sm::after,.hwarr::after,.x::after,.plink::after{content:"";position:absolute;inset:-7px -3px}
 .starbtn,.maybebtn{min-width:36px;min-height:34px;padding:6px 9px}.subnav button{min-height:36px}.chip{min-height:34px}.favbtn{min-width:36px;min-height:36px}
 .btn.sm{min-height:34px}.linkbtn{min-height:30px}
+.qtext{font-family:var(--f-serif,Georgia,serif);font-size:1.05rem;line-height:1.45;margin:4px 0;white-space:pre-line}blockquote.qtext{border-left:3px solid var(--line);padding-left:12px}
+.qitem{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left}.qlist .qtext{font-size:.98rem;margin:0}.qform{display:flex;flex-direction:column;gap:8px;margin-top:6px}.qform textarea{width:100%;font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;resize:vertical}
+.qrow{display:flex;gap:8px}.qrow input{flex:1;min-width:0}.qempty{padding:0 4px}
 .wease{display:flex;gap:8px;align-items:center;margin-top:2px}
 .hwstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:6px 0}.hwd{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 0;border-radius:10px;border:1px solid var(--line);font-size:.72rem}
 .hwd b{font-weight:600;color:var(--muted)}.hwd i{font-style:normal;font-size:.95rem}.hwd.now{border-color:var(--accent,currentColor);box-shadow:0 0 0 1px var(--accent,currentColor) inset}.hwd.done{background:var(--soft,rgba(127,127,127,.12))}.hwd.rest{opacity:.65}.hwd.miss i{opacity:.4}
@@ -553,9 +556,9 @@ body.has-undo .toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 const STANDALONE=!!window.__sdStandalone;
 const TABS=[["today","Today"],["tasks","Tasks"],["journal","Journal"],["vision","Plan"],["lists","Lists"],["learn","Learn"]];
 /* each merged tab has a small switch at the top */
-const SUBS={tasks:[["todo","To-do"],["projects","Projects"]],journal:[["days","Days"],["week","Week"],["checkins","Check-ins"],["cooking","Cooking"],["dreams","Dreams"]],vision:[["year","This year"],["long","Long term"],["bucket","Bucket list"],["trips","Trips"],["dates","Dates"]],lists:[["lists","Lists"],["notes","Notes"],["wishlist","Wishlist"],["backlog","Shelf"],["apps","Apps"],["spending","Spending"]],learn:[["pointers","Pointers"],["japanese","Japanese"],["reminders","Reminders"]]};
+const SUBS={tasks:[["todo","To-do"],["projects","Projects"]],journal:[["days","Days"],["week","Week"],["checkins","Check-ins"],["cooking","Cooking"],["dreams","Dreams"]],vision:[["year","This year"],["long","Long term"],["bucket","Bucket list"],["trips","Trips"],["dates","Dates"]],lists:[["lists","Lists"],["notes","Notes"],["quotes","Quotes"],["wishlist","Wishlist"],["backlog","Shelf"],["apps","Apps"],["spending","Spending"]],learn:[["pointers","Pointers"],["japanese","Japanese"],["reminders","Reminders"]]};
 /* old tab names still work (saved tab, links, buttons) */
-const ROUTE={notes:["lists","notes"],trips:["vision","trips"],dates:["vision","dates"],apps:["lists","apps"],vision:["vision"],bucket:["vision","bucket"],dreams:["journal","dreams"],today:["today"],tasks:["tasks"],journal:["journal"],lists:["lists"],learn:["learn"],todo:["tasks","todo"],projects:["tasks","projects"],habits:["journal","checkins"],cooked:["journal","cooking"],purchases:["lists","spending"],wishlist:["lists","wishlist"],backlog:["lists","backlog"],reminders:["learn","reminders"],days:["journal","days"],week:["journal","week"],spending:["lists","spending"],pointers:["learn","pointers"],japanese:["learn","japanese"],checkins:["journal","checkins"],cooking:["journal","cooking"]};
+const ROUTE={notes:["lists","notes"],quotes:["lists","quotes"],trips:["vision","trips"],dates:["vision","dates"],apps:["lists","apps"],vision:["vision"],bucket:["vision","bucket"],dreams:["journal","dreams"],today:["today"],tasks:["tasks"],journal:["journal"],lists:["lists"],learn:["learn"],todo:["tasks","todo"],projects:["tasks","projects"],habits:["journal","checkins"],cooked:["journal","cooking"],purchases:["lists","spending"],wishlist:["lists","wishlist"],backlog:["lists","backlog"],reminders:["learn","reminders"],days:["journal","days"],week:["journal","week"],spending:["lists","spending"],pointers:["learn","pointers"],japanese:["learn","japanese"],checkins:["journal","checkins"],cooking:["journal","cooking"]};
 /* Pointers are paraphrased in plain words; source names the passage they draw on */
 const THEMES=[["tao","Taoism"],["stoic","Stoicism"],["focus","Focus"],["waste","Waste less"]];
 const POINTERS={
@@ -953,6 +956,31 @@ function pnoteBlock(t,where){
   return n?`<button type="button" class="pnote shown" data-act="pnoteopen" data-k="${esc(key)}" aria-label="Edit note"><span class="eyebrow">My note</span><span>${esc(n)}</span></button>`
     :`<div><button type="button" class="linkbtn subtle" data-act="pnoteopen" data-k="${esc(key)}">+ Add a note</button></div>`;
 }
+/* ---------- Quotes: lines from books and songs you want to keep; one comes back on Today ---------- */
+const qItems=()=>S.quotes.items||[];
+const QK={book:["📖","Book"],song:["🎵","Song"],other:["💬","Other"]};
+/* "text — Author, Title" or "text - Title by Author": pull the source off the end of a pasted quote */
+function qParse(raw){let t=String(raw||"").trim(),by="",from="";
+  const m=/^([\s\S]+?)\s+[—–-]{1,2}\s*([^—–\n]{2,80})$/.exec(t);
+  if(m&&!/[.!?]\s*$/.test(m[2])){t=m[1].trim();const src=m[2].trim();const b=/^(.+?)\s+by\s+(.+)$/i.exec(src),c=/^(.+?),\s*(.+)$/.exec(src);
+    if(b){from=b[1];by=b[2]}else if(c){by=c[1];from=c[2]}else by=src}
+  t=t.replace(/^[«“"'‘„]+\s*|\s*[»”"'’]+$/g,"").trim();return {text:t,by:by.trim(),from:from.replace(/^[«“"']+|[»”"']+$/g,"").trim()}}
+function qSrc(x){return [x.by,x.from?`<i>${esc(x.from)}</i>`:""].filter(Boolean).map(v=>v.startsWith("<i>")?v:esc(v)).join(", ")}
+function quoteOfDay(){const L=qItems();if(!L.length)return null;const pool=[...L,...L.filter(x=>x.fav)];
+  const r=seeded(dayNum(today())*13+7);const order=pool.map((x,i)=>[r(),x]).sort((a,b)=>a[0]-b[0]).map(z=>z[1]);
+  return order[((S.qShift||0)%order.length+order.length)%order.length]}
+function qForm(x){const k=x?x.kind||"book":S.qKind||"book";
+  return `<form class="qform" data-form="${x?"qedit":"qadd"}" ${x?`data-id="${x.id}"`:""}>
+    <textarea id="${x?"qe":"qa"}-text" rows="3" placeholder="Paste or type the line, e.g. “Not all those who wander are lost.” — Tolkien, The Lord of the Rings" aria-label="Quote">${x?esc(x.text):""}</textarea>
+    <div class="seg" role="group" aria-label="From a">${Object.entries(QK).map(([v,[e,l]])=>`<button type="button" data-act="qkind" data-k="${v}" ${x?`data-id="${x.id}"`:""} aria-pressed="${k===v}">${e} ${l}</button>`).join("")}</div>
+    <div class="qrow"><input type="text" id="${x?"qe":"qa"}-from" value="${x?esc(x.from||""):""}" placeholder="${k==="song"?"Song":k==="book"?"Book":"From"} (optional)" aria-label="Title"><input type="text" id="${x?"qe":"qa"}-by" value="${x?esc(x.by||""):""}" placeholder="${k==="song"?"Artist":"Author"} (optional)" aria-label="Author or artist"></div>
+    <div class="btnrow"><button class="btn">${x?"Save":"Save quote"}</button>${x?`<button type="button" class="linkbtn subtle" data-act="qeditclose">Cancel</button><button type="button" class="linkbtn subtle danger" data-act="qdel" data-id="${x.id}">${S.qDel===x.id?"Tap again to delete":"Delete"}</button>`:S.qQuick?`<button type="button" class="linkbtn subtle" data-act="qquick">Cancel</button>`:""}</div></form>`}
+function quoteToday(){if(isPastView())return "";const q=quoteOfDay();
+  if(S.qQuick)return `<section class="block card quote"><div class="head"><span class="eyebrow">Save a quote</span></div>${qForm(null)}</section>`;
+  if(!q)return `<section class="block quote qempty"><button type="button" class="linkbtn subtle" data-act="qquick">💬 Save a line from a book or song you love</button></section>`;
+  return `<section class="block card quote"><div class="head"><span class="eyebrow">${QK[q.kind||"book"][0]} From your quotes</span><span class="topmeta"><button type="button" class="favbtn" data-act="qfav" data-id="${q.id}" aria-pressed="${!!q.fav}" aria-label="${q.fav?"Unfavourite":"Favourite: shows up more often"}">${q.fav?"♥":"♡"}</button></span></div>
+    <blockquote class="qtext">${esc(q.text)}</blockquote>${qSrc(q)?`<span class="src">${qSrc(q)}</span>`:""}
+    <div class="pfoot">${qItems().length>1?`<button class="linkbtn" data-act="qnext">Another</button>`:"<span></span>"}<span><button class="linkbtn subtle" data-act="qquick">+ Save one</button> <button class="linkbtn subtle" data-go="quotes">All ${qItems().length}</button></span></div></section>`}
 function pointerCard(p,withNav){
   const rem=withNav?reminderOfDay():null;
   /* on Today it starts small: just the line; tap to see "try today", notes and another */
@@ -1694,7 +1722,7 @@ V.today=()=>{
   if(past)return `<div class="pastnote"><span>Filling in <b>${fmtDay(vd,{weekday:"long",day:"numeric",month:"long"})}</b></span><button type="button" class="btn ghost sm" data-act="viewday" data-d="${today()}">Back to today</button></div>
   <span class="grp">Notice</span>${moodCard(d,true)}${checkinCard()}${ateCard()}
   <span class="grp">Reflect</span>${reflectCard(d,true)}${footerExtras()}`;
-  const R={pointer:()=>pointerCard(pointerOfDay(),true),vision:visionToday,"g-do":()=>`<span class="grp">Do</span>`,tasks:todayTasks,routines:()=>"",workout:workoutCard,study:studyToday,jpread:jpReadCard,
+  const R={pointer:()=>pointerCard(pointerOfDay(),true),quote:quoteToday,vision:visionToday,"g-do":()=>`<span class="grp">Do</span>`,tasks:todayTasks,routines:()=>"",workout:workoutCard,study:studyToday,jpread:jpReadCard,
     "g-notice":()=>`<span class="grp">Notice</span>`,"g-feel":()=>`<span class="grp">Feel</span>`,mood:()=>moodCard(d,false),checkin:checkinCard,weigh:weighCard,ate:ateCard,wishcheck:wishCheckCard,
     "g-reflect":()=>`<span class="grp">Reflect</span>`,dream:dreamToday,trip:tripToday,groc:grocToday,dates:datesToday,apps:appsToday,media:mediaToday,reflect:()=>reflectCard(d,false),extras:footerExtras};
   const parts=todayOrder().filter(k=>!(S.settings.todayHidden||[]).includes(k)).map(k=>[k,R[k]()]);
@@ -1703,7 +1731,7 @@ V.today=()=>{
   return recapPromptCard()+shown.map(x=>x[1]).join("\n");
 };
 /* Today's blocks, in your order (Settings → Arrange Today). New blocks appear in their default place. */
-const TODAY_BLOCKS=[["pointer","Today's pointer"],["vision","Vision tile"],["trip","Trip countdown"],["g-do","“Do” heading"],["routines","Routines (Japanese, daily sport…)"],["tasks","Top 3 and today's tasks"],["workout","Heartwood workout"],["g-feel","“Feel” heading"],["dream","Morning dream note (until noon)"],["mood","Mood"],["g-notice","“Notice” heading"],["checkin","Check-in (exercise, water, fruit)"],["weigh","Weekly weigh-in"],["ate","What I ate"],["dates","Birthdays & dates"],["apps","Pinned apps"],["groc","Groceries"],["media","Monthly photo check"],["wishcheck","Wishlist “still want it?”"],["study","Japanese: WaniKani & Bunpro"],["jpread","Japanese reading"],["g-reflect","“Reflect” heading"],["reflect","Reflection and gratitude"],["extras","Links, project progress, past days"]];
+const TODAY_BLOCKS=[["pointer","Today's pointer"],["quote","A quote you saved"],["vision","Vision tile"],["trip","Trip countdown"],["g-do","“Do” heading"],["routines","Routines (Japanese, daily sport…)"],["tasks","Top 3 and today's tasks"],["workout","Heartwood workout"],["g-feel","“Feel” heading"],["dream","Morning dream note (until noon)"],["mood","Mood"],["g-notice","“Notice” heading"],["checkin","Check-in (exercise, water, fruit)"],["weigh","Weekly weigh-in"],["ate","What I ate"],["dates","Birthdays & dates"],["apps","Pinned apps"],["groc","Groceries"],["media","Monthly photo check"],["wishcheck","Wishlist “still want it?”"],["study","Japanese: WaniKani & Bunpro"],["jpread","Japanese reading"],["g-reflect","“Reflect” heading"],["reflect","Reflection and gratitude"],["extras","Links, project progress, past days"]];
 function todayOrder(){
   const def=TODAY_BLOCKS.map(x=>x[0]);const mine=(S.settings.todayOrder||[]).filter(k=>def.includes(k));
   /* older saved orders: the Feel section (dream + mood) takes Notice's old spot, Notice moves below mood */
@@ -2287,7 +2315,7 @@ V.cooked=()=>{
 const ageDays=t=>t&&t.created?dayNum(today())-dayNum(key(new Date(t.created))):null;
 const norm=x=>String(x||"").replace(/\[([^\]]*)\]\([^)]*\)/g,"$1").trim().toLowerCase();
 const plainTitle=t=>String(t||"").replace(/\[([^\]]*)\]\([^)]*\)/g,"$1").trim();
-S.study={};S.jpdeep={items:[]};S.media={items:[]};S.dates={items:[]};S.apps={items:[]};S.wish={items:[],imported:false};S.backlog={items:[]};S.vision={items:[]};S.visionimg={items:[]};S.bucket={items:[]};S.dreams={items:[]};S.longterm={items:[]};S.groceries={items:[]};S.trips={items:[]};S.notes={items:[]};
+S.study={};S.jpdeep={items:[]};S.media={items:[]};S.dates={items:[]};S.apps={items:[]};S.quotes={items:[]};S.wish={items:[],imported:false};S.backlog={items:[]};S.vision={items:[]};S.visionimg={items:[]};S.bucket={items:[]};S.dreams={items:[]};S.longterm={items:[]};S.groceries={items:[]};S.trips={items:[]};S.notes={items:[]};
 S.docReady={};S.docQ={};
 function editDoc(id,fn,{silent=false}={}){
   if(S.live&&!S.docReady[id]){const d=JSON.parse(JSON.stringify(S[id]));fn(d);S[id]=d;(S.docQ[id]=S.docQ[id]||[]).push(fn);if(!silent)render(true);return}
@@ -2638,7 +2666,7 @@ async function exportData(){
   const tt=!STANDALONE&&S.tt&&S.tt.projects&&S.tt.projects.length?{projects:S.tt.projects.map(p=>({id:p.id,name:p.name})),lists:Object.fromEntries(Object.entries(S.tt.lists||{}).map(([k,L])=>[k,(L.tasks||[]).map(t=>({id:t.id,title:t.title,content:t.content,due:t.due,priority:t.priority,parentId:t.parentId,created:t.created}))]))}:null;
   const out={app:"Steady Days",format:1,exportedAt:new Date().toISOString(),timezone:TZ,
     settings:byId.settings?strip(byId.settings):S.settings,wishlist:byId.wish?strip(byId.wish):S.wish,backlog:byId.backlog?strip(byId.backlog):S.backlog,
-    days:days.map(d=>{const {id,...r}=d;return r}),tasks:tasksDump,vision:byId.vision?strip(byId.vision):(S.vision.items.length?S.vision:null),visionimg:byId.visionimg?strip(byId.visionimg):null,notes:byId.notes?strip(byId.notes):(nItems().length?S.notes:null),groceries:byId.groceries?strip(byId.groceries):(gItems().length?S.groceries:null),trips:byId.trips?strip(byId.trips):(trItems().length?S.trips:null),longterm:byId.longterm?strip(byId.longterm):(pItems().length?S.longterm:null),archives:Object.fromEntries(docs.filter(d=>d.kind==="varchive").map(d=>[d.id,strip(d)])),bucket:byId.bucket?strip(byId.bucket):(bItems().length?S.bucket:null),dreams:byId.dreams?strip(byId.dreams):((S.dreams.items||[]).length?S.dreams:null),ticktickSnapshot:tt};
+    days:days.map(d=>{const {id,...r}=d;return r}),tasks:tasksDump,vision:byId.vision?strip(byId.vision):(S.vision.items.length?S.vision:null),visionimg:byId.visionimg?strip(byId.visionimg):null,notes:byId.notes?strip(byId.notes):(nItems().length?S.notes:null),groceries:byId.groceries?strip(byId.groceries):(gItems().length?S.groceries:null),quotes:byId.quotes?strip(byId.quotes):(qItems().length?S.quotes:null),trips:byId.trips?strip(byId.trips):(trItems().length?S.trips:null),longterm:byId.longterm?strip(byId.longterm):(pItems().length?S.longterm:null),archives:Object.fromEntries(docs.filter(d=>d.kind==="varchive").map(d=>[d.id,strip(d)])),bucket:byId.bucket?strip(byId.bucket):(bItems().length?S.bucket:null),dreams:byId.dreams?strip(byId.dreams):((S.dreams.items||[]).length?S.dreams:null),ticktickSnapshot:tt};
   try{await DL.save({filename:`steady-days-${today()}.json`,data:new Blob([JSON.stringify(out,null,2)],{type:"application/json"})});toast("Saved. Keep it somewhere safe.");editSettings(st=>{st.lastBackup=today()},{silent:true})}
   catch(e){if(e&&e.code==="declined")return;toast(e&&e.code==="rate_limited"?"A save is already open":"Couldn't save the file here.")}
 }
@@ -2690,6 +2718,7 @@ async function runImport(){
   if(j.wishlist)steps.push(["wishlist",()=>col.doc("wish").set({...j.wishlist,kind:"wish"})]);
   if(j.backlog)steps.push(["backlog",()=>col.doc("backlog").set({...j.backlog,kind:"backlog"})]);
   if(j.notes)steps.push(["notes",()=>col.doc("notes").set({...j.notes,kind:"notes"})]);
+  if(j.quotes)steps.push(["quotes",()=>col.doc("quotes").set({...j.quotes,kind:"quotes"})]);
   if(j.groceries)steps.push(["groceries",()=>col.doc("groceries").set({...j.groceries,kind:"groceries"})]);
   if(j.trips)steps.push(["trips",()=>col.doc("trips").set({...j.trips,kind:"trips"})]);
   if(j.longterm)steps.push(["long-term vision",()=>col.doc("longterm").set({...j.longterm,kind:"longterm"})]);
@@ -3588,6 +3617,14 @@ function noteSheet(n){
     <div class="wfoot"><button type="button" class="linkbtn subtle" data-act="ndel" data-id="${n.id}">${S.nDel===n.id?"Tap again to delete":"Delete"}</button><span class="muted small">Saved as you type · ${fmtDay(n.updated||today(),{day:"numeric",month:"short"})}</span><button type="button" class="btn ghost sm" data-act="nclose">Done</button></div>
   </div></div>`;
 }
+V.quotes=()=>{const all=qItems(),f=S.qFilter||"all",q=(S.qQuery||"").toLowerCase();
+  const list=all.filter(x=>(f==="all"||(f==="fav"?x.fav:(x.kind||"book")===f))&&(!q||[x.text,x.by,x.from].join(" ").toLowerCase().includes(q))).slice().reverse();
+  const kinds=Object.keys(QK).filter(k=>all.some(x=>(x.kind||"book")===k));
+  return `${recentBox(u=>u.kind==="doc"&&u.doc==="quotes")}<section class="block card"><div class="head"><h2>Quotes</h2><span class="mono muted">${all.length}</span></div>
+    <p class="muted small" style="margin:0">Lines from books and songs you want to keep. One comes back on Today each day; ♥ favourites come back more often.</p>${qForm(null)}</section>
+  ${all.length?`<section class="block card">${all.length>6?`<input type="search" id="q-q" data-act="qq" value="${esc(S.qQuery||"")}" placeholder="Search quotes, authors, songs" aria-label="Search quotes">`:""}
+    <div class="chips"><button class="chip" data-act="qfilter" data-f="all" aria-pressed="${f==="all"}">All</button>${kinds.length>1?kinds.map(k=>`<button class="chip" data-act="qfilter" data-f="${k}" aria-pressed="${f===k}">${QK[k][0]} ${QK[k][1]}s</button>`).join(""):""}${all.some(x=>x.fav)?`<button class="chip" data-act="qfilter" data-f="fav" aria-pressed="${f==="fav"}">♥ Favourites</button>`:""}</div>
+    <ul class="list qlist">${list.map(x=>S.qEdit===x.id?`<li>${qForm(x)}</li>`:`<li><button type="button" class="etext grow qitem" data-act="qopen" data-id="${x.id}"><span class="qtext">${esc(x.text)}</span>${qSrc(x)?`<span class="src">${QK[x.kind||"book"][0]} ${qSrc(x)}</span>`:""}</button><button type="button" class="favbtn" data-act="qfav" data-id="${x.id}" aria-pressed="${!!x.fav}" aria-label="${x.fav?"Unfavourite":"Favourite"}">${x.fav?"♥":"♡"}</button></li>`).join("")||`<li class="muted small">Nothing matches.</li>`}</ul></section>`:""}`};
 V.notes=()=>{
   const all=nItems(),f=S.nFolder||"all",q=(S.nQuery||"").toLowerCase();const open=S.nOpen&&all.find(x=>x.id===S.nOpen);
   const list=all.filter(x=>(f==="all"||(x.folder||"Notes")===f)&&(!q||(x.title+" "+x.body).toLowerCase().includes(q))).sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||((a.updated||"")<(b.updated||"")?1:-1));
@@ -3706,7 +3743,7 @@ V.journal=()=>{
 S.sub={};
 function go(id){const r=ROUTE[id]||["today"];S.tab=r[0];if(r[1])S.sub[r[0]]=r[1];try{localStorage.setItem("sd-tab",r[1]?r[1]:r[0])}catch(_){}}
 const curSub=t=>{const subs=SUBS[t];if(!subs)return null;const v=S.sub[t];return subs.some(x=>x[0]===v)?v:subs[0][0]};
-const PAGES={"lists:notes":()=>V.notes(),"vision:trips":()=>V.trips(),"vision:dates":()=>V.dates(),"lists:apps":()=>V.apps(),"vision:year":()=>V.vision(),"vision:long":()=>V.longterm(),"vision:bucket":()=>V.bucket(),"journal:dreams":()=>V.dreams(),"tasks:todo":()=>V.todo(),"tasks:projects":()=>V.projects(),"journal:days":()=>V.journal(),"journal:week":()=>recapCard()+hwPlanCard()+(backupNudge()?`<section class="block card">${backupNudge()}</section>`:"")+highlightsCard(),"journal:checkins":()=>V.habits(),"journal:cooking":()=>V.cooked(),"lists:lists":()=>V.lists(),"lists:wishlist":()=>V.wishlist(),"lists:backlog":()=>V.backlog(),"lists:spending":()=>V.purchases(),"learn:pointers":()=>V.learn(),"learn:japanese":()=>V.japanese(),"learn:reminders":()=>V.reminders()};
+const PAGES={"lists:notes":()=>V.notes(),"lists:quotes":()=>V.quotes(),"vision:trips":()=>V.trips(),"vision:dates":()=>V.dates(),"lists:apps":()=>V.apps(),"vision:year":()=>V.vision(),"vision:long":()=>V.longterm(),"vision:bucket":()=>V.bucket(),"journal:dreams":()=>V.dreams(),"tasks:todo":()=>V.todo(),"tasks:projects":()=>V.projects(),"journal:days":()=>V.journal(),"journal:week":()=>recapCard()+hwPlanCard()+(backupNudge()?`<section class="block card">${backupNudge()}</section>`:"")+highlightsCard(),"journal:checkins":()=>V.habits(),"journal:cooking":()=>V.cooked(),"lists:lists":()=>V.lists(),"lists:wishlist":()=>V.wishlist(),"lists:backlog":()=>V.backlog(),"lists:spending":()=>V.purchases(),"learn:pointers":()=>V.learn(),"learn:japanese":()=>V.japanese(),"learn:reminders":()=>V.reminders()};
 /* ---------- settings: the morning reminder lives in Claude as a scheduled task; Steady Days pauses/resumes it ---------- */
 const NUDGE_TASK="trig_01WNVxsADqavGjR9DpeSyvho";const CCR="Claude Code Remote";
 S.nudge={state:"idle",enabled:null,err:null};
@@ -3997,6 +4034,17 @@ document.addEventListener("click",e=>{
   if(a==="addprojopen"){S.addProjOpen=true;render(true);return}
   if(a==="addproj"){S.addProj=b.dataset.p||null;S.addProjOpen=false;render(true);const i=document.getElementById("tttoday-new");if(i)i.focus();return}
   if(a==="runtips"){S.runTips=!S.runTips;render(true);return}
+  if(a==="qquick"){S.qQuick=!S.qQuick;render(true);if(S.qQuick)setTimeout(()=>{const t=document.getElementById("qa-text");if(t)t.focus()},0);return}
+  if(a==="qnext"){S.qShift=(S.qShift||0)+1;render(true);return}
+  if(a==="qfav"){editDoc("quotes",d=>{const x=(d.items||[]).find(y=>y.id===id);if(x)x.fav=!x.fav});return}
+  if(a==="qkind"){if(b.dataset.id)editDoc("quotes",d=>{const x=d.items.find(y=>y.id===b.dataset.id);if(x)x.kind=b.dataset.k},{silent:true});else S.qKind=b.dataset.k;
+    const keep=["text","from","by"].map(f=>{const el=document.getElementById((b.dataset.id?"qe":"qa")+"-"+f);return el?el.value:null});render(true);
+    ["text","from","by"].forEach((f,i)=>{const el=document.getElementById((b.dataset.id?"qe":"qa")+"-"+f);if(el&&keep[i]!=null)el.value=keep[i]});return}
+  if(a==="qfilter"){S.qFilter=b.dataset.f;render(true);return}
+  if(a==="qopen"){S.qEdit=id;S.qDel=null;render(true);return}
+  if(a==="qeditclose"){S.qEdit=null;render(true);return}
+  if(a==="qdel"){if(S.qDel!==id){S.qDel=id;render(true);return}const i=qItems().findIndex(x=>x.id===id);if(i<0)return;const it=qItems()[i];S.qDel=null;S.qEdit=null;
+    editDoc("quotes",d=>{d.items.splice(i,1)});pushUndo({kind:"doc",doc:"quotes",item:it,index:i,label:"Deleted a quote"});toast("Quote deleted");return}
   if(a==="ptropen"){S.ptrOpen=!S.ptrOpen;render(true);return}
   if(a==="hwease"){const n=b.dataset.n,on=hwEased(n);editSettings(st=>{const E={...(st.hwEase||{})};if(on)delete E[n];else E[n]=1;st.hwEase=E});
     toast(on?`${n}: back to the normal version`:EASIER[n]?`Easier: ${EASIER[n][0]}. Tap “Back to normal” when it feels OK`:`Fewer sets and reps for ${n}. Tap “Back to normal” when it feels OK`);return}
@@ -4156,6 +4204,7 @@ document.addEventListener("input",e=>{
   if(b.dataset.act==="claudecredit"){const val=b.value;editSettings(st=>{st.claudeCredit=val===""?null:+val},{silent:true})}
   if(b.dataset.act==="nfield"){const nid=b.dataset.id,f2=b.dataset.f,val=b.value;editDoc("notes",d=>{const x=d.items.find(y=>y.id===nid);if(x){x[f2]=f2==="folder"?(val.trim()||"Notes"):val;x.updated=today()}},{silent:true})}
   if(b.dataset.act==="nq"){S.nQuery=b.value;render(true)}
+  if(b.dataset.act==="qq"){S.qQuery=b.value;render(true)}
   if(b.dataset.act==="gfield"){const gid=b.dataset.id,f2=b.dataset.f,val=b.value;if(f2!=="name"||val.trim())editDoc("groceries",x=>{const it=x.items.find(y=>y.id===gid);if(it)it[f2]=val},{silent:true})}
   if(b.dataset.act==="trfield"){const tid=b.dataset.id,f2=b.dataset.f,val=b.value;if(f2!=="title"||val.trim())editTrip(tid,t=>{t[f2]=val},{silent:true})}
   if(b.dataset.act==="trbudgettotal"){const tid=b.dataset.id,val=b.value;editTrip(tid,t=>{t.budget={...(t.budget||{}),total:val===""?null:+val}},{silent:true})}
@@ -4295,6 +4344,13 @@ document.addEventListener("submit",e=>{
   if(f==="bladd"){const t=v("bl-new"),ty=v("bl-type")||"book";if(!t)return;clear("bl-new");editDoc("backlog",d=>{d.items.unshift({id:uid(),type:ty,title:t,status:"someday",added:today()})});toast("Added to your backlog")}
   if(f==="remind"){const tid=form.dataset.id,pid=form.dataset.pid,val=v("rem-at");if(!val)return;const at=new Date(val);if(isNaN(at)){toast("Pick a date and time");return}S.remOpen=null;if(S.backNote){S.tNoteOpen=S.backNote;S.backNote=null}
     call("update_task",{task_id:tid,task:{id:tid,projectId:pid,remindAt:at.toISOString()},client_timezone:TZ}).then(()=>{toast(`Reminder set for ${at.toLocaleString("en-GB",{weekday:"short",hour:"2-digit",minute:"2-digit"})}`);ttLoadAll()}).catch(e=>toast(ttErrToast(e)));return}
+  if(f==="qadd"||f==="qedit"){const P=f==="qadd"?"qa":"qe";const g=x=>(document.getElementById(P+"-"+x)||{}).value||"";
+    let text=g("text").trim(),from=g("from").trim(),by=g("by").trim();if(!text){toast("Add the line first");return}
+    if(!from&&!by){const r=qParse(text);text=r.text;from=r.from;by=r.by}else text=qParse(text).text||text;
+    if(f==="qadd"){const kind=S.qKind||(from&&/feat\.|lyrics/i.test(from)?"song":"book");editDoc("quotes",d=>{d.items=[...(d.items||[]),{id:uid(),text,from,by,kind,added:today()}]});
+      S.qQuick=false;S.qKind=null;toast(`Saved${by?` · ${by}`:""}. It'll come back on Today`)}
+    else{const qid=form.dataset.id;editDoc("quotes",d=>{const x=d.items.find(y=>y.id===qid);if(x)Object.assign(x,{text,from,by})});S.qEdit=null;toast("Saved")}
+    return}
   if(f==="gimport"){const el=document.getElementById("gimp");const t=el?el.value:"";if(!t.trim()){toast("Paste or type a few items first");return}if(gAddMany(t)){S.gImport=false;render(true)}return}
   if(f==="gadd"){const t=v("gadd");if(!t)return;clear("gadd");if(gSplit(t).length>1)gAddMany(t);else gAdd(t);setTimeout(()=>{const el=document.getElementById("gadd");if(el)el.focus()},0);return}
   if(f==="tradd"){const t=v("tradd");if(!t)return;clear("tradd");const id=uid();editDoc("trips",d=>{d.items=[...(d.items||[]),{id,title:t,status:"idea",place:"",emoji:S.trKind==="visit"?"🏡":"🧳",...(S.trKind==="visit"?{kind:"visit"}:{}),todos:[],pack:[],plan:[],added:today()}]});S.tripOpen=id;render(true);return}
@@ -4462,7 +4518,7 @@ async function connectDb(){
       S.settingsReady=true;render();
     },()=>{S.settingsReady=true;render()});
     col.doc("study").onSnapshot(snap=>{S.study=snap.exists?snap.data():{};render()},()=>{});
-    ["wish","backlog","vision","visionimg","bucket","dreams","longterm","groceries","trips","notes","jpdeep","media","dates","apps"].forEach(id=>col.doc(id).onSnapshot(snap=>{
+    ["wish","backlog","vision","visionimg","bucket","dreams","longterm","groceries","trips","notes","jpdeep","media","dates","apps","quotes"].forEach(id=>col.doc(id).onSnapshot(snap=>{
       /* an empty answer from the local cache isn't trusted: it may just not have synced yet */
       if(!S.docReady[id]&&snap.fromCache&&!snap.exists)return;
       if(!pending[id]&&!inflight[id]&&!debounced[id]){const d=snap.exists?snap.data():null;S[id]={...(S.docReady[id]?S[id]:{}),...(d||{}),items:(d&&d.items)||[]};
