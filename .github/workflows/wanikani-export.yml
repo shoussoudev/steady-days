@@ -1,7 +1,8 @@
 name: WaniKani export
 # Started on request (by Claude, for the Japanese lessons). Reads the WaniKani level and the
-# kanji at Guru or higher, encrypts them with the public key given as input, and keeps the
-# encrypted file for one day. Nothing readable is logged or committed; nothing changes on WaniKani.
+# kanji at Guru or higher, encrypts them with the public key given as input, and prints only the
+# encrypted result in the log (between WKEXPORT markers). Nothing readable is logged or committed;
+# nothing changes on WaniKani.
 on:
   workflow_dispatch:
     inputs:
@@ -23,8 +24,5 @@ jobs:
           WANIKANI_TOKEN: ${{ secrets.WANIKANI_TOKEN }}
           WK_PUBKEY: ${{ inputs.pubkey }}
         run: node tools/wanikani-export.mjs wanikani.enc.json
-      - uses: actions/upload-artifact@v4
-        with:
-          name: wanikani-export
-          path: wanikani.enc.json
-          retention-days: 1
+      - name: Encrypted result (only the key holder can read it)
+        run: echo "WKEXPORT:$(base64 -w0 wanikani.enc.json):WKEXPORT"
