@@ -2,7 +2,8 @@
    Runs in the "WaniKani export" GitHub Action, started on request.
    The result is never written in plain text: it is encrypted with the public key passed in
    by whoever started the run (RSA-OAEP wraps a one-time AES-256-GCM key), so only the holder
-   of the matching private key can read it. The token stays in GitHub secrets.
+   of the matching private key can read it; the workflow prints that encrypted blob in the log.
+   The token stays in GitHub secrets.
 
    Usage: WANIKANI_TOKEN=… WK_PUBKEY=<base64 SPKI DER> node tools/wanikani-export.mjs out.enc.json */
 import {writeFileSync} from "node:fs";
