@@ -1,6 +1,7 @@
 # Steady Days — what's next
 
 ## Done recently
+- Japanese course: Claude's daily lessons (Learn → Course, plus a Today card that ticks the Japanese routine). Lessons live in `web/course/*.json`; `tools/course_pages.py` builds the stand-alone lesson pages from the same files.
 - Your tree, quietly drawn (header) and Rings as the yearly story (tap the tree).
 - Longer Japanese readings with 3 questions in Japanese.
 - Dates: birthdays, anniversaries and days to remember.

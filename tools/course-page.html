@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+/* VOICE: un cahier de cours patient et net, pour 20 minutes par jour sur téléphone.
+   IDEA: le carnet de liaison japonais (連絡帳) : une page par jour, tamponnée 済 quand c'est fait.
+   PICTURE: la leçon elle-même ; en tête, les trois jours en tickets avec leur tampon.
+   COLOUR and TYPE: encre sumi, fond papier blanc, bandeau indigo aizome, vermillon du tampon. Zen Maru Gothic pour le japonais, Figtree pour le français.
+   LAYOUT: une colonne de lecture (max 760px), sections nettes, gros boutons 44px. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--paper:light-dark(#f6f5f1,#1b1e23);--ink:light-dark(#1b1b1f,#ece9e2);--mute:light-dark(#5d5f66,#a4a7ae);--line:light-dark(#e3e1da,#2c3037);--indigo:light-dark(#263f7a,#203462);--blue:light-dark(#2d4a8a,#9fb6ee);--red:light-dark(#c8352a,#ff7466);--ok:light-dark(#1f7a4d,#6fd39f);--okbg:light-dark(#e7f4ec,#16301f);--kobg:light-dark(#fbeae8,#3a1d1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+.jp,ruby,.j{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif}
+rt{font-size:.55em;color:var(--mute)}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--indigo);color:#f4f2ec;padding:28px 0 22px}
+.top h1{font-size:clamp(30px,6vw,44px);font-weight:700}
+.top h1 .j{display:block;font-size:.5em;font-weight:500;opacity:.85;margin-bottom:6px}
+.top p{margin:10px 0 0;max-width:60ch;opacity:.9}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.tk{position:relative;text-align:left;background:#fffdf8;color:#1b1b1f;border:0;border-radius:10px;padding:12px 12px 14px;min-height:92px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.tk b{display:block;font-size:13px;color:#5d5f66;font-weight:600}
+.tk span{display:block;white-space:nowrap;font-family:"Zen Maru Gothic",sans-serif;font-size:clamp(14px,4.2vw,19px);font-weight:700;margin-top:2px}
+.tk small{display:block;font-size:13px;color:#5d5f66;line-height:1.3;margin-top:2px}
+.tk[aria-current=true]{outline:3px solid #ff8a7d;outline-offset:2px}
+.stamp{position:absolute;right:8px;top:8px;width:38px;height:38px;border-radius:50%;border:2.5px solid #c8352a;color:#c8352a;font:700 18px/33px "Zen Maru Gothic",sans-serif;text-align:center;transform:rotate(-12deg);opacity:0}
+.tk.done .stamp{opacity:.9}
+.how{background:var(--paper);border-bottom:1px solid var(--line);padding:14px 0;font-size:15px;color:var(--mute)}
+.how b{color:var(--ink)}
+@media(max-width:420px){.tk small{display:none}.tk{min-height:70px}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <h1><span class="j">__JP__</span>__TITLE__</h1>
+    <p>__INTRO__</p>
+    <nav class="days" id="days" aria-label="Jours"></nav>
+  </div>
+</header>
+<div class="how"><div class="wrap"><b>Mode d'emploi.</b> Touche ▶ pour écouter chaque phrase (voix japonaise du téléphone). Fais les exercices dans l'ordre. Copie ton texte de la partie « À toi d'écrire » et envoie-le à Claude dans le projet Learning Japanese pour la correction. Quand c'est fini, tamponne la journée.</div></div>
+
+<style>
+main{padding:8px 0 64px}
+.sec{padding:28px 0 6px;border-bottom:1px solid var(--line)}
+.sec:last-child{border-bottom:0}
+.sec>h2{font-size:clamp(22px,4.4vw,28px);margin-bottom:6px}
+.sec>h2 small{display:block;font-size:14px;font-weight:600;color:var(--red);margin-bottom:6px}
+.lead{color:var(--mute);margin:4px 0 14px}
+.saveur{background:var(--paper);border-radius:12px;padding:14px 16px;margin:14px 0 6px}
+.saveur b{color:var(--blue)}
+.blk{margin:22px 0}
+.blk h3{font-size:19px;margin-bottom:6px}
+.blk p{margin:6px 0}
+.ex{list-style:none;padding:0;margin:10px 0}
+.ex li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start;padding:8px 0;border-top:1px dashed var(--line)}
+.ex .jp{font-size:20px;line-height:1.7}
+.ex .fr{color:var(--mute);font-size:15px}
+.say{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--blue);background:transparent;color:var(--blue);display:grid;place-items:center;padding:0}
+.say svg{width:16px;height:16px;margin-left:2px}
+.say:active{background:var(--blue);color:var(--bg)}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td .jp,td.jp{font-size:18px}
+.warn{border-left:4px solid var(--red);padding:4px 0 4px 12px;margin:10px 0}
+.scroll{overflow-x:auto}
+</style>
+<main class="wrap" id="day"></main>
+
+<style>
+.q{margin:16px 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px}
+.q .n{font-size:13px;color:var(--mute);font-weight:600}
+.q .qt{margin:2px 0 10px;font-size:17px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:44px;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:17px}
+.opt.good{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--red);background:var(--kobg)}
+.why{margin-top:8px;font-size:15px;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+input.t{flex:1 1 200px;font:18px "Zen Maru Gothic",sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+input.t.good{border-color:var(--ok);background:var(--okbg)}input.t.bad{border-color:var(--red);background:var(--kobg)}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.ans{margin-top:8px;font-size:18px}
+.ans[hidden]{display:none}
+textarea{width:100%;min-height:150px;font:18px/1.7 "Zen Maru Gothic",sans-serif;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.model{background:var(--paper);border-radius:10px;padding:12px 14px;margin-top:10px}
+.note{font-size:14px;color:var(--mute)}
+.score{font-weight:700;color:var(--blue)}
+</style>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
+.card{position:relative;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);min-height:104px;padding:12px 10px 10px;text-align:center}
+.card .jp{font-size:21px;line-height:1.6;display:block}
+.card .fr{display:block;font-size:14px;color:var(--mute);visibility:hidden;margin-top:4px}
+.card.on .fr{visibility:visible}
+.card .flip{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;border-radius:12px}
+.card .say{position:relative;width:36px;height:36px;margin:6px auto 0;z-index:1}
+.finish{margin:30px 0 0;padding:20px;border-radius:14px;background:var(--paper);display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.finish p{margin:0;max-width:44ch}
+.nxt{margin-top:12px;font-size:15px;color:var(--mute)}
+#voiceNote{display:none;background:var(--kobg);padding:10px 14px;border-radius:10px;margin:14px 0 0;font-size:15px}
+</style>
+
+<script>
+{
+const KEY='jp-unite'+UNIT.n+'-v1';
+let st={done:{},draft:{}};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+/* {漢字|かな} = furigana ; [texte|lecture] = lecture imposée pour la voix, sans furigana */
+const R=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>').replace(/\[([^|\]]+)\|([^\]]+)\]/g,'$1');
+const SP=s=>s.replace(/<[^>]+>/g,'').replace(/\{([^|}]+)\|([^}]+)\}/g,'$2').replace(/\[([^|\]]+)\|([^\]]+)\]/g,'$2');
+const ICON='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z" fill="currentColor"/></svg>';
+const sayBtn=t=>`<button class="say" data-say="${SP(t).replace(/"/g,'&quot;')}" aria-label="Écouter">${ICON}</button>`;
+const exList=a=>`<ul class="ex">${a.map(([j,f])=>`<li>${sayBtn(j)}<div><div class="jp">${R(j)}</div><div class="fr">${f}</div></div></li>`).join('')}</ul>`;
+
+const UNIT=/*UNIT*/null;
+const DAYS=UNIT.days;
+
+/* nombre → kana, pour l'exercice d'écoute */
+const U=['','いち','に','さん','よん','ご','ろく','なな','はち','きゅう'];
+const H={1:'ひゃく',3:'さんびゃく',6:'ろっぴゃく',8:'はっぴゃく'},S={1:'せん',3:'さんぜん',8:'はっせん'};
+const k4=n=>{let s='';const t=Math.floor(n/1000),h=Math.floor(n/100)%10,d=Math.floor(n/10)%10,u=n%10;
+ if(t)s+=S[t]||U[t]+'せん';if(h)s+=H[h]||U[h]+'ひゃく';if(d)s+=(d>1?U[d]:'')+'じゅう';if(u)s+=U[u];return s};
+const kana=n=>n>=10000?k4(Math.floor(n/10000))+'まん'+k4(n%10000):(n?k4(n):'ゼロ');
+
+let voices=[];
+const loadV=()=>{try{voices=speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang))}catch(e){}};
+try{loadV();speechSynthesis.onvoiceschanged=loadV}catch(e){}
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.85;if(voices[0])u.voice=voices[0];speechSynthesis.speak(u);
+ setTimeout(()=>{if(!voices.length)document.getElementById('voiceNote').style.display='block'},400)}catch(e){document.getElementById('voiceNote').style.display='block'}};
+
+const norm=s=>s.replace(/[\s　。．.、,!！?？「」（）()]/g,'');
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const days=document.getElementById('days'),main=document.getElementById('day');
+const drawTabs=cur=>{days.innerHTML=DAYS.map(d=>`<button class="tk${st.done[d.n]?' done':''}" data-go="${d.n}" aria-current="${d.n===cur}"><b>Jour ${d.n}</b><span>${R(d.jp)}</span><small>${d.sub}</small><i class="stamp" aria-hidden="true">済</i></button>`).join('')};
+
+const show=n=>{
+ const d=DAYS.find(x=>x.n===n)||DAYS[0];drawTabs(d.n);
+ let h=`<p id="voiceNote">Aucune voix japonaise sur cet appareil. iPhone : Réglages › Accessibilité › Contenu énoncé › Voix › Japonais. Android : Paramètres › Synthèse vocale › installer le japonais.</p>
+<section class="sec"><h2><small>Jour ${d.n} · environ 15 min</small>${R(d.jp)} : ${d.sub}</h2><p class="lead">${d.goal}</p><div class="saveur">${R(d.saveur)}</div>`;
+ h+=d.blocks.map(b=>`<div class="blk"><h3>${R(b.h)}</h3>${b.p?`<p>${R(b.p)}</p>`:''}${b.table?R(b.table):''}${b.ex?exList(b.ex):''}${b.after||''}</div>`).join('')+'</section>';
+ h+=`<section class="sec"><h2><small>Exercices</small>Choisis la bonne réponse</h2><p class="lead">Réponds, puis lis l'explication. <span class="score" id="sc"></span></p>`+
+  d.qcm.map((q,i)=>`<div class="q" data-q="${i}"><div class="n">${i+1} / ${d.qcm.length}</div><div class="qt">${R(q.q)}</div><div class="opts">${q.o.map((o,j)=>`<button class="opt jp" data-o="${j}">${R(o)}</button>`).join('')}</div><div class="why" hidden>${R(q.w)}</div></div>`).join('')+'</section>';
+ h+=`<section class="sec"><h2><small>Exercices</small>Écris la réponse</h2><p class="lead">Avec le clavier japonais. Sans clavier, touche « Voir » et compare dans ta tête.</p>`+
+  d.fill.map((f,i)=>`<div class="q" data-f="${i}"><div class="qt">${R(f.q)}</div><div class="row"><input class="t" lang="ja" autocomplete="off" aria-label="Ta réponse"><button class="btn" data-check="${i}">Vérifier</button><button class="btn ghost" data-show="${i}">Voir</button></div><div class="ans jp" hidden>${f.a[0]}</div></div>`).join('')+'</section>';
+ if(d.listen)h+=`<section class="sec"><h2><small>Écoute</small>Quel nombre entends-tu ?</h2><p class="lead">Touche ▶, écris le nombre en chiffres, vérifie. Un nouveau nombre à chaque fois.</p><div class="q"><div class="row">${sayBtn('')}<input class="t" id="lnIn" inputmode="numeric" aria-label="Nombre entendu"><button class="btn" id="lnCk">Vérifier</button><button class="btn ghost" id="lnNew">Nouveau</button></div><div class="ans" id="lnAns" hidden></div><p class="note" id="lnSc"></p></div></section>`;
+ h+=`<section class="sec"><h2><small>Traduction</small>Du français au japonais</h2><p class="lead">Dis ou écris ta phrase, puis touche « Voir une réponse ».</p>`+
+  d.trad.map(([fr,jp],i)=>`<div class="q"><div class="qt">${fr}</div><div class="row"><button class="btn ghost" data-rev="${i}">Voir une réponse</button></div><div class="ans" hidden><span class="jp">${R(jp)}</span> ${sayBtn(jp.replace(/（.*?）/g,''))}</div></div>`).join('')+'</section>';
+ h+=`<section class="sec"><h2><small>À toi d'écrire</small>Production</h2><p>${R(d.prod.p)}</p><textarea id="prod" lang="ja" aria-label="Ton texte"></textarea><div class="row"><button class="btn" id="cp">Copier pour Claude</button><button class="btn ghost" id="mdl">Voir un modèle</button><span class="note" id="cpMsg"></span></div><div class="model jp" id="mdlBox" hidden>${R(d.prod.m).replace(/\n/g,'<br>')}</div><p class="note">Ton brouillon reste enregistré sur cet appareil.</p></section>`;
+ h+=`<section class="sec"><h2><small>Vocabulaire · 5 min</small>Les mots du jour</h2><p class="lead">Lis le mot, essaie de le traduire, touche la carte pour vérifier. Écoute avec ▶.</p><div class="cards">`+
+  d.vocab.map(([j,f],i)=>`<div class="card" data-c="${i}"><button class="flip" aria-label="Retourner la carte"></button><span class="jp">${R(j)}</span><span class="fr">${f}</span>${sayBtn(j)}</div>`).join('')+
+  `</div><div class="row"><button class="btn ghost" id="allOn">Tout retourner</button></div></section>`;
+ h+=`<div class="finish"><p><b>${st.done[d.n]?'Journée tamponnée 済.':'Fini ?'}</b> ${st.done[d.n]?'Tu peux refaire les exercices quand tu veux.':'Tamponne la journée une fois la production envoyée à Claude.'}</p><button class="btn" id="stampBtn">${st.done[d.n]?'Retirer le tampon':'Tamponner 済'}</button></div>`;
+ h+=d.n<DAYS.length?`<p class="nxt">Demain : jour ${d.n+1}, ${R(DAYS[d.n].jp)}.</p>`:`<p class="nxt">Unité ${UNIT.n} terminée. Ensuite : ${UNIT.next}.</p>`;
+ main.innerHTML=h;
+ const area=document.getElementById('prod');area.value=st.draft[d.n]||'';
+ area.addEventListener('input',()=>{st.draft[d.n]=area.value;save()});
+ let good=0,seen=0;const sc=document.getElementById('sc');
+ main.onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.say!==undefined){say(b.dataset.say||curNum.k);return}
+  if(b.dataset.o!==undefined){const box=b.closest('.q'),q=d.qcm[+box.dataset.q];if(box.dataset.ok)return;box.dataset.ok=1;seen++;
+   const opts=box.querySelectorAll('.opt');opts[q.a].classList.add('good');if(+b.dataset.o===q.a)good++;else b.classList.add('bad');
+   box.querySelector('.why').hidden=false;sc.textContent=`${good} / ${seen}`;return}
+  if(b.dataset.check!==undefined){const box=b.closest('.q'),f=d.fill[+b.dataset.check],inp=box.querySelector('input'),ok=f.a.some(a=>norm(a)===norm(inp.value));
+   inp.classList.toggle('good',ok);inp.classList.toggle('bad',!ok);if(ok)box.querySelector('.ans').hidden=false;return}
+  if(b.dataset.show!==undefined){b.closest('.q').querySelector('.ans').hidden=false;return}
+  if(b.dataset.rev!==undefined){b.closest('.q').querySelector('.ans').hidden=false;b.remove();return}
+  if(b.classList.contains('flip')){b.parentNode.classList.toggle('on');return}
+  if(b.id==='allOn'){main.querySelectorAll('.card').forEach(c=>c.classList.add('on'));return}
+  if(b.id==='mdl'){const m=document.getElementById('mdlBox');m.hidden=!m.hidden;return}
+  if(b.id==='cp'){const txt=`Unité ${UNIT.n}, jour ${d.n} (${SP(d.jp)}), production :\n${area.value}`,msg=document.getElementById('cpMsg');
+   const fb=()=>{area.select();msg.textContent='Texte sélectionné : copie-le avec le menu.'};
+   try{navigator.clipboard.writeText(txt).then(()=>msg.textContent='Copié. Colle-le dans une conversation avec Claude.',fb)}catch(err){fb()}return}
+  if(b.id==='stampBtn'){st.done[d.n]=!st.done[d.n];save();show(d.n);window.scrollTo({top:0});return}
+  if(b.id==='lnCk'){const v=+document.getElementById('lnIn').value.replace(/\D/g,''),a=document.getElementById('lnAns'),ok=v===curNum.n;
+   lt++;if(ok)lg++;document.getElementById('lnIn').className='t '+(ok?'good':'bad');a.hidden=false;a.innerHTML=`<span class="jp">${curNum.n.toLocaleString('fr-FR')} : ${curNum.k}</span>`;document.getElementById('lnSc').textContent=`Score : ${lg} / ${lt}`;return}
+  if(b.id==='lnNew'){newNum();return}
+ };
+ main.onkeydown=e=>{if(e.key==='Enter'&&e.target.matches('input.t')){const bt=e.target.parentNode.querySelector('.btn');if(bt)bt.click()}};
+ if(d.listen)newNum();
+};
+
+let curNum={n:0,k:''},lg=0,lt=0;
+const newNum=()=>{const pool=[()=>1+Math.floor(Math.random()*99),()=>100+Math.floor(Math.random()*900),()=>1000+Math.floor(Math.random()*9000),()=>[300,600,800,3000,8000,10000,1500,12000][Math.floor(Math.random()*8)]];
+ const n=pool[Math.floor(Math.random()*pool.length)]();curNum={n,k:kana(n)};const i=document.getElementById('lnIn');if(i){i.value='';i.className='t'}const a=document.getElementById('lnAns');if(a)a.hidden=true};
+
+days.onclick=e=>{const b=e.target.closest('[data-go]');if(b){location.hash='jour-'+b.dataset.go}};
+const route=()=>{const m=/^#jour-(\d)$/.exec(location.hash);show(m?+m[1]:(DAYS.find(d=>!st.done[d.n])||DAYS[0]).n);window.scrollTo({top:0})};
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
