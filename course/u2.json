@@ -1,0 +1,3310 @@
+{
+ "id": "u2",
+ "n": 2,
+ "title": "Ma famille et moi",
+ "jp": "第二課 · わたしのかぞく",
+ "intro": "Onze jours pour parler de ta famille et de ton quotidien : la forme polie des verbes (ます, ません, ました), les particules と, や, も, が et で, l'existence (いる, ある), les compteurs et les adjectifs, négatif compris. Deux jours de révision (5 et 11). Chaque jour : 15 min de leçon, puis 5 min de vocabulaire.",
+ "next": "l'unité 3, « Ma semaine type »",
+ "days": [
+  {
+   "n": 1,
+   "jp": "食べます",
+   "sub": "forme polie ます, les trois groupes de verbes",
+   "goal": "Passer de la forme du dictionnaire à la forme polie en ます pour les trois groupes de verbes, sans tomber dans le piège des faux groupe 2.",
+   "saveur": "Retour à Konoha (livre Animés, ép. 7) : <b>Sasuke</b> t'enseigne le Katon, la technique du feu la plus utilisée du village, comme ます est la forme la plus entendue au Japon. Dans Susume (ch. 3), le narrateur présente sa famille : son père, sa petite sœur, le chien <b>Peanuts</b> et un grand frère chef cuisinier au Japon. Les règles 14 à 16 des 50 règles résument tout en deux tableaux.",
+   "blocks": [
+    {
+     "h": "1. Le texte du chapitre, en version courte",
+     "p": "Voici le portrait du texte 2 de Susume, résumé avec mes mots. Écoute-le une fois : à la fin de l'unité, tu comprendras chaque mot. Repère déjà les verbes en ます.",
+     "ex": [
+      [
+       "私の{家族|かぞく}は三人です。",
+       "Chez moi, nous sommes trois."
+      ],
+      [
+       "父と妹と{一緒|いっしょ}に住んでいます。",
+       "J'habite avec mon père et ma petite sœur."
+      ],
+      [
+       "犬も{一匹|いっぴき}います。ピーナッツです。",
+       "Il y a aussi un chien : Peanuts."
+      ],
+      [
+       "兄は[一人|ひとり]で日本に住んでいます。",
+       "Mon grand frère vit seul au Japon."
+      ],
+      [
+       "兄は{料理長|りょうりちょう}です。",
+       "Mon grand frère est chef cuisinier."
+      ]
+     ]
+    },
+    {
+     "h": "2. Forme du dictionnaire et forme polie",
+     "p": "Chaque verbe a une forme « du dictionnaire » (食べる) et une forme polie en ます (食べます). Le sens est le même ; ます s'emploie avec les gens qu'on ne connaît pas bien, et c'est la forme du JLPT N5. Pas de personne ni de nombre : 食べます = je mange, tu manges, ils mangent…",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>Groupe</th><th>Comment le reconnaître</th><th>Forme en ます</th></tr></thead><tbody>\n<tr><td>1 · godan</td><td>finit par う く ぐ す つ ぬ ぶ む る</td><td class=\"jp\">u → i + ます : 飲む → 飲みます</td></tr>\n<tr><td>2 · ichidan</td><td>finit par -eru ou -iru</td><td class=\"jp\">る → ます : 食べる → 食べます</td></tr>\n<tr><td>3 · irréguliers</td><td>する, 来る（くる）</td><td class=\"jp\">します, 来ます（きます）</td></tr></tbody></table></div>",
+     "ex": [
+      [
+       "ラーメンを食べる。",
+       "Je mange des ramens (forme neutre)."
+      ],
+      [
+       "ラーメンを食べます。",
+       "Je mange des ramens (forme polie)."
+      ]
+     ]
+    },
+    {
+     "h": "3. Groupe 1 (godan) : le « u » devient « i »",
+     "p": "Le dernier son passe de la colonne う à la colonne い du tableau des kana, puis on ajoute ます. Attention à す → し (shi) et つ → ち (chi).",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>Fin</th><th>Dictionnaire</th><th>Forme en ます</th></tr></thead><tbody>\n<tr><td class=\"jp\">う</td><td class=\"jp\">買う</td><td class=\"jp\">買います</td></tr>\n<tr><td class=\"jp\">く</td><td class=\"jp\">{働|はたら}く</td><td class=\"jp\">{働|はたら}きます</td></tr>\n<tr><td class=\"jp\">ぐ</td><td class=\"jp\">泳ぐ</td><td class=\"jp\">泳ぎます</td></tr>\n<tr><td class=\"jp\">す</td><td class=\"jp\">話す</td><td class=\"jp\">話します</td></tr>\n<tr><td class=\"jp\">つ</td><td class=\"jp\">{待|ま}つ</td><td class=\"jp\">{待|ま}ちます</td></tr>\n<tr><td class=\"jp\">ぬ</td><td class=\"jp\">死ぬ</td><td class=\"jp\">死にます</td></tr>\n<tr><td class=\"jp\">ぶ</td><td class=\"jp\">{遊|あそ}ぶ</td><td class=\"jp\">{遊|あそ}びます</td></tr>\n<tr><td class=\"jp\">む</td><td class=\"jp\">飲む</td><td class=\"jp\">飲みます</td></tr>\n<tr><td class=\"jp\">る</td><td class=\"jp\">{帰|かえ}る</td><td class=\"jp\">{帰|かえ}ります</td></tr></tbody></table></div>",
+     "ex": [
+      [
+       "ガアラは[木の葉|このは]に行きます。",
+       "Gaara va à Konoha."
+      ],
+      [
+       "サイは本を読みます。",
+       "Sai lit un livre."
+      ],
+      [
+       "キサメは海で泳ぎます。",
+       "Kisame nage dans la mer."
+      ]
+     ]
+    },
+    {
+     "h": "4. Groupe 2 (ichidan) et les deux irréguliers",
+     "p": "Groupe 2 : on enlève る et on ajoute ます ; le radical ne bouge jamais. Irréguliers : する → します (et tous les verbes en する : {勉強|べんきょう}する → {勉強|べんきょう}します) ; 来る（くる） → 来ます（きます） : la lecture du kanji change.",
+     "ex": [
+      [
+       "見る → 見ます",
+       "voir, regarder"
+      ],
+      [
+       "起きる → 起きます",
+       "se lever"
+      ],
+      [
+       "カカシ先生は毎日{遅|おく}れます。",
+       "Maître Kakashi est en retard tous les jours."
+      ],
+      [
+       "イタチは{卵|たまご}を{料理|りょうり}します。",
+       "Itachi cuisine des œufs."
+      ],
+      [
+       "友{達|だち}が来ます。",
+       "Un ami vient."
+      ]
+     ]
+    },
+    {
+     "h": "5. Le piège : les faux groupe 2",
+     "p": "Quelques verbes en -eru / -iru sont en fait du groupe 1. Seule la forme en ます le révèle : {帰|かえ}ります (avec り) et jamais « {帰|かえ}ます ». Les cinq à connaître pour le N5 : {帰|かえ}る (rentrer), 入る (entrer), 知る (savoir), 走る (courir), 切る (couper).",
+     "ex": [
+      [
+       "家に{帰|かえ}ります。",
+       "Je rentre à la maison."
+      ],
+      [
+       "部屋に入ります。",
+       "J'entre dans la pièce."
+      ],
+      [
+       "{公園|こうえん}で走ります。",
+       "Je cours au parc."
+      ]
+     ],
+     "after": "<p class=\"note\">Pas de futur en japonais : 明日行きます = « j'irai demain ». C'est le contexte (明日, 来週…) qui fait le futur (règle 14).</p>"
+    }
+   ],
+   "qcm": [
+    {
+     "q": "飲む à la forme polie :",
+     "o": [
+      "飲ます",
+      "飲みます",
+      "飲むます"
+     ],
+     "a": 1,
+     "w": "Groupe 1 : む → み + ます."
+    },
+    {
+     "q": "{帰|かえ}る à la forme polie :",
+     "o": [
+      "{帰|かえ}ます",
+      "{帰|かえ}ります"
+     ],
+     "a": 1,
+     "w": "Faux groupe 2 : c'est un godan, donc る → り + ます."
+    },
+    {
+     "q": "来る（くる） à la forme polie se lit :",
+     "o": [
+      "くます",
+      "きます",
+      "こます"
+     ],
+     "a": 1,
+     "w": "Irrégulier : 来ます se lit きます."
+    },
+    {
+     "q": "話す à la forme polie :",
+     "o": [
+      "話すます",
+      "話します",
+      "話さます"
+     ],
+     "a": 1,
+     "w": "す → し (shi) + ます."
+    },
+    {
+     "q": "起きる à la forme polie :",
+     "o": [
+      "起きります",
+      "起きます",
+      "起けます"
+     ],
+     "a": 1,
+     "w": "Vrai groupe 2 : on enlève る."
+    },
+    {
+     "q": "{待|ま}つ à la forme polie :",
+     "o": [
+      "{待|ま}ます",
+      "{待|ま}つます",
+      "{待|ま}ちます"
+     ],
+     "a": 2,
+     "w": "つ → ち (chi) + ます."
+    },
+    {
+     "q": "明日、日本語を{勉強|べんきょう}します。 veut dire :",
+     "o": [
+      "Hier, j'ai étudié le japonais.",
+      "Demain, j'étudierai le japonais.",
+      "Je n'étudie pas le japonais."
+     ],
+     "a": 1,
+     "w": "Même forme pour le présent et le futur : c'est 明日 qui fait le futur."
+    }
+   ],
+   "fill": [
+    {
+     "q": "{書|か}く → forme polie",
+     "a": [
+      "かきます",
+      "書きます"
+     ]
+    },
+    {
+     "q": "{遊|あそ}ぶ → forme polie",
+     "a": [
+      "あそびます",
+      "遊びます"
+     ]
+    },
+    {
+     "q": "見る → forme polie",
+     "a": [
+      "見ます",
+      "みます"
+     ]
+    },
+    {
+     "q": "{勉強|べんきょう}する → forme polie",
+     "a": [
+      "べんきょうします",
+      "勉強します"
+     ]
+    },
+    {
+     "q": "入る → forme polie (attention au piège)",
+     "a": [
+      "入ります",
+      "はいります"
+     ]
+    }
+   ],
+   "trad": [
+    [
+     "Je bois du café tous les jours.",
+     "毎日コーヒーを飲みます。"
+    ],
+    [
+     "Demain, j'irai à Kyoto.",
+     "明日、{京都|きょうと}に行きます。"
+    ],
+    [
+     "Je rentre à la maison.",
+     "家に{帰|かえ}ります。"
+    ],
+    [
+     "Un ami vient.",
+     "友{達|だち}が来ます。"
+    ],
+    [
+     "Je lis un manga.",
+     "{漫画|まんが}を読みます。"
+    ]
+   ],
+   "prod": {
+    "p": "Écris 5 ou 6 phrases sur ce que tu fais d'habitude, à la forme polie, avec au moins un verbe de chaque groupe (godan, ichidan, irrégulier).",
+    "m": "毎日七時に起きます。\nコーヒーを飲みます。\n会社に行きます。\n夜、日本語を{勉強|べんきょう}します。\n{娘|むすめ}と{遊|あそ}びます。\n十一時に{寝|ね}ます。"
+   },
+   "vocab": [
+    [
+     "食べる",
+     "manger · groupe 2"
+    ],
+    [
+     "飲む",
+     "boire · groupe 1"
+    ],
+    [
+     "見る",
+     "voir, regarder · groupe 2"
+    ],
+    [
+     "行く",
+     "aller · groupe 1"
+    ],
+    [
+     "来る",
+     "venir · irrégulier (来ます : きます)"
+    ],
+    [
+     "する",
+     "faire · irrégulier"
+    ],
+    [
+     "{帰|かえ}る",
+     "rentrer · groupe 1 (piège)"
+    ],
+    [
+     "起きる",
+     "se lever · groupe 2"
+    ],
+    [
+     "{寝|ね}る",
+     "dormir, se coucher · groupe 2"
+    ],
+    [
+     "読む",
+     "lire · groupe 1"
+    ],
+    [
+     "{書|か}く",
+     "écrire · groupe 1"
+    ],
+    [
+     "{聞|き}く",
+     "écouter · groupe 1"
+    ],
+    [
+     "話す",
+     "parler · groupe 1"
+    ],
+    [
+     "買う",
+     "acheter · groupe 1"
+    ],
+    [
+     "{待|ま}つ",
+     "attendre · groupe 1"
+    ],
+    [
+     "{遊|あそ}ぶ",
+     "jouer, s'amuser · groupe 1"
+    ],
+    [
+     "住む",
+     "habiter · groupe 1"
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "jp": "行きません",
+   "sub": "ません, ました, ませんでした (+ aperçu de ない)",
+   "goal": "Conjuguer un verbe poli au négatif, au passé et au passé négatif, et reconnaître la forme en ない des animés.",
+   "saveur": "Livre Animés, ép. 12 : <b>Kakashi</b> t'enseigne le Suiton, la technique de l'eau, en route vers le village de la Brume pour affronter <b>Zabuza</b>. La règle 14 des 50 règles le dit simplement : la forme polie n'a que <b>deux temps</b>, le non-passé (présent et futur) et le passé. Susume (p. 101) le montre avec 取ります, 食べます et します.",
+   "blocks": [
+    {
+     "h": "1. Les quatre formes polies",
+     "p": "Une fois la forme en ます trouvée, tout le reste est mécanique : on ne change que la fin, pour les trois groupes.",
+     "table": "<div class=\"scroll\"><table><thead><tr><th></th><th>飲む (gr. 1)</th><th>食べる (gr. 2)</th><th>する</th><th>来る</th></tr></thead><tbody>\n<tr><td>Non-passé</td><td class=\"jp\">飲みます</td><td class=\"jp\">食べます</td><td class=\"jp\">します</td><td class=\"jp\">来ます（き）</td></tr>\n<tr><td>Négatif</td><td class=\"jp\">飲みません</td><td class=\"jp\">食べません</td><td class=\"jp\">しません</td><td class=\"jp\">来ません（き）</td></tr>\n<tr><td>Passé</td><td class=\"jp\">飲みました</td><td class=\"jp\">食べました</td><td class=\"jp\">しました</td><td class=\"jp\">来ました（き）</td></tr>\n<tr><td>Passé négatif</td><td class=\"jp\">飲みませんでした</td><td class=\"jp\">食べませんでした</td><td class=\"jp\">しませんでした</td><td class=\"jp\">来ませんでした（き）</td></tr></tbody></table></div>",
+     "ex": [
+      [
+       "肉を食べません。",
+       "Je ne mange pas de viande."
+      ],
+      [
+       "{昨日|きのう}、映画を見ました。",
+       "Hier, j'ai regardé un film."
+      ],
+      [
+       "兄は来ませんでした。",
+       "Mon grand frère n'est pas venu."
+      ]
+     ]
+    },
+    {
+     "h": "2. Le passé et les mots du temps",
+     "p": "Le passé va avec {昨日|きのう} (hier), [今朝|けさ] (ce matin), 先週 (la semaine dernière), 先月 (le mois dernier), 去年 (l'an dernier). Le non-passé avec 今日, 明日, 来週, 毎日.",
+     "ex": [
+      [
+       "先週、{京都|きょうと}に行きました。",
+       "La semaine dernière, je suis allé à Kyoto."
+      ],
+      [
+       "[今朝|けさ]、コーヒーを飲みました。",
+       "Ce matin, j'ai bu un café."
+      ],
+      [
+       "来週、日本に行きます。",
+       "La semaine prochaine, je vais au Japon."
+      ]
+     ]
+    },
+    {
+     "h": "3. Répondre par oui ou par non",
+     "p": "On reprend le verbe dans la réponse, au bon temps. Une question au passé appelle une réponse au passé.",
+     "ex": [
+      [
+       "日本に行きましたか。",
+       "Es-tu allé au Japon ?"
+      ],
+      [
+       "はい、行きました。",
+       "Oui, j'y suis allé."
+      ],
+      [
+       "いいえ、行きませんでした。",
+       "Non, je n'y suis pas allé."
+      ],
+      [
+       "お酒を飲みますか。— いいえ、飲みません。",
+       "Tu bois de l'alcool ? — Non."
+      ]
+     ]
+    },
+    {
+     "h": "4. Aperçu : la forme en ない des animés",
+     "p": "Entre amis, et dans tous les animés, on dit 食べない au lieu de 食べません. Groupe 2 : る → ない. Groupe 1 : « u » → « a » + ない (う devient わ). Irréguliers : しない et 来ない, qui se lit <b>こない</b>. On la travaillera dans l'unité 3 ; pour l'instant, sache la reconnaître.",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>Dictionnaire</th><th>Forme en ない</th></tr></thead><tbody>\n<tr><td class=\"jp\">食べる</td><td class=\"jp\">食べない</td></tr>\n<tr><td class=\"jp\">飲む</td><td class=\"jp\">飲まない</td></tr>\n<tr><td class=\"jp\">行く</td><td class=\"jp\">行かない</td></tr>\n<tr><td class=\"jp\">{待|ま}つ</td><td class=\"jp\">{待|ま}たない</td></tr>\n<tr><td class=\"jp\">買う</td><td class=\"jp\">買わない（わ !）</td></tr>\n<tr><td class=\"jp\">する</td><td class=\"jp\">しない</td></tr>\n<tr><td class=\"jp\">来る</td><td class=\"jp\">来ない（こない）</td></tr>\n<tr><td class=\"jp\">ある</td><td class=\"jp\">ない</td></tr></tbody></table></div>",
+     "ex": [
+      [
+       "ナルトは{野菜|やさい}を食べない。",
+       "Naruto ne mange pas de légumes."
+      ],
+      [
+       "{諦|あきら}めない！",
+       "Je n'abandonne pas !"
+      ],
+      [
+       "ガアラは来ない。",
+       "Gaara ne vient pas."
+      ]
+     ]
+    }
+   ],
+   "qcm": [
+    {
+     "q": "食べます au passé négatif :",
+     "o": [
+      "食べませんでした",
+      "食べないでした",
+      "食べましたない"
+     ],
+     "a": 0,
+     "w": "On remplace ます par ませんでした."
+    },
+    {
+     "q": "行きます au passé :",
+     "o": [
+      "行きでした",
+      "行きました",
+      "行くました"
+     ],
+     "a": 1,
+     "w": "ます → ました."
+    },
+    {
+     "q": "« Mon grand frère n'est pas venu » :",
+     "o": [
+      "兄は来ませんでした。",
+      "兄は来ました。",
+      "兄は来ません。"
+     ],
+     "a": 0,
+     "w": "Passé négatif : ませんでした."
+    },
+    {
+     "q": "来る à la forme en ない se lit :",
+     "o": [
+      "きない",
+      "くない",
+      "こない"
+     ],
+     "a": 2,
+     "w": "Le radical change encore : こ."
+    },
+    {
+     "q": "買う à la forme en ない :",
+     "o": [
+      "買あない",
+      "買わない",
+      "買いない"
+     ],
+     "a": 1,
+     "w": "う → わ, pour éviter « kaanai »."
+    },
+    {
+     "q": "「{昨日|きのう}、何をしましたか。」 Réponse logique :",
+     "o": [
+      "明日、買い物をします。",
+      "買い物をしました。",
+      "買い物をしません。"
+     ],
+     "a": 1,
+     "w": "Question au passé, réponse au passé."
+    },
+    {
+     "q": "« Je ne travaillerai pas demain » :",
+     "o": [
+      "明日は{働|はたら}きません。",
+      "明日は{働|はたら}きませんでした。"
+     ],
+     "a": 0,
+     "w": "Le non-passé sert aussi au futur."
+    }
+   ],
+   "fill": [
+    {
+     "q": "飲みます → passé",
+     "a": [
+      "飲みました",
+      "のみました"
+     ]
+    },
+    {
+     "q": "来ます → négatif",
+     "a": [
+      "来ません",
+      "きません"
+     ]
+    },
+    {
+     "q": "します → passé négatif",
+     "a": [
+      "しませんでした"
+     ]
+    },
+    {
+     "q": "{帰|かえ}ります → passé",
+     "a": [
+      "かえりました",
+      "帰りました"
+     ]
+    },
+    {
+     "q": "読みます → passé négatif",
+     "a": [
+      "読みませんでした",
+      "よみませんでした"
+     ]
+    }
+   ],
+   "trad": [
+    [
+     "Hier, je n'ai pas travaillé.",
+     "{昨日|きのう}は{働|はたら}きませんでした。"
+    ],
+    [
+     "Ma mère est venue la semaine dernière.",
+     "母は先週来ました。"
+    ],
+    [
+     "Je ne bois pas d'alcool.",
+     "お酒を飲みません。"
+    ],
+    [
+     "Ce matin, je n'ai pas mangé de riz.",
+     "[今朝|けさ]はご{飯|はん}を食べませんでした。"
+    ],
+    [
+     "Tu es allé au Japon ? — Oui.",
+     "日本に行きましたか。— はい、行きました。"
+    ]
+   ],
+   "prod": {
+    "p": "Raconte ta journée d'hier en 5 phrases : 3 choses que tu as faites (ました) et 2 que tu n'as pas faites (ませんでした).",
+    "m": "{昨日|きのう}は七時に起きました。\n会社に行きました。\n{娘|むすめ}と{晩|ばん}ご{飯|はん}を食べました。\nテレビは見ませんでした。\n日本語は{勉強|べんきょう}しませんでした。"
+   },
+   "vocab": [
+    [
+     "{昨日|きのう}",
+     "hier"
+    ],
+    [
+     "今日",
+     "aujourd'hui"
+    ],
+    [
+     "[明日|あした]",
+     "demain"
+    ],
+    [
+     "毎日",
+     "tous les jours"
+    ],
+    [
+     "[今朝|けさ]",
+     "ce matin"
+    ],
+    [
+     "先週",
+     "la semaine dernière"
+    ],
+    [
+     "来週",
+     "la semaine prochaine"
+    ],
+    [
+     "去年",
+     "l'an dernier"
+    ],
+    [
+     "休む",
+     "se reposer, être absent · groupe 1"
+    ],
+    [
+     "{働|はたら}く",
+     "travailler · groupe 1"
+    ],
+    [
+     "入る",
+     "entrer · groupe 1 (piège)"
+    ],
+    [
+     "出る",
+     "sortir · groupe 2"
+    ],
+    [
+     "知る",
+     "savoir · groupe 1 (piège) ; « je ne sais pas » : 知りません"
+    ],
+    [
+     "教える",
+     "enseigner · groupe 2"
+    ],
+    [
+     "習う",
+     "apprendre (auprès de qqn) · groupe 1"
+    ],
+    [
+     "{勉強|べんきょう}する",
+     "étudier"
+    ],
+    [
+     "{料理|りょうり}する",
+     "cuisiner"
+    ],
+    [
+     "お酒",
+     "alcool, saké"
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "jp": "父と母と私",
+   "sub": "と, や, も, いっしょに, 何も・だれも",
+   "goal": "Relier des noms (« et », « avec »), ajouter « aussi » ou « non plus », et dire « rien » ou « personne ».",
+   "saveur": "Cap sur Grand Line (Animés, ép. 21) : <b>Chopper</b>, le renne-médecin au chapeau marqué と, et <b>Nico Robin</b>, l'archéologue qui déchiffre les ponéglyphes, sont tes maîtres de と et も. Susume (p. 104-109) ajoute や, et les règles 7 et 8 des 50 règles donnent les pièges : la liste avec と reste courte, et いつも veut dire « toujours ».",
+   "blocks": [
+    {
+     "h": "1. と : « et », entre des noms",
+     "p": "と relie des <b>noms</b> et donne une liste complète : A と B, et c'est tout. <span class=\"warn\" style=\"display:block\">Jamais entre deux verbes ou deux adjectifs : ❌ 水を飲みますとパンを食べます。</span>",
+     "ex": [
+      [
+       "水とサンドイッチ",
+       "de l'eau et un sandwich (rien d'autre)"
+      ],
+      [
+       "チョッパーとウソップは{島|しま}にいます。",
+       "Chopper et Usopp sont sur l'île."
+      ],
+      [
+       "これはナミのお金と地図です。",
+       "Voici l'argent et la carte de Nami."
+      ]
+     ]
+    },
+    {
+     "h": "2. や : « et, entre autres »",
+     "p": "や donne quelques exemples tirés d'une liste plus longue. On ajoute souvent など (etc.) à la fin.",
+     "ex": [
+      [
+       "水やジュースを買いました。",
+       "J'ai acheté de l'eau, du jus…"
+      ],
+      [
+       "母は{果物|くだもの}や{野菜|やさい}などを買いました。",
+       "Ma mère a acheté des fruits, des légumes, etc."
+      ]
+     ]
+    },
+    {
+     "h": "3. と : « avec »",
+     "p": "Après une personne ou un animal, と veut dire « avec ». {一緒|いっしょ}に insiste : « ensemble ».",
+     "ex": [
+      [
+       "父と{一緒|いっしょ}に住んでいます。",
+       "J'habite avec mon père."
+      ],
+      [
+       "犬と{散歩|さんぽ}します。",
+       "Je me promène avec mon chien."
+      ],
+      [
+       "私はチョッパーと買い物をします。",
+       "Je fais les courses avec Chopper."
+      ],
+      [
+       "私とチョッパーは買い物をします。",
+       "Chopper et moi faisons les courses."
+      ]
+     ]
+    },
+    {
+     "h": "4. も : « aussi », « non plus »",
+     "p": "も <b>remplace</b> は, が et を. Mais il se place <b>après</b> に, で… (日本にも). Dans une phrase négative, il veut dire « non plus ». A も B も = « A comme B » ; au négatif, « ni A ni B ».",
+     "ex": [
+      [
+       "ルフィは{海賊|かいぞく}だ。おれも{海賊|かいぞく}だ！",
+       "Luffy est un pirate. Moi aussi, je suis un pirate !"
+      ],
+      [
+       "私は学生です。弟も学生です。",
+       "Je suis étudiant. Mon petit frère aussi."
+      ],
+      [
+       "ロビンは{歴史|れきし}の本を読みます。{料理|りょうり}の本も読みます。",
+       "Robin lit des livres d'histoire. Elle lit aussi des livres de cuisine."
+      ],
+      [
+       "アラバスタにも町があります。",
+       "À Arabasta aussi, il y a des villes."
+      ],
+      [
+       "父も母もいません。",
+       "Ni mon père ni ma mère ne sont là."
+      ]
+     ]
+    },
+    {
+     "h": "5. 何も, だれも, いつも",
+     "p": "Mot interrogatif + も + verbe négatif = négation totale : 何も (rien), だれも (personne), どこにも (nulle part). Piège : いつも veut dire « toujours ».",
+     "ex": [
+      [
+       "何も食べませんでした。",
+       "Je n'ai rien mangé."
+      ],
+      [
+       "だれも来ませんでした。",
+       "Personne n'est venu."
+      ],
+      [
+       "どこにも行きません。",
+       "Je ne vais nulle part."
+      ],
+      [
+       "いつもコーヒーを飲みます。",
+       "Je bois toujours du café."
+      ]
+     ]
+    }
+   ],
+   "qcm": [
+    {
+     "q": "« Du pain et du lait » (rien d'autre) :",
+     "o": [
+      "パンとミルク",
+      "パンもミルク",
+      "パンやとミルク"
+     ],
+     "a": 0,
+     "w": "Liste complète de noms : と."
+    },
+    {
+     "q": "Quelle phrase est fausse ?",
+     "o": [
+      "水を飲みますと、パンを食べます。",
+      "水とパンを買います。",
+      "父と母は{京都|きょうと}に住んでいます。"
+     ],
+     "a": 0,
+     "w": "と ne relie que des noms, jamais des verbes."
+    },
+    {
+     "q": "« J'achète des fruits, des légumes, etc. » :",
+     "o": [
+      "{果物|くだもの}と{野菜|やさい}を買います。",
+      "{果物|くだもの}や{野菜|やさい}などを買います。"
+     ],
+     "a": 1,
+     "w": "Liste ouverte : や (+ など)."
+    },
+    {
+     "q": "「私は学生です。」 « Mon petit frère aussi » :",
+     "o": [
+      "弟は学生です。",
+      "弟も学生です。",
+      "弟もは学生です。"
+     ],
+     "a": 1,
+     "w": "も remplace は ; jamais les deux ensemble."
+    },
+    {
+     "q": "« À Osaka aussi, il y a des temples » :",
+     "o": [
+      "{大阪|おおさか}もに{神社|じんじゃ}があります。",
+      "{大阪|おおさか}にも{神社|じんじゃ}があります。"
+     ],
+     "a": 1,
+     "w": "に reste, et も se place après : にも."
+    },
+    {
+     "q": "何も食べませんでした veut dire :",
+     "o": [
+      "J'ai tout mangé.",
+      "Je n'ai rien mangé.",
+      "Qu'as-tu mangé ?"
+     ],
+     "a": 1,
+     "w": "何も + négatif = rien."
+    },
+    {
+     "q": "いつも veut dire :",
+     "o": [
+      "jamais",
+      "toujours",
+      "parfois"
+     ],
+     "a": 1,
+     "w": "L'exception de la règle 8 : いつも = toujours."
+    }
+   ],
+   "fill": [
+    {
+     "q": "父＿母は{京都|きょうと}に住んでいます。(et)",
+     "a": [
+      "と"
+     ]
+    },
+    {
+     "q": "犬＿{散歩|さんぽ}します。(avec)",
+     "a": [
+      "と"
+     ]
+    },
+    {
+     "q": "姉は医者です。兄＿医者です。(aussi)",
+     "a": [
+      "も"
+     ]
+    },
+    {
+     "q": "部屋にだれ＿いません。(personne)",
+     "a": [
+      "も"
+     ]
+    },
+    {
+     "q": "母は肉＿魚などを買いました。(entre autres)",
+     "a": [
+      "や"
+     ]
+    }
+   ],
+   "trad": [
+    [
+     "J'habite avec ma famille.",
+     "{家族|かぞく}と{一緒|いっしょ}に住んでいます。"
+    ],
+    [
+     "Mon père et ma mère sont médecins.",
+     "父と母は医者です。"
+    ],
+    [
+     "Moi non plus, je ne comprends pas.",
+     "私もわかりません。"
+    ],
+    [
+     "Hier, je n'ai rien acheté.",
+     "{昨日|きのう}は何も買いませんでした。"
+    ],
+    [
+     "Je bois du thé, du café, etc.",
+     "お茶やコーヒーなどを飲みます。"
+    ]
+   ],
+   "prod": {
+    "p": "Ton week-end idéal en famille, en 5 phrases : avec qui (と, {一緒|いっしょ}に), quoi (と ou や), et au moins deux も (dont un dans une phrase négative).",
+    "m": "週末、{娘|むすめ}と{一緒|いっしょ}に{公園|こうえん}に行きます。\n{娘|むすめ}は犬と{遊|あそ}びます。\n私も{遊|あそ}びます。\n{昼|ひる}ご{飯|はん}はパンや{果物|くだもの}を食べます。\n夜は何もしません！"
+   },
+   "vocab": [
+    [
+     "町",
+     "ville, quartier"
+    ],
+    [
+     "店",
+     "magasin"
+    ],
+    [
+     "{公園|こうえん}",
+     "parc"
+    ],
+    [
+     "{駅|えき}",
+     "gare"
+    ],
+    [
+     "{銀行|ぎんこう}",
+     "banque"
+    ],
+    [
+     "病院",
+     "hôpital"
+    ],
+    [
+     "{図書館|としょかん}",
+     "bibliothèque"
+    ],
+    [
+     "{郵便局|ゆうびんきょく}",
+     "bureau de poste"
+    ],
+    [
+     "スーパー",
+     "supermarché"
+    ],
+    [
+     "{喫茶店|きっさてん}",
+     "café, salon de thé"
+    ],
+    [
+     "レストラン",
+     "restaurant"
+    ],
+    [
+     "本屋",
+     "librairie"
+    ],
+    [
+     "{映画館|えいがかん}",
+     "cinéma"
+    ],
+    [
+     "道",
+     "rue, chemin"
+    ],
+    [
+     "交番",
+     "poste de police de quartier"
+    ],
+    [
+     "{一緒|いっしょ}に",
+     "ensemble"
+    ],
+    [
+     "{散歩|さんぽ}",
+     "promenade"
+    ],
+    [
+     "買い物",
+     "courses, achats"
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "jp": "だれが？",
+   "sub": "が : sujet, は ou が, すき・上手, « mais »",
+   "goal": "Choisir entre は et が, dire ce qu'on aime ou ce qu'on sait faire, et relier deux idées opposées avec が.",
+   "saveur": "En pleine guerre entre la marine et les pirates (Animés, ép. 29), <b>Shanks</b> le Roux te sauve et te donne sa règle : avec が, l'important est <b>avant</b> ; avec は, l'important est <b>après</b>. Susume (p. 106-108) et la règle 11 des 50 règles complètent : が marque le sujet, une information nouvelle, et peut même vouloir dire « mais ».",
+   "blocks": [
+    {
+     "h": "1. は ou が : où tombe l'accent",
+     "p": "は pose le thème (ce dont on parle) et met l'accent sur ce qui suit. が met l'accent sur le sujet lui-même : c'est lui, et pas un autre.",
+     "ex": [
+      [
+       "{僕|ぼく}は{果物|くだもの}を食べる。",
+       "Moi, je MANGE des fruits."
+      ],
+      [
+       "{僕|ぼく}が{果物|くだもの}を食べる。",
+       "C'est MOI qui mange des fruits."
+      ],
+      [
+       "ドレスはかわいいです。",
+       "La robe, elle est mignonne."
+      ],
+      [
+       "このドレスがかわいいです。",
+       "C'est cette robe-ci qui est mignonne."
+      ]
+     ]
+    },
+    {
+     "h": "2. Avec les mots interrogatifs : toujours が",
+     "p": "Un mot interrogatif sujet prend が, et la réponse aussi. <span class=\"warn\" style=\"display:block\">❌ だれは来ますか</span>",
+     "ex": [
+      [
+       "だれが来ますか。— 兄が来ます。",
+       "Qui vient ? — Mon grand frère."
+      ],
+      [
+       "どれがいいですか。— これがいいです。",
+       "Lequel veux-tu ? — Celui-ci."
+      ],
+      [
+       "日本では、ワンピースがとても有名です。",
+       "Au Japon, c'est One Piece qui est très connu."
+      ]
+     ]
+    },
+    {
+     "h": "3. A は B が + adjectif",
+     "p": "« Concernant A, c'est B qui… » : c'est ainsi qu'on décrit une partie de quelqu'un ou de quelque chose.",
+     "ex": [
+      [
+       "父は{背|せ}が高いです。",
+       "Mon père est grand (litt. « sa taille est haute »)."
+      ],
+      [
+       "{彼女|かのじょ}は手が大きいです。",
+       "Elle a de grandes mains."
+      ],
+      [
+       "象は{鼻|はな}が長いです。",
+       "Les éléphants ont une longue trompe."
+      ],
+      [
+       "{秋|あき}は空がきれいです。",
+       "En automne, le ciel est beau."
+      ]
+     ]
+    },
+    {
+     "h": "4. {好|す}き, {嫌|きら}い, 上手, 下手, わかる : la chose prend が",
+     "p": "En français, on « aime quelque chose ». En japonais, la chose aimée est le sujet de {好|す}き : elle prend が. Même chose avec {嫌|きら}い, 上手 (doué), 下手 (pas doué) et わかります (comprendre).",
+     "ex": [
+      [
+       "私は{甘|あま}いものが{好|す}きです。",
+       "J'adore les sucreries."
+      ],
+      [
+       "ゴンは{動物|どうぶつ}が{好|す}き。",
+       "Gon aime les animaux."
+      ],
+      [
+       "キルアは大人が{嫌|きら}い。",
+       "Killua déteste les adultes."
+      ],
+      [
+       "{娘|むすめ}は絵が上手です。",
+       "Ma fille est douée en dessin."
+      ],
+      [
+       "日本語がわかりますか。",
+       "Comprenez-vous le japonais ?"
+      ]
+     ]
+    },
+    {
+     "h": "5. が = « mais »",
+     "p": "Entre deux propositions, が veut dire « mais ». Après un nom, il faut だ (ou です) avant ce が. En début de phrase, on dit でも.",
+     "ex": [
+      [
+       "ひらがなは読みますが、漢字は読みません。",
+       "Je lis les hiragana, mais pas les kanji."
+      ],
+      [
+       "兄は学生だが、{全然|ぜんぜん}{勉強|べんきょう}しません。",
+       "Mon frère est étudiant, mais il n'étudie pas du tout."
+      ],
+      [
+       "日本語は{難|むずか}しいです。でも、楽しいです。",
+       "Le japonais, c'est difficile. Mais c'est amusant."
+      ]
+     ]
+    }
+   ],
+   "qcm": [
+    {
+     "q": "« Qui vient ? » :",
+     "o": [
+      "だれは来ますか。",
+      "だれが来ますか。"
+     ],
+     "a": 1,
+     "w": "Mot interrogatif sujet → が."
+    },
+    {
+     "q": "« Mon père est grand (de taille) » :",
+     "o": [
+      "父は{背|せ}が高いです。",
+      "父が{背|せ}は高いです。",
+      "父は{背|せ}を高いです。"
+     ],
+     "a": 0,
+     "w": "A は B が + adjectif."
+    },
+    {
+     "q": "« J'aime les chats » :",
+     "o": [
+      "私は{猫|ねこ}を{好|す}きです。",
+      "私は{猫|ねこ}が{好|す}きです。",
+      "私が{猫|ねこ}は{好|す}きです。"
+     ],
+     "a": 1,
+     "w": "La chose aimée prend が."
+    },
+    {
+     "q": "On te demande 「どれがいいですか。」 Tu montres un gâteau :",
+     "o": [
+      "これはいいです。",
+      "これがいいです。"
+     ],
+     "a": 1,
+     "w": "Réponse à une question en が → が : celui-ci, pas un autre."
+    },
+    {
+     "q": "「日本語を話しますが、読みません。」 veut dire :",
+     "o": [
+      "Je parle et je lis le japonais.",
+      "Je parle japonais, mais je ne le lis pas.",
+      "Qui parle japonais ?"
+     ],
+     "a": 1,
+     "w": "Entre deux propositions, が = « mais »."
+    },
+    {
+     "q": "« Il est étudiant, mais il n'étudie pas » :",
+     "o": [
+      "学生が、{全然|ぜんぜん}{勉強|べんきょう}しません。",
+      "学生だが、{全然|ぜんぜん}{勉強|べんきょう}しません。"
+     ],
+     "a": 1,
+     "w": "Après un nom, だ avant が « mais ». Sans だ, が redevient la particule du sujet."
+    },
+    {
+     "q": "« Ma fille est douée en dessin » :",
+     "o": [
+      "{娘|むすめ}は絵が上手です。",
+      "{娘|むすめ}は絵を上手です。",
+      "{娘|むすめ}が絵は上手です。"
+     ],
+     "a": 0,
+     "w": "Le domaine maîtrisé prend が."
+    }
+   ],
+   "fill": [
+    {
+     "q": "私はコーヒー＿{好|す}きです。",
+     "a": [
+      "が"
+     ]
+    },
+    {
+     "q": "だれ＿行きますか。",
+     "a": [
+      "が"
+     ]
+    },
+    {
+     "q": "兄は{背|せ}＿高いです。",
+     "a": [
+      "が"
+     ]
+    },
+    {
+     "q": "日本語＿わかりますか。",
+     "a": [
+      "が"
+     ]
+    },
+    {
+     "q": "漢字は読みます＿、{書|か}きません。(mais)",
+     "a": [
+      "が"
+     ]
+    }
+   ],
+   "trad": [
+    [
+     "Ma petite sœur aime les chiens.",
+     "妹は犬が{好|す}きです。"
+    ],
+    [
+     "Demain, c'est mon grand frère qui vient.",
+     "[明日|あした]は兄が来ます。"
+    ],
+    [
+     "Ma mère est douée en cuisine.",
+     "母は{料理|りょうり}が上手です。"
+    ],
+    [
+     "J'étudie le japonais, mais c'est difficile.",
+     "日本語を{勉強|べんきょう}しますが、{難|むずか}しいです。"
+    ],
+    [
+     "Mon père a de grandes mains.",
+     "父は手が大きいです。"
+    ]
+   ],
+   "prod": {
+    "p": "Décris trois personnes (famille, amis ou personnages d'animé) : pour chacune, une phrase A は B が + adjectif, et une phrase sur ce qu'elle aime ou sait faire ({好|す}き, 上手, 下手).",
+    "m": "{娘|むすめ}は目が大きいです。{娘|むすめ}は絵が上手です。\n兄は{背|せ}が高いです。兄はサッカーが{好|す}きです。\nルフィは食べ物が{大好|だいす}きです。でも、泳ぎが下手です！"
+   },
+   "vocab": [
+    [
+     "{背|せ}が高い",
+     "grand (de taille)"
+    ],
+    [
+     "{背|せ}が{低|ひく}い",
+     "petit (de taille)"
+    ],
+    [
+     "{髪|かみ}が長い",
+     "avoir les cheveux longs"
+    ],
+    [
+     "頭がいい",
+     "intelligent"
+    ],
+    [
+     "{優|やさ}しい",
+     "gentil"
+    ],
+    [
+     "{面白|おもしろ}い",
+     "drôle, intéressant"
+    ],
+    [
+     "元気な",
+     "en forme, plein d'énergie"
+    ],
+    [
+     "{静|しず}かな",
+     "calme"
+    ],
+    [
+     "親切な",
+     "aimable, serviable"
+    ],
+    [
+     "きれいな",
+     "joli, propre"
+    ],
+    [
+     "かわいい",
+     "mignon"
+    ],
+    [
+     "かっこいい",
+     "stylé, cool"
+    ],
+    [
+     "{若|わか}い",
+     "jeune"
+    ],
+    [
+     "{好|す}きな",
+     "aimé (aimer)"
+    ],
+    [
+     "{嫌|きら}いな",
+     "détesté (détester)"
+    ],
+    [
+     "上手な",
+     "doué"
+    ],
+    [
+     "下手な",
+     "pas doué"
+    ],
+    [
+     "大人",
+     "adulte"
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "jp": "{復習|ふくしゅう}",
+   "sub": "révision des jours 1 à 4",
+   "goal": "Consolider les verbes polis et les particules は, が, と, や, も avant d'attaquer l'existence et les adjectifs.",
+   "saveur": "Jour de repos actif, comme une pause entre deux épreuves de l'examen Hunter : on relit la fiche façon 50 règles, puis on lit un petit texte. Rappel de ton test : tes points faibles sont les <b>conjugaisons</b> et la <b>production écrite</b>, alors aujourd'hui on écrit. L'écoute des nombres revient aussi, pour les garder en forme.",
+   "listen": true,
+   "blocks": [
+    {
+     "h": "1. Les verbes polis, en un tableau",
+     "table": "<div class=\"scroll\"><table><thead><tr><th></th><th>行く (gr. 1)</th><th>食べる (gr. 2)</th><th>する</th><th>来る</th></tr></thead><tbody>\n<tr><td>Poli</td><td class=\"jp\">行きます</td><td class=\"jp\">食べます</td><td class=\"jp\">します</td><td class=\"jp\">来ます（き）</td></tr>\n<tr><td>Négatif</td><td class=\"jp\">行きません</td><td class=\"jp\">食べません</td><td class=\"jp\">しません</td><td class=\"jp\">来ません（き）</td></tr>\n<tr><td>Passé</td><td class=\"jp\">行きました</td><td class=\"jp\">食べました</td><td class=\"jp\">しました</td><td class=\"jp\">来ました（き）</td></tr>\n<tr><td>Passé négatif</td><td class=\"jp\">行きませんでした</td><td class=\"jp\">食べませんでした</td><td class=\"jp\">しませんでした</td><td class=\"jp\">来ませんでした（き）</td></tr>\n<tr><td>Forme en ない</td><td class=\"jp\">行かない</td><td class=\"jp\">食べない</td><td class=\"jp\">しない</td><td class=\"jp\">来ない（こ）</td></tr></tbody></table></div>"
+    },
+    {
+     "h": "2. Les particules de la semaine",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>Particule</th><th>Rôle</th><th>Exemple</th></tr></thead><tbody>\n<tr><td class=\"jp\">は</td><td>thème : ce dont on parle</td><td class=\"jp\">私は学生です。</td></tr>\n<tr><td class=\"jp\">が</td><td>sujet mis en avant ; mots interrogatifs ; {好|す}き, 上手 ; « mais »</td><td class=\"jp\">だれが来ますか。</td></tr>\n<tr><td class=\"jp\">と</td><td>« et » (liste complète de noms) ; « avec »</td><td class=\"jp\">父と母 · 犬と{散歩|さんぽ}します</td></tr>\n<tr><td class=\"jp\">や</td><td>« et, entre autres » (+ など)</td><td class=\"jp\">パンや{果物|くだもの}など</td></tr>\n<tr><td class=\"jp\">も</td><td>« aussi », « non plus » ; 何も, だれも + négatif</td><td class=\"jp\">私も行きます。</td></tr></tbody></table></div>"
+    },
+    {
+     "h": "3. Lis et écoute : la famille Tanaka",
+     "p": "Lis chaque phrase, écoute-la, essaie de la comprendre, puis vérifie la traduction.",
+     "ex": [
+      [
+       "田中さんは会社{員|いん}です。",
+       "M. Tanaka est employé de bureau."
+      ],
+      [
+       "田中さんは犬が{好|す}きです。",
+       "M. Tanaka aime les chiens."
+      ],
+      [
+       "{奥|おく}さんも犬が{好|す}きです。",
+       "Sa femme aussi aime les chiens."
+      ],
+      [
+       "週末は{奥|おく}さんと犬と{公園|こうえん}に行きます。",
+       "Le week-end, il va au parc avec sa femme et le chien."
+      ],
+      [
+       "{昨日|きのう}は雨でした。だれも{公園|こうえん}に行きませんでした。",
+       "Hier, il a plu. Personne n'est allé au parc."
+      ],
+      [
+       "田中さんは何もしませんでした。でも、{奥|おく}さんは本を読みました。",
+       "M. Tanaka n'a rien fait. Mais sa femme a lu un livre."
+      ]
+     ]
+    },
+    {
+     "h": "4. Les pièges à retenir",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>❌</th><th>✅</th><th>Pourquoi</th></tr></thead><tbody>\n<tr><td class=\"jp\">{帰|かえ}ます</td><td class=\"jp\">{帰|かえ}ります</td><td>faux groupe 2</td></tr>\n<tr><td class=\"jp\">くない (来る)</td><td class=\"jp\">こない</td><td>irrégulier</td></tr>\n<tr><td class=\"jp\">だれは来ますか</td><td class=\"jp\">だれが来ますか</td><td>interrogatif → が</td></tr>\n<tr><td class=\"jp\">{猫|ねこ}を{好|す}きです</td><td class=\"jp\">{猫|ねこ}が{好|す}きです</td><td>{好|す}き → が</td></tr>\n<tr><td class=\"jp\">水を飲みますとパンを食べます</td><td class=\"jp\">水を飲みます。パンも食べます。</td><td>と : noms seulement</td></tr>\n<tr><td class=\"jp\">学生が、{勉強|べんきょう}しません</td><td class=\"jp\">学生だが、{勉強|べんきょう}しません</td><td>nom + だが</td></tr></tbody></table></div>"
+    }
+   ],
+   "qcm": [
+    {
+     "q": "知る à la forme polie négative :",
+     "o": [
+      "知ません",
+      "知りません",
+      "知るません"
+     ],
+     "a": 1,
+     "w": "Faux groupe 2 : 知ります → 知りません."
+    },
+    {
+     "q": "「{昨日|きのう}、だれが来ましたか。」",
+     "o": [
+      "兄は来ました。",
+      "兄が来ました。"
+     ],
+     "a": 1,
+     "w": "Question en が, réponse en が."
+    },
+    {
+     "q": "« Personne n'est venu » :",
+     "o": [
+      "だれも来ませんでした。",
+      "だれが来ませんでした。",
+      "だれも来ました。"
+     ],
+     "a": 0,
+     "w": "だれも + verbe négatif."
+    },
+    {
+     "q": "« Mon grand frère et moi » :",
+     "o": [
+      "兄と私",
+      "兄や私",
+      "兄も私"
+     ],
+     "a": 0,
+     "w": "Liste complète de deux personnes : と."
+    },
+    {
+     "q": "する au passé négatif poli :",
+     "o": [
+      "しないでした",
+      "しませんでした",
+      "しましたない"
+     ],
+     "a": 1,
+     "w": "ます → ませんでした."
+    },
+    {
+     "q": "Dans 父は{背|せ}が高いです, が marque :",
+     "o": [
+      "la personne dont on parle",
+      "le sujet de 高い (la taille)",
+      "le complément d'objet"
+     ],
+     "a": 1,
+     "w": "Le thème est 父 (は) ; ce qui est « haut », c'est la taille (が)."
+    },
+    {
+     "q": "La forme neutre de 行きません (dans les animés) :",
+     "o": [
+      "行きない",
+      "行かない",
+      "行くない"
+     ],
+     "a": 1,
+     "w": "Groupe 1 : く → か + ない."
+    }
+   ],
+   "fill": [
+    {
+     "q": "来ます → passé négatif",
+     "a": [
+      "来ませんでした",
+      "きませんでした"
+     ]
+    },
+    {
+     "q": "飲む → forme en ない",
+     "a": [
+      "飲まない",
+      "のまない"
+     ]
+    },
+    {
+     "q": "母＿父も日本人です。(ma mère comme mon père)",
+     "a": [
+      "も"
+     ]
+    },
+    {
+     "q": "私は{猫|ねこ}＿{好|す}きです。",
+     "a": [
+      "が"
+     ]
+    },
+    {
+     "q": "走る → forme polie",
+     "a": [
+      "走ります",
+      "はしります"
+     ]
+    }
+   ],
+   "trad": [
+    [
+     "Hier, je ne suis allé nulle part.",
+     "{昨日|きのう}はどこにも行きませんでした。"
+    ],
+    [
+     "Ma femme aussi aime le Japon.",
+     "{妻|つま}も日本が{好|す}きです。"
+    ],
+    [
+     "C'est ma fille qui a cuisiné.",
+     "{娘|むすめ}が{料理|りょうり}しました。"
+    ],
+    [
+     "Je mange des sushis, des ramens, etc.",
+     "すしやラーメンなどを食べます。"
+    ]
+   ],
+   "prod": {
+    "p": "Écris 6 phrases sur une personne de ta famille, en réutilisant au moins : un verbe au passé, un négatif, と, も et が.",
+    "m": "{娘|むすめ}は{八歳|はっさい}です。\n{娘|むすめ}は{猫|ねこ}が{大好|だいす}きです。\n私も{猫|ねこ}が{好|す}きです。\n週末、{娘|むすめ}と{一緒|いっしょ}に{公園|こうえん}に行きました。\n{娘|むすめ}は友{達|だち}と{遊|あそ}びました。\n私は何もしませんでした！"
+   },
+   "vocab": [
+    [
+     "頭",
+     "tête"
+    ],
+    [
+     "顔",
+     "visage"
+    ],
+    [
+     "目",
+     "œil, yeux"
+    ],
+    [
+     "耳",
+     "oreille"
+    ],
+    [
+     "{鼻|はな}",
+     "nez"
+    ],
+    [
+     "口",
+     "bouche"
+    ],
+    [
+     "{歯|は}",
+     "dent"
+    ],
+    [
+     "手",
+     "main"
+    ],
+    [
+     "足",
+     "pied, jambe"
+    ],
+    [
+     "{髪|かみ}",
+     "cheveux"
+    ],
+    [
+     "体",
+     "corps"
+    ],
+    [
+     "{背|せ}",
+     "taille (stature), dos"
+    ],
+    [
+     "{お腹|おなか}",
+     "ventre"
+    ],
+    [
+     "声",
+     "voix"
+    ],
+    [
+     "{全然|ぜんぜん}",
+     "pas du tout (+ négatif)"
+    ],
+    [
+     "あまり",
+     "pas très (+ négatif)"
+    ],
+    [
+     "とても",
+     "très"
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "jp": "犬がいます",
+   "sub": "います・あります, に, les positions",
+   "goal": "Dire ce qu'il y a et où, ce qu'on a, et situer une personne ou un objet (sur, sous, devant…).",
+   "saveur": "Univers Demon Slayer (Animés, ép. 15) : いる et ある sont le « souffle » qui permet de battre les démons. <b>Tanjiro</b> t'explique la différence au lever du soleil, puis son maître <b>Sakonji</b> t'apprend les positions du bout de son katana. Susume (p. 110-113) et la règle 30 des 50 règles donnent les trois structures à connaître.",
+   "blocks": [
+    {
+     "h": "1. いる pour ce qui vit, ある pour le reste",
+     "p": "います : personnes, animaux, insectes. あります : objets, plantes, bâtiments, véhicules. Repère de la règle 30 : ce qui « ne bouge pas tout seul » prend あります.",
+     "table": "<div class=\"scroll\"><table><thead><tr><th></th><th>いる (vivant)</th><th>ある (inanimé)</th></tr></thead><tbody>\n<tr><td>Poli</td><td class=\"jp\">います</td><td class=\"jp\">あります</td></tr>\n<tr><td>Négatif</td><td class=\"jp\">いません</td><td class=\"jp\">ありません</td></tr>\n<tr><td>Passé</td><td class=\"jp\">いました</td><td class=\"jp\">ありました</td></tr>\n<tr><td>Passé négatif</td><td class=\"jp\">いませんでした</td><td class=\"jp\">ありませんでした</td></tr>\n<tr><td>Neutre négatif</td><td class=\"jp\">いない</td><td class=\"jp\">ない（piège !）</td></tr></tbody></table></div>",
+     "ex": [
+      [
+       "{猫|ねこ}がいます。",
+       "Il y a un chat."
+      ],
+      [
+       "車があります。",
+       "Il y a une voiture."
+      ],
+      [
+       "木があります。",
+       "Il y a un arbre (une plante ne bouge pas : ある)."
+      ]
+     ]
+    },
+    {
+     "h": "2. Avoir : X が います / あります",
+     "p": "Les mêmes verbes servent à dire « avoir » : de la famille, un animal, un objet, du temps.",
+     "ex": [
+      [
+       "妹がいます。",
+       "J'ai une petite sœur."
+      ],
+      [
+       "車がありません。",
+       "Je n'ai pas de voiture."
+      ],
+      [
+       "時間がありますか。",
+       "As-tu du temps ?"
+      ],
+      [
+       "いのすけは友{達|だち}がいない。",
+       "Inosuke n'a pas d'amis."
+      ]
+     ]
+    },
+    {
+     "h": "3. Où ? Le lieu prend に",
+     "p": "Deux ordres possibles. <b>Lieu に X が います</b> : on annonce ce qu'il y a (information nouvelle). <b>X は Lieu に います</b> : on dit où se trouve X, déjà connu.",
+     "ex": [
+      [
+       "{庭|にわ}に犬がいます。",
+       "Il y a un chien dans le jardin."
+      ],
+      [
+       "犬は{庭|にわ}にいます。",
+       "Le chien est dans le jardin."
+      ],
+      [
+       "ねずこは東京にいます。",
+       "Nezuko est à Tokyo."
+      ],
+      [
+       "さこんじさんの家は山にあります。",
+       "La maison de Sakonji est dans la montagne."
+      ]
+     ]
+    },
+    {
+     "h": "4. Les positions : N の + position + に",
+     "p": "On met の entre le repère et la position : {机|つくえ}の上 = « le dessus du bureau ».",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>Position</th><th>Sens</th><th>Position</th><th>Sens</th></tr></thead><tbody>\n<tr><td class=\"jp\">上（うえ）</td><td>sur, au-dessus</td><td class=\"jp\">下（した）</td><td>sous</td></tr>\n<tr><td class=\"jp\">前（まえ）</td><td>devant</td><td class=\"jp\">後ろ（うしろ）</td><td>derrière</td></tr>\n<tr><td class=\"jp\">中（なか）</td><td>dans</td><td class=\"jp\">外（そと）</td><td>dehors</td></tr>\n<tr><td class=\"jp\">右（みぎ）</td><td>à droite</td><td class=\"jp\">左（ひだり）</td><td>à gauche</td></tr>\n<tr><td class=\"jp\">{隣|となり}</td><td>juste à côté</td><td class=\"jp\">横（よこ）</td><td>à côté</td></tr>\n<tr><td class=\"jp\">近く（ちかく）</td><td>près</td><td class=\"jp\">間（あいだ）</td><td>entre</td></tr></tbody></table></div>",
+     "ex": [
+      [
+       "{机|つくえ}の上に本があります。",
+       "Il y a un livre sur le bureau."
+      ],
+      [
+       "ねずこは{神社|じんじゃ}の前にいます。",
+       "Nezuko est devant le temple."
+      ],
+      [
+       "{駅|えき}の近くに{銀行|ぎんこう}があります。",
+       "Il y a une banque près de la gare."
+      ],
+      [
+       "本屋と{銀行|ぎんこう}の間にカフェがあります。",
+       "Il y a un café entre la librairie et la banque."
+      ]
+     ]
+    },
+    {
+     "h": "5. Questions et réponses",
+     "p": "どこに (où), 何が (quoi), だれが (qui) : jamais は après un mot interrogatif. Au négatif : 何もありません, だれもいません.",
+     "ex": [
+      [
+       "トイレはどこにありますか。— 二{階|かい}にあります。",
+       "Où sont les toilettes ? — Au premier étage."
+      ],
+      [
+       "部屋に何がありますか。— ベッドと{机|つくえ}があります。",
+       "Qu'y a-t-il dans la chambre ? — Un lit et un bureau."
+      ],
+      [
+       "教室にだれがいますか。— だれもいません。",
+       "Qui est dans la classe ? — Personne."
+      ]
+     ]
+    }
+   ],
+   "qcm": [
+    {
+     "q": "« Il y a un chat » :",
+     "o": [
+      "{猫|ねこ}があります。",
+      "{猫|ねこ}がいます。"
+     ],
+     "a": 1,
+     "w": "Animal → います."
+    },
+    {
+     "q": "« J'ai une voiture » :",
+     "o": [
+      "車がいます。",
+      "車があります。"
+     ],
+     "a": 1,
+     "w": "Objet → あります (aussi pour « avoir »)."
+    },
+    {
+     "q": "La forme neutre négative de ある :",
+     "o": [
+      "あらない",
+      "ない",
+      "ありない"
+     ],
+     "a": 1,
+     "w": "ある → ない : à retenir par cœur."
+    },
+    {
+     "q": "« Le livre est sur la table » :",
+     "o": [
+      "本はテーブルの上にあります。",
+      "本はテーブルに上があります。",
+      "テーブルの本は上です。"
+     ],
+     "a": 0,
+     "w": "X は N の上に あります."
+    },
+    {
+     "q": "« Il y a un parc près de la gare » :",
+     "o": [
+      "{駅|えき}の近くに{公園|こうえん}があります。",
+      "{公園|こうえん}の近くに{駅|えき}があります。"
+     ],
+     "a": 0,
+     "w": "Le repère (la gare) vient avant の近く."
+    },
+    {
+     "q": "「部屋にだれがいますか。」 Il n'y a personne :",
+     "o": [
+      "だれもいません。",
+      "だれもありません。",
+      "だれがいません。"
+     ],
+     "a": 0,
+     "w": "Personne → だれも + いません (des gens)."
+    },
+    {
+     "q": "Un arbre, on dit :",
+     "o": [
+      "木がいます",
+      "木があります"
+     ],
+     "a": 1,
+     "w": "Une plante est vivante mais ne bouge pas : あります."
+    }
+   ],
+   "fill": [
+    {
+     "q": "兄弟が＿＿＿＿。(je n'ai pas de frères et sœurs, poli)",
+     "a": [
+      "いません"
+     ]
+    },
+    {
+     "q": "{机|つくえ}の＿にペンがあります。(sous)",
+     "a": [
+      "下",
+      "した"
+     ]
+    },
+    {
+     "q": "時間が＿＿＿＿か。(as-tu du temps ? poli)",
+     "a": [
+      "あります"
+     ]
+    },
+    {
+     "q": "犬は家の＿＿＿にいます。(derrière)",
+     "a": [
+      "後ろ",
+      "うしろ"
+     ]
+    },
+    {
+     "q": "{銀行|ぎんこう}は{駅|えき}の＿＿＿にあります。(juste à côté)",
+     "a": [
+      "となり",
+      "隣"
+     ]
+    }
+   ],
+   "trad": [
+    [
+     "J'ai une fille.",
+     "{娘|むすめ}がいます。"
+    ],
+    [
+     "Il y a une supérette à l'est de la gare.",
+     "{駅|えき}の東にコンビニがあります。"
+    ],
+    [
+     "Où est ton chat ? — Sous le lit.",
+     "{猫|ねこ}はどこにいますか。— ベッドの下にいます。"
+    ],
+    [
+     "Il n'y a rien dans le frigo.",
+     "{冷蔵庫|れいぞうこ}の中に何もありません。"
+    ],
+    [
+     "Près de la maison de Sakonji, il y a beaucoup d'arbres.",
+     "さこんじさんの家の近くに木がたくさんあります。"
+    ]
+   ],
+   "prod": {
+    "p": "Décris ton logement en 5 ou 6 phrases : les pièces, ce qu'il y a dedans et où (上, {隣|となり}, 前…), et qui y vit (いる).",
+    "m": "私の家はロンドンにあります。\n部屋が[三つ|みっつ]あります。\n台所に大きい{冷蔵庫|れいぞうこ}があります。\n{娘|むすめ}の部屋にはベッドと{机|つくえ}があります。\n{机|つくえ}の上に本がたくさんあります。\n{猫|ねこ}はいません。でも、{娘|むすめ}は{猫|ねこ}が{大好|だいす}きです！"
+   },
+   "vocab": [
+    [
+     "家",
+     "maison (いえ)"
+    ],
+    [
+     "うち",
+     "chez moi, maison"
+    ],
+    [
+     "部屋",
+     "pièce, chambre"
+    ],
+    [
+     "台所",
+     "cuisine (la pièce)"
+    ],
+    [
+     "お{風呂|ふろ}",
+     "bain, salle de bain"
+    ],
+    [
+     "トイレ",
+     "toilettes"
+    ],
+    [
+     "{庭|にわ}",
+     "jardin"
+    ],
+    [
+     "{窓|まど}",
+     "fenêtre"
+    ],
+    [
+     "ドア",
+     "porte"
+    ],
+    [
+     "{机|つくえ}",
+     "bureau (meuble)"
+    ],
+    [
+     "いす",
+     "chaise"
+    ],
+    [
+     "ベッド",
+     "lit"
+    ],
+    [
+     "{冷蔵庫|れいぞうこ}",
+     "réfrigérateur"
+    ],
+    [
+     "テレビ",
+     "télévision"
+    ],
+    [
+     "{階段|かいだん}",
+     "escalier"
+    ],
+    [
+     "二{階|かい}",
+     "1er étage (2e niveau)"
+    ],
+    [
+     "アパート",
+     "appartement, petit immeuble"
+    ],
+    [
+     "{隣|となり}",
+     "juste à côté, voisin"
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "jp": "[何人|なんにん]{家族|かぞく}？",
+   "sub": "la famille (la mienne, celle des autres), compteur 人",
+   "goal": "Parler de ta famille et de celle des autres avec les bons mots, et compter les personnes.",
+   "saveur": "Le texte 2 de Susume : la famille du narrateur tient en trois personnes, plus <b>Peanuts</b> le chien, et un grand frère au Japon. Susume (p. 116-119) insiste : on ne parle pas de <b>sa</b> famille comme de celle des <b>autres</b>. Côté animés, <b>Tanjiro</b> veille sur sa petite sœur Nezuko, et Killua a un grand frère… pas drôle du tout (ép. 10).",
+   "blocks": [
+    {
+     "h": "1. Ma famille, ta famille",
+     "p": "Pour les autres, on ajoute お / ご et さん. Attention : la lecture change parfois (父 ちち → お父さん おとうさん).",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>Sens</th><th>Ma famille</th><th>Celle des autres</th></tr></thead><tbody>\n<tr><td>père</td><td class=\"jp\">父（ちち）</td><td class=\"jp\">お父さん</td></tr>\n<tr><td>mère</td><td class=\"jp\">母（はは）</td><td class=\"jp\">お母さん</td></tr>\n<tr><td>grand frère</td><td class=\"jp\">兄（あに）</td><td class=\"jp\">お兄さん</td></tr>\n<tr><td>grande sœur</td><td class=\"jp\">姉（あね）</td><td class=\"jp\">お姉さん</td></tr>\n<tr><td>petit frère</td><td class=\"jp\">弟（おとうと）</td><td class=\"jp\">弟さん</td></tr>\n<tr><td>petite sœur</td><td class=\"jp\">妹（いもうと）</td><td class=\"jp\">妹さん</td></tr>\n<tr><td>parents</td><td class=\"jp\">両親（りょうしん）</td><td class=\"jp\">ご両親</td></tr>\n<tr><td>frères et sœurs</td><td class=\"jp\">兄弟（きょうだい）</td><td class=\"jp\">ご兄弟</td></tr>\n<tr><td>mari</td><td class=\"jp\">{夫|おっと}</td><td class=\"jp\">ご主人</td></tr>\n<tr><td>épouse</td><td class=\"jp\">{妻|つま}</td><td class=\"jp\">{奥|おく}さん</td></tr>\n<tr><td>enfant</td><td class=\"jp\">{子供|こども}</td><td class=\"jp\">お子さん</td></tr>\n<tr><td>fils</td><td class=\"jp\">{息子|むすこ}</td><td class=\"jp\">{息子|むすこ}さん</td></tr>\n<tr><td>fille</td><td class=\"jp\">{娘|むすめ}</td><td class=\"jp\">{娘|むすめ}さん</td></tr>\n<tr><td>grand-père</td><td class=\"jp\">{祖父|そふ}</td><td class=\"jp\">おじいさん</td></tr>\n<tr><td>grand-mère</td><td class=\"jp\">{祖母|そぼ}</td><td class=\"jp\">おばあさん</td></tr></tbody></table></div>"
+    },
+    {
+     "h": "2. Qui dit quoi ?",
+     "p": "Quand tu parles de <b>ta</b> famille à quelqu'un : 父, 母… Pour la famille de ton interlocuteur ou d'un tiers : お父さん, お母さん… Mais <b>à la maison</b>, on appelle ses propres parents お父さん, お母さん.",
+     "ex": [
+      [
+       "母は先生です。",
+       "Ma mère est enseignante."
+      ],
+      [
+       "お母さんは先生ですか。",
+       "Votre mère est-elle enseignante ?"
+      ],
+      [
+       "ご両親の仕事は何ですか。",
+       "Que font vos parents dans la vie ?"
+      ],
+      [
+       "お母さん、ただいま！",
+       "Maman, je suis rentré !"
+      ]
+     ]
+    },
+    {
+     "h": "3. Compter les personnes : 人",
+     "p": "1 et 2 sont irréguliers, et 4 se dit よにん (jamais « よんにん »). Combien ? [何人|なんにん] (courant) ou {何名様|なんめいさま} (au restaurant).",
+     "table": "<div class=\"scroll\"><table><tbody>\n<tr><td class=\"jp\">1 ひとり</td><td class=\"jp\">2 ふたり</td><td class=\"jp\">3 さんにん</td><td class=\"jp\">4 <b>よにん</b></td><td class=\"jp\">5 ごにん</td></tr>\n<tr><td class=\"jp\">6 ろくにん</td><td class=\"jp\">7 ななにん</td><td class=\"jp\">8 はちにん</td><td class=\"jp\">9 きゅうにん</td><td class=\"jp\">10 じゅうにん</td></tr></tbody></table></div>",
+     "ex": [
+      [
+       "[一人|ひとり]",
+       "une personne"
+      ],
+      [
+       "[二人|ふたり]",
+       "deux personnes"
+      ],
+      [
+       "[四人|よにん]",
+       "quatre personnes"
+      ],
+      [
+       "{何名様|なんめいさま}ですか。— [二人|ふたり]です。",
+       "Combien êtes-vous ? — Deux."
+      ]
+     ]
+    },
+    {
+     "h": "4. Présenter sa famille",
+     "p": "Deux tournures : « nous sommes quatre » (うちは[四人|よにん]{家族|かぞく}です), puis la liste avec と. Le compteur se place juste avant le verbe, sans particule (règle 31).",
+     "ex": [
+      [
+       "うちは[四人|よにん]{家族|かぞく}です。",
+       "Chez nous, on est quatre."
+      ],
+      [
+       "父と母と兄と私です。",
+       "Mon père, ma mère, mon grand frère et moi."
+      ],
+      [
+       "妹が[二人|ふたり]います。",
+       "J'ai deux petites sœurs."
+      ],
+      [
+       "ご兄弟はいますか。",
+       "Avez-vous des frères et sœurs ?"
+      ],
+      [
+       "いいえ、[一人っ子|ひとりっこ]です。",
+       "Non, je suis enfant unique."
+      ]
+     ]
+    },
+    {
+     "h": "5. で avec un nombre de personnes",
+     "p": "Après un nombre de personnes, で dit « à combien » on fait quelque chose : [一人|ひとり]で = seul, みんなで = tous ensemble.",
+     "ex": [
+      [
+       "兄は[一人|ひとり]で日本に住んでいます。",
+       "Mon grand frère vit seul au Japon."
+      ],
+      [
+       "[三人|さんにん]で行きます。",
+       "On y va à trois."
+      ],
+      [
+       "みんなで食べます。",
+       "On mange tous ensemble."
+      ]
+     ]
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Tu parles de ta mère à un collègue :",
+     "o": [
+      "お母さん",
+      "母",
+      "母さん"
+     ],
+     "a": 1,
+     "w": "Ta propre famille, devant les autres : 母."
+    },
+    {
+     "q": "Tu demandes à M. Mori si son fils est étudiant :",
+     "o": [
+      "森さんの{息子|むすこ}は学生ですか。",
+      "森さんの{息子|むすこ}さんは学生ですか。"
+     ],
+     "a": 1,
+     "w": "Le fils de ton interlocuteur : {息子|むすこ}さん."
+    },
+    {
+     "q": "« 4 personnes » :",
+     "o": [
+      "よんにん",
+      "よにん",
+      "しにん"
+     ],
+     "a": 1,
+     "w": "4 personnes : よにん."
+    },
+    {
+     "q": "« 2 personnes » :",
+     "o": [
+      "ににん",
+      "ふたり",
+      "ふたにん"
+     ],
+     "a": 1,
+     "w": "Irrégulier : ふたり."
+    },
+    {
+     "q": "「ご兄弟はいますか。」 Tu es enfant unique :",
+     "o": [
+      "はい、いません。",
+      "いいえ、[一人っ子|ひとりっこ]です。",
+      "はい、[一人|ひとり]です。"
+     ],
+     "a": 1,
+     "w": "いいえ + [一人っ子|ひとりっこ]です."
+    },
+    {
+     "q": "« J'ai deux grandes sœurs » :",
+     "o": [
+      "姉が[二人|ふたり]います。",
+      "[二人|ふたり]の姉があります。",
+      "姉は[二人|ふたり]あります。"
+     ],
+     "a": 0,
+     "w": "Compteur juste avant le verbe, et います pour des personnes."
+    },
+    {
+     "q": "Dans 兄は[一人|ひとり]で住んでいます, [一人|ひとり]で veut dire :",
+     "o": [
+      "une personne",
+      "seul",
+      "d'abord"
+     ],
+     "a": 1,
+     "w": "[一人|ひとり]で = seul (expression figée)."
+    }
+   ],
+   "fill": [
+    {
+     "q": "3 personnes (en kana)",
+     "a": [
+      "さんにん"
+     ]
+    },
+    {
+     "q": "1 personne (en kana)",
+     "a": [
+      "ひとり"
+     ]
+    },
+    {
+     "q": "« ma grande sœur » (en parlant de la tienne)",
+     "a": [
+      "あね",
+      "姉"
+     ]
+    },
+    {
+     "q": "« sa petite sœur » (la petite sœur de quelqu'un d'autre)",
+     "a": [
+      "いもうとさん",
+      "妹さん"
+     ]
+    },
+    {
+     "q": "うちは＿＿＿{家族|かぞく}です。(nous sommes cinq, en kana)",
+     "a": [
+      "ごにん",
+      "五人"
+     ]
+    }
+   ],
+   "trad": [
+    [
+     "Chez nous, on est trois.",
+     "うちは[三人|さんにん]{家族|かぞく}です。"
+    ],
+    [
+     "Que fait votre père dans la vie ?",
+     "お父さんの仕事は何ですか。"
+    ],
+    [
+     "J'ai une fille. Elle a huit ans.",
+     "{娘|むすめ}が[一人|ひとり]います。{八歳|はっさい}です。"
+    ],
+    [
+     "Ma mère et ma grande sœur habitent en France.",
+     "母と姉はフランスに住んでいます。"
+    ],
+    [
+     "Combien êtes-vous ? (au restaurant)",
+     "{何名様|なんめいさま}ですか。"
+    ]
+   ],
+   "prod": {
+    "p": "Présente ta famille en 6 à 8 phrases : combien vous êtes, qui (父, 母, {娘|むすめ}…), l'âge, le travail ou l'école de chacun, où ils habitent. Termine par une question polie sur la famille de ton correspondant (ご{家族|かぞく}, お子さん…).",
+    "m": "うちは[二人|ふたり]{家族|かぞく}です。\n{娘|むすめ}と私です。\n{娘|むすめ}は{八歳|はっさい}です。小学生です。\n両親はフランスに住んでいます。\n父は医者です。母は先生です。\n兄が[一人|ひとり]います。兄はパリに住んでいます。\n田中さんはお子さんがいますか。"
+   },
+   "vocab": [
+    [
+     "お父さん",
+     "père (de qqn) · papa"
+    ],
+    [
+     "お母さん",
+     "mère (de qqn) · maman"
+    ],
+    [
+     "お兄さん",
+     "grand frère (de qqn)"
+    ],
+    [
+     "お姉さん",
+     "grande sœur (de qqn)"
+    ],
+    [
+     "弟さん",
+     "petit frère (de qqn)"
+    ],
+    [
+     "妹さん",
+     "petite sœur (de qqn)"
+    ],
+    [
+     "ご両親",
+     "parents (de qqn)"
+    ],
+    [
+     "ご兄弟",
+     "frères et sœurs (de qqn)"
+    ],
+    [
+     "ご主人",
+     "mari (de qqn)"
+    ],
+    [
+     "{奥|おく}さん",
+     "épouse (de qqn)"
+    ],
+    [
+     "お子さん",
+     "enfant (de qqn)"
+    ],
+    [
+     "おじいさん",
+     "grand-père"
+    ],
+    [
+     "おばあさん",
+     "grand-mère"
+    ],
+    [
+     "おじさん",
+     "oncle"
+    ],
+    [
+     "おばさん",
+     "tante"
+    ],
+    [
+     "赤ちゃん",
+     "bébé"
+    ],
+    [
+     "[一人っ子|ひとりっこ]",
+     "enfant unique"
+    ],
+    [
+     "{家族|かぞく}",
+     "famille"
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "jp": "犬が{二匹|にひき}",
+   "sub": "compteurs ひき, つ, 本, まい, さつ, 台 ; particule で",
+   "goal": "Compter les animaux et les objets, et employer で pour le lieu d'une action, le moyen et la quantité.",
+   "saveur": "Dans un exercice de Susume, la famille du narrateur vit à quatre avec <b>deux chats</b> : 二{匹|ひき}の{猫|ねこ}. La règle 31 des 50 règles donne la page de compteurs à garder sous la main, et la règle 9 montre で au quotidien : des sushis aux baguettes, un retour chez les parents en shinkansen.",
+   "listen": true,
+   "blocks": [
+    {
+     "h": "1. Les petits animaux : {匹|ひき}",
+     "p": "Chiens, chats, poissons, insectes : tout animal plus petit qu'un humain. Le son change en 1, 3, 6, 8 et 10. Combien ? {何匹|なんびき}.",
+     "table": "<div class=\"scroll\"><table><tbody>\n<tr><td class=\"jp\">1 <b>いっぴき</b></td><td class=\"jp\">2 にひき</td><td class=\"jp\">3 <b>さんびき</b></td><td class=\"jp\">4 よんひき</td><td class=\"jp\">5 ごひき</td></tr>\n<tr><td class=\"jp\">6 <b>ろっぴき</b></td><td class=\"jp\">7 ななひき</td><td class=\"jp\">8 <b>はっぴき</b></td><td class=\"jp\">9 きゅうひき</td><td class=\"jp\">10 <b>じゅっぴき</b></td></tr></tbody></table></div>",
+     "ex": [
+      [
+       "犬が{一匹|いっぴき}います。",
+       "Il y a un chien."
+      ],
+      [
+       "{猫|ねこ}が{三匹|さんびき}います。",
+       "Il y a trois chats."
+      ],
+      [
+       "魚は{何匹|なんびき}いますか。",
+       "Combien y a-t-il de poissons ?"
+      ]
+     ]
+    },
+    {
+     "h": "2. Les objets : つ et les autres compteurs",
+     "p": "Le compteur passe-partout (jusqu'à 10) : ひとつ, ふたつ, みっつ, よっつ, いつつ, むっつ, ななつ, やっつ, ここのつ, とお. Combien ? いくつ. Les autres dépendent de la forme de l'objet.",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>Compteur</th><th>Pour…</th><th>Exemple</th></tr></thead><tbody>\n<tr><td class=\"jp\">つ</td><td>tout objet (jusqu'à 10)</td><td class=\"jp\">りんご[三つ|みっつ]</td></tr>\n<tr><td class=\"jp\">本（ほん）</td><td>objets longs : bouteilles, crayons</td><td class=\"jp\">ペン[二本|にほん]</td></tr>\n<tr><td class=\"jp\">{枚|まい}</td><td>objets plats : feuilles, billets, T-shirts</td><td class=\"jp\">シャツ{三枚|さんまい}</td></tr>\n<tr><td class=\"jp\">{冊|さつ}</td><td>livres, cahiers</td><td class=\"jp\">本{二冊|にさつ}</td></tr>\n<tr><td class=\"jp\">台（だい）</td><td>machines, véhicules</td><td class=\"jp\">車[一台|いちだい]</td></tr>\n<tr><td class=\"jp\">{個|こ}</td><td>petits objets</td><td class=\"jp\">{卵|たまご}{六個|ろっこ}</td></tr></tbody></table></div>",
+     "ex": [
+      [
+       "りんごを[三つ|みっつ]買いました。",
+       "J'ai acheté trois pommes."
+      ],
+      [
+       "ペンが[二本|にほん]あります。",
+       "Il y a deux stylos."
+      ],
+      [
+       "{漫画|まんが}を{五冊|ごさつ}読みました。",
+       "J'ai lu cinq mangas."
+      ]
+     ]
+    },
+    {
+     "h": "3. で : le lieu d'une action",
+     "p": "に = où l'on <b>est</b> (いる, ある). で = où l'on <b>fait</b> quelque chose (食べる, {働|はたら}く, {遊|あそ}ぶ, {勉強|べんきょう}する…).",
+     "ex": [
+      [
+       "弟は{公園|こうえん}で{遊|あそ}びます。",
+       "Mon petit frère joue au parc."
+      ],
+      [
+       "父は本屋で{働|はたら}いています。",
+       "Mon père travaille dans une librairie."
+      ],
+      [
+       "{図書館|としょかん}で{勉強|べんきょう}します。",
+       "J'étudie à la bibliothèque."
+      ],
+      [
+       "{公園|こうえん}に犬がいます。",
+       "Il y a un chien au parc (existence : に)."
+      ],
+      [
+       "{公園|こうえん}で犬と{遊|あそ}びます。",
+       "Je joue avec le chien au parc (action : で)."
+      ]
+     ]
+    },
+    {
+     "h": "4. で : le moyen",
+     "p": "Transport, outil, langue, source : 電車で, ペンで, 日本語で, テレビで. Pour poser la question : 何で（なんで） ou どうやって. Piège : « à pied » se dit 歩いて, sans で.",
+     "ex": [
+      [
+       "電車で会社に行きます。",
+       "Je vais au bureau en train."
+      ],
+      [
+       "おすしをはしで食べます。",
+       "Je mange les sushis avec des baguettes."
+      ],
+      [
+       "日本語で話します。",
+       "Je parle en japonais."
+      ],
+      [
+       "歩いて{帰|かえ}ります。",
+       "Je rentre à pied."
+      ]
+     ]
+    },
+    {
+     "h": "5. で : la quantité",
+     "p": "Après un nombre ou un compteur, で dit « à combien », « pour combien », « dans combien de temps ».",
+     "ex": [
+      [
+       "[三人|さんにん]で行きます。",
+       "On y va à trois."
+      ],
+      [
+       "このシャツは千円で買いました。",
+       "J'ai acheté cette chemise pour 1 000 yens."
+      ],
+      [
+       "あと五分で{帰|かえ}ります。",
+       "Je rentre dans cinq minutes."
+      ]
+     ]
+    }
+   ],
+   "qcm": [
+    {
+     "q": "« 3 chiens » :",
+     "o": [
+      "さんひき",
+      "さんびき",
+      "さんぴき"
+     ],
+     "a": 1,
+     "w": "3 + {匹|ひき} → さんびき."
+    },
+    {
+     "q": "« 1 chat » :",
+     "o": [
+      "いちひき",
+      "いっぴき",
+      "ひとひき"
+     ],
+     "a": 1,
+     "w": "1 + {匹|ひき} → いっぴき."
+    },
+    {
+     "q": "« Je mange avec des baguettes » :",
+     "o": [
+      "はしに食べます。",
+      "はしで食べます。",
+      "はしと食べます。"
+     ],
+     "a": 1,
+     "w": "Outil → で."
+    },
+    {
+     "q": "« Je joue au parc » :",
+     "o": [
+      "{公園|こうえん}に{遊|あそ}びます。",
+      "{公園|こうえん}で{遊|あそ}びます。"
+     ],
+     "a": 1,
+     "w": "Lieu d'une action → で."
+    },
+    {
+     "q": "« Il y a un chien dans le parc » :",
+     "o": [
+      "{公園|こうえん}で犬がいます。",
+      "{公園|こうえん}に犬がいます。"
+     ],
+     "a": 1,
+     "w": "Existence (いる) → に."
+    },
+    {
+     "q": "« Je vais au bureau à pied » :",
+     "o": [
+      "歩いて会社に行きます。",
+      "歩いてで会社に行きます。",
+      "足で会社に行きます。"
+     ],
+     "a": 0,
+     "w": "歩いて, sans で."
+    },
+    {
+     "q": "Pour compter des livres :",
+     "o": [
+      "{枚|まい}",
+      "{冊|さつ}",
+      "台"
+     ],
+     "a": 1,
+     "w": "Livres et cahiers : {冊|さつ}."
+    }
+   ],
+   "fill": [
+    {
+     "q": "6 petits animaux (en kana)",
+     "a": [
+      "ろっぴき"
+     ]
+    },
+    {
+     "q": "10 petits animaux (en kana)",
+     "a": [
+      "じゅっぴき",
+      "じっぴき"
+     ]
+    },
+    {
+     "q": "電車＿会社に行きます。",
+     "a": [
+      "で"
+     ]
+    },
+    {
+     "q": "先生は日本語＿話します。",
+     "a": [
+      "で"
+     ]
+    },
+    {
+     "q": "[三人|さんにん]＿{京都|きょうと}に行きました。(à trois)",
+     "a": [
+      "で"
+     ]
+    }
+   ],
+   "trad": [
+    [
+     "J'ai deux chats.",
+     "{猫|ねこ}が{二匹|にひき}います。"
+    ],
+    [
+     "Mon père travaille dans une banque.",
+     "父は{銀行|ぎんこう}で{働|はたら}いています。"
+    ],
+    [
+     "Je vais à la gare en bus.",
+     "バスで{駅|えき}に行きます。"
+    ],
+    [
+     "J'ai acheté trois pommes.",
+     "りんごを[三つ|みっつ]買いました。"
+    ],
+    [
+     "Mon grand frère vit seul au Japon.",
+     "兄は[一人|ひとり]で日本に住んでいます。"
+    ]
+   ],
+   "prod": {
+    "p": "Ta journée idéale au Japon, en 5 ou 6 phrases : comment tu te déplaces (で), où tu fais quoi (で), et ce que tu achètes, avec au moins deux compteurs différents.",
+    "m": "{新幹線|しんかんせん}で{京都|きょうと}に行きます。\n{駅|えき}の近くの店でラーメンを食べます。\n{神社|じんじゃ}で{猫|ねこ}を{二匹|にひき}見ます！\n本屋で{漫画|まんが}を{三冊|さんさつ}買います。\n{娘|むすめ}にTシャツを{二枚|にまい}買います。\n夜はホテルで[一人|ひとり]で日本語を{勉強|べんきょう}します。"
+   },
+   "vocab": [
+    [
+     "[一つ|ひとつ]",
+     "un (objet) : ひとつ"
+    ],
+    [
+     "[二つ|ふたつ]",
+     "deux : ふたつ"
+    ],
+    [
+     "[三つ|みっつ]",
+     "trois : みっつ"
+    ],
+    [
+     "[四つ|よっつ]",
+     "quatre : よっつ"
+    ],
+    [
+     "[五つ|いつつ]",
+     "cinq : いつつ"
+    ],
+    [
+     "[六つ|むっつ]",
+     "six : むっつ"
+    ],
+    [
+     "[七つ|ななつ]",
+     "sept : ななつ"
+    ],
+    [
+     "[八つ|やっつ]",
+     "huit : やっつ"
+    ],
+    [
+     "[九つ|ここのつ]",
+     "neuf : ここのつ"
+    ],
+    [
+     "[十|とお]",
+     "dix (objets) : とお"
+    ],
+    [
+     "いくつ",
+     "combien (d'objets)"
+    ],
+    [
+     "{何匹|なんびき}",
+     "combien d'animaux"
+    ],
+    [
+     "[何本|なんぼん]",
+     "combien d'objets longs"
+    ],
+    [
+     "{何枚|なんまい}",
+     "combien d'objets plats"
+    ],
+    [
+     "{何冊|なんさつ}",
+     "combien de livres"
+    ],
+    [
+     "[何台|なんだい]",
+     "combien de machines, de véhicules"
+    ],
+    [
+     "歩いて",
+     "à pied"
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "jp": "高くない",
+   "sub": "adjectifs en い et en な : présent, devant un nom, négatif",
+   "goal": "Reconnaître les deux familles d'adjectifs, les placer devant un nom et, surtout, les mettre au négatif sans faute.",
+   "saveur": "Examen Hunter (Animés, ép. 5 et 10) : les adjectifs sont le <b>Nen</b>. <b>Kurapika</b> t'apprend le négatif avec le moyen mnémotechnique du livre : pour mettre un adjectif en い au négatif, on lui plante un « <b>kunai</b> » (くない). C'est <b>l'erreur de ton test</b> (ひろいじゃない au lieu de ひろくない) : aujourd'hui, on la règle. Susume (p. 122-126) et les règles 25 et 26 des 50 règles disent la même chose.",
+   "blocks": [
+    {
+     "h": "1. Deux familles d'adjectifs",
+     "p": "<b>Adjectifs en い</b> : ils finissent par い et se conjuguent eux-mêmes (高い, 大きい, おいしい). <b>Adjectifs en な</b> : ils se comportent comme des noms, c'est です qui se conjugue (元気, {便利|べんり}, {好|す}き). Pas de genre ni de pluriel : 高い = cher, chère, chers.",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>En い</th><th>En な</th></tr></thead><tbody>\n<tr><td class=\"jp\">高い (cher, haut)</td><td class=\"jp\">元気 (en forme)</td></tr>\n<tr><td class=\"jp\">大きい (grand)</td><td class=\"jp\">{便利|べんり} (pratique)</td></tr>\n<tr><td class=\"jp\">新しい (neuf)</td><td class=\"jp\">{静|しず}か (calme)</td></tr>\n<tr><td class=\"jp\">{面白|おもしろ}い (drôle)</td><td class=\"jp\">{好|す}き (aimé)</td></tr></tbody></table></div>",
+     "after": "<p class=\"warn\">Faux amis : きれい, ゆうめい (有名), きらい et げんき finissent par い mais sont des adjectifs en な. Astuce en kana : un vrai adjectif en い finit par あい, いい, うい ou おい (たかい, おいしい, さむい, おおきい) ; え + い (きれい, ゆうめい) signale un adjectif en な.</p>"
+    },
+    {
+     "h": "2. Devant un nom",
+     "p": "Adjectif en い + nom, directement. Adjectif en な + <b>な</b> + nom. 大きい et 小さい ont aussi une forme 大きな / 小さな, seulement devant un nom.",
+     "ex": [
+      [
+       "高い車",
+       "une voiture chère"
+      ],
+      [
+       "元気な犬",
+       "un chien plein d'énergie"
+      ],
+      [
+       "有名な場所",
+       "un endroit célèbre"
+      ],
+      [
+       "{若|わか}いハンター",
+       "un jeune hunter"
+      ],
+      [
+       "大きな家",
+       "une grande maison"
+      ]
+     ]
+    },
+    {
+     "h": "3. Négatif en い : le kunai くない",
+     "p": "On <b>remplace</b> le い final par くない, puis on ajoute です pour la politesse. <span class=\"warn\" style=\"display:block\">❌ 高いじゃない　❌ 高いくない　→　✅ 高くない(です)</span>",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>Adjectif</th><th>Négatif neutre</th><th>Négatif poli</th></tr></thead><tbody>\n<tr><td class=\"jp\">高い</td><td class=\"jp\">高くない</td><td class=\"jp\">高くないです</td></tr>\n<tr><td class=\"jp\">広い</td><td class=\"jp\">広くない</td><td class=\"jp\">広くないです</td></tr>\n<tr><td class=\"jp\">おいしい</td><td class=\"jp\">おいしくない</td><td class=\"jp\">おいしくないです</td></tr>\n<tr><td class=\"jp\">{寒|さむ}い</td><td class=\"jp\">{寒|さむ}くない</td><td class=\"jp\">{寒|さむ}くないです</td></tr></tbody></table></div>",
+     "ex": [
+      [
+       "今日は{寒|さむ}くないです。",
+       "Il ne fait pas froid aujourd'hui."
+      ],
+      [
+       "この部屋は広くないです。",
+       "Cette pièce n'est pas grande."
+      ],
+      [
+       "ヒソカは{優|やさ}しくない。",
+       "Hisoka n'est pas gentil."
+      ],
+      [
+       "キルアのお兄さんは{面白|おもしろ}くない。",
+       "Le grand frère de Killua n'est pas drôle."
+      ]
+     ],
+     "after": "<p class=\"note\">À l'écrit soigné, on trouve aussi 高くありません. Les deux sont corrects.</p>"
+    },
+    {
+     "h": "4. Négatif en な : じゃないです",
+     "p": "L'adjectif ne bouge pas : on met です au négatif, comme pour un nom. À l'oral : じゃないです ; à l'écrit : ではありません.",
+     "ex": [
+      [
+       "ミトさんは元気じゃないです。",
+       "Mito ne va pas bien."
+      ],
+      [
+       "この車は{便利|べんり}じゃないです。",
+       "Cette voiture n'est pas pratique."
+      ],
+      [
+       "{納豆|なっとう}が{好|す}きではありません。",
+       "Je n'aime pas le natto."
+      ]
+     ]
+    },
+    {
+     "h": "5. いい → よくない, et あまり",
+     "p": "いい (bien, bon) se conjugue à partir de よい : よくない, jamais « いくない ». Même chose pour かっこいい → かっこよくない. あまり + négatif = « pas très » ; とても + affirmatif = « très ».",
+     "ex": [
+      [
+       "今日は天気がよくないです。",
+       "Il ne fait pas beau aujourd'hui."
+      ],
+      [
+       "この{漫画|まんが}はあまりよくない。",
+       "Ce manga n'est pas terrible."
+      ],
+      [
+       "日本語はあまり{難|むずか}しくないです。",
+       "Le japonais n'est pas très difficile."
+      ],
+      [
+       "東京はとても大きいです。",
+       "Tokyo est très grand."
+      ]
+     ]
+    }
+   ],
+   "qcm": [
+    {
+     "q": "広い au négatif :",
+     "o": [
+      "広いじゃない",
+      "広くない",
+      "広くじゃない"
+     ],
+     "a": 1,
+     "w": "Le kunai : い → くない. C'était l'erreur de ton test."
+    },
+    {
+     "q": "{静|しず}か au négatif poli (oral) :",
+     "o": [
+      "{静|しず}かくないです",
+      "{静|しず}かじゃないです",
+      "{静|しず}かないです"
+     ],
+     "a": 1,
+     "w": "Adjectif en な : c'est です qui passe au négatif."
+    },
+    {
+     "q": "いい au négatif :",
+     "o": [
+      "いくない",
+      "よくない",
+      "いいじゃない"
+     ],
+     "a": 1,
+     "w": "いい se conjugue avec よ : よくない."
+    },
+    {
+     "q": "« un chien plein d'énergie » :",
+     "o": [
+      "元気犬",
+      "元気な犬",
+      "元気い犬"
+     ],
+     "a": 1,
+     "w": "Adjectif en な + な + nom."
+    },
+    {
+     "q": "Lequel est un adjectif en な ?",
+     "o": [
+      "高い",
+      "きれい",
+      "新しい"
+     ],
+     "a": 1,
+     "w": "きれい : faux ami, c'est un adjectif en な."
+    },
+    {
+     "q": "« Ce n'est pas très cher » :",
+     "o": [
+      "あまり高いです。",
+      "あまり高くないです。",
+      "とても高くないです。"
+     ],
+     "a": 1,
+     "w": "あまり + négatif."
+    },
+    {
+     "q": "{好|す}き au négatif :",
+     "o": [
+      "{好|す}きくない",
+      "{好|す}きじゃない"
+     ],
+     "a": 1,
+     "w": "{好|す}き est un adjectif en な, malgré le き."
+    }
+   ],
+   "fill": [
+    {
+     "q": "大きい → négatif poli",
+     "a": [
+      "大きくないです",
+      "おおきくないです",
+      "大きくありません"
+     ]
+    },
+    {
+     "q": "{便利|べんり} → négatif poli (oral)",
+     "a": [
+      "べんりじゃないです",
+      "便利じゃないです",
+      "便利ではありません"
+     ]
+    },
+    {
+     "q": "いい → négatif neutre",
+     "a": [
+      "よくない"
+     ]
+    },
+    {
+     "q": "おいしい → négatif neutre",
+     "a": [
+      "おいしくない"
+     ]
+    },
+    {
+     "q": "有名 + 人 (« une personne célèbre »)",
+     "a": [
+      "有名な人",
+      "ゆうめいなひと"
+     ]
+    }
+   ],
+   "trad": [
+    [
+     "Il ne fait pas froid aujourd'hui.",
+     "今日は{寒|さむ}くないです。"
+    ],
+    [
+     "Ma chambre n'est pas grande.",
+     "私の部屋は広くないです。"
+    ],
+    [
+     "Je n'aime pas le natto.",
+     "{納豆|なっとう}が{好|す}きじゃないです。"
+    ],
+    [
+     "Ce n'est pas un endroit très connu.",
+     "あまり有名な場所じゃないです。"
+    ],
+    [
+     "Le japonais n'est pas difficile !",
+     "日本語は{難|むずか}しくないです！"
+    ]
+   ],
+   "prod": {
+    "p": "Décris ta ville ou ton quartier en 6 phrases : 3 affirmatives et 3 négatives, avec au moins deux adjectifs en い et deux en な (dont un devant un nom).",
+    "m": "ロンドンは大きい町です。\nとてもにぎやかです。\nでも、あまり{静|しず}かじゃないです。\n{家賃|やちん}は安くないです！\n天気はあまりよくないです。\nきれいな{公園|こうえん}がたくさんあります。"
+   },
+   "vocab": [
+    [
+     "大きい・小さい",
+     "grand · petit"
+    ],
+    [
+     "高い・安い",
+     "cher · bon marché"
+    ],
+    [
+     "高い・{低|ひく}い",
+     "haut · bas"
+    ],
+    [
+     "長い・{短|みじか}い",
+     "long · court"
+    ],
+    [
+     "新しい・古い",
+     "neuf · vieux"
+    ],
+    [
+     "{暑|あつ}い・{寒|さむ}い",
+     "chaud · froid (météo)"
+    ],
+    [
+     "多い・少ない",
+     "nombreux · peu nombreux"
+    ],
+    [
+     "広い・{狭|せま}い",
+     "spacieux · étroit"
+    ],
+    [
+     "重い・{軽|かる}い",
+     "lourd · léger"
+    ],
+    [
+     "近い・{遠|とお}い",
+     "proche · loin"
+    ],
+    [
+     "いい・{悪|わる}い",
+     "bien · mauvais"
+    ],
+    [
+     "{面白|おもしろ}い・つまらない",
+     "intéressant · ennuyeux"
+    ],
+    [
+     "{難|むずか}しい・やさしい",
+     "difficile · facile"
+    ],
+    [
+     "明るい・{暗|くら}い",
+     "clair · sombre"
+    ],
+    [
+     "{便利|べんり}な・{不便|ふべん}な",
+     "pratique · peu pratique"
+    ],
+    [
+     "にぎやかな・{静|しず}かな",
+     "animé · calme"
+    ]
+   ]
+  },
+  {
+   "n": 10,
+   "jp": "おいしかった",
+   "sub": "adjectifs au passé, くて / で, adverbes く / に",
+   "goal": "Mettre un adjectif au passé (affirmatif et négatif), relier deux adjectifs et transformer un adjectif en adverbe.",
+   "saveur": "Susume (p. 122-129) donne la conjugaison complète, avec un avertissement en gras : « c'était bon », c'est おいしかったです, jamais おいしいでした. La règle 25 des 50 règles le confirme avec {寒|さむ}かった (il faisait froid hier) et un film qui n'était « pas bien » : よくなかった. Dans le livre Animés, le passé des adjectifs n'arrive qu'à l'ép. 18 : tu prends de l'avance.",
+   "blocks": [
+    {
+     "h": "1. Passé des adjectifs en い : かった",
+     "p": "On remplace い par <b>かった</b> (passé) ou <b>くなかった</b> (passé négatif), puis です. いい devient よかった.",
+     "ex": [
+      [
+       "おいしかったです。",
+       "C'était délicieux."
+      ],
+      [
+       "{昨日|きのう}は{寒|さむ}かったです。",
+       "Hier, il faisait froid."
+      ],
+      [
+       "映画は{面白|おもしろ}くなかったです。",
+       "Le film n'était pas intéressant."
+      ],
+      [
+       "{旅行|りょこう}はよかったです。",
+       "Le voyage était bien."
+      ]
+     ],
+     "after": "<p class=\"warn\">❌ おいしいでした　❌ よかったでした : です ne porte jamais le passé d'un adjectif en い.</p>"
+    },
+    {
+     "h": "2. Passé des adjectifs en な : でした",
+     "p": "Comme pour un nom : でした, じゃなかったです (oral) ou ではありませんでした (écrit).",
+     "ex": [
+      [
+       "{京都|きょうと}はきれいでした。",
+       "Kyoto était beau."
+      ],
+      [
+       "先週は{暇|ひま}じゃなかったです。",
+       "La semaine dernière, je n'étais pas libre."
+      ],
+      [
+       "{子供|こども}のころ、{野菜|やさい}が{好|す}きじゃなかったです。",
+       "Enfant, je n'aimais pas les légumes."
+      ]
+     ]
+    },
+    {
+     "h": "3. Le tableau complet (forme polie)",
+     "table": "<div class=\"scroll\"><table><thead><tr><th></th><th>高い (en い)</th><th>いい</th><th>{静|しず}か (en な)</th></tr></thead><tbody>\n<tr><td>Présent</td><td class=\"jp\">高いです</td><td class=\"jp\">いいです</td><td class=\"jp\">{静|しず}かです</td></tr>\n<tr><td>Négatif</td><td class=\"jp\">高くないです</td><td class=\"jp\">よくないです</td><td class=\"jp\">{静|しず}かじゃないです</td></tr>\n<tr><td>Passé</td><td class=\"jp\">高かったです</td><td class=\"jp\">よかったです</td><td class=\"jp\">{静|しず}かでした</td></tr>\n<tr><td>Passé négatif</td><td class=\"jp\">高くなかったです</td><td class=\"jp\">よくなかったです</td><td class=\"jp\">{静|しず}かじゃなかったです</td></tr></tbody></table></div>",
+     "after": "<p class=\"note\">Forme neutre (entre amis, animés) : on enlève です pour les adjectifs en い (高かった) ; pour ceux en な, でした devient だった (しずかだった).</p>"
+    },
+    {
+     "h": "4. Relier deux adjectifs : くて / で",
+     "p": "Jamais avec と. い → <b>くて</b> (いい → よくて). な → <b>で</b>. C'est le dernier adjectif qui porte le temps et la politesse.",
+     "ex": [
+      [
+       "{優|やさ}しくてかわいい{娘|むすめ}",
+       "une fille gentille et mignonne"
+      ],
+      [
+       "安くておいしい店",
+       "un restaurant bon marché et bon"
+      ],
+      [
+       "元気でかわいい犬",
+       "un chien vif et mignon"
+      ],
+      [
+       "{京都|きょうと}は{静|しず}かできれいでした。",
+       "Kyoto était calme et beau."
+      ],
+      [
+       "この部屋は広くて明るいです。",
+       "Cette pièce est grande et lumineuse."
+      ]
+     ]
+    },
+    {
+     "h": "5. Adjectif → adverbe : く / に",
+     "p": "Devant un verbe, い → <b>く</b>, な → <b>に</b>. Très utile avec なります (devenir).",
+     "ex": [
+      [
+       "{優|やさ}しく話します。",
+       "Je parle gentiment."
+      ],
+      [
+       "早く起きます。",
+       "Je me lève tôt."
+      ],
+      [
+       "{静|しず}かに{勉強|べんきょう}します。",
+       "J'étudie au calme."
+      ],
+      [
+       "{寒|さむ}くなりました。",
+       "Il s'est mis à faire froid."
+      ],
+      [
+       "日本語が上手になりました！",
+       "Je suis devenu bon en japonais !"
+      ]
+     ]
+    }
+   ],
+   "qcm": [
+    {
+     "q": "« C'était délicieux » :",
+     "o": [
+      "おいしいでした。",
+      "おいしかったです。",
+      "おいしくでした。"
+     ],
+     "a": 1,
+     "w": "い → かった + です."
+    },
+    {
+     "q": "いい au passé :",
+     "o": [
+      "いかった",
+      "よかった",
+      "いいでした"
+     ],
+     "a": 1,
+     "w": "いい → よかった."
+    },
+    {
+     "q": "きれい au passé poli :",
+     "o": [
+      "きれいかったです",
+      "きれいでした"
+     ],
+     "a": 1,
+     "w": "Adjectif en な : でした."
+    },
+    {
+     "q": "« Ce n'était pas cher » :",
+     "o": [
+      "高くなかったです。",
+      "高いじゃなかったです。",
+      "高くないでした。"
+     ],
+     "a": 0,
+     "w": "い → くなかった + です."
+    },
+    {
+     "q": "« gentil et mignon » :",
+     "o": [
+      "{優|やさ}しいとかわいい",
+      "{優|やさ}しくてかわいい",
+      "{優|やさ}しいでかわいい"
+     ],
+     "a": 1,
+     "w": "い → くて."
+    },
+    {
+     "q": "« calme et propre » :",
+     "o": [
+      "{静|しず}かくてきれい",
+      "{静|しず}かできれい",
+      "{静|しず}かときれい"
+     ],
+     "a": 1,
+     "w": "な → で."
+    },
+    {
+     "q": "« Elle est devenue célèbre » :",
+     "o": [
+      "有名くなりました。",
+      "有名になりました。"
+     ],
+     "a": 1,
+     "w": "Adjectif en な → に + なります."
+    }
+   ],
+   "fill": [
+    {
+     "q": "楽しい → passé poli",
+     "a": [
+      "楽しかったです",
+      "たのしかったです"
+     ]
+    },
+    {
+     "q": "元気 → passé négatif poli (oral)",
+     "a": [
+      "げんきじゃなかったです",
+      "元気じゃなかったです",
+      "元気ではありませんでした"
+     ]
+    },
+    {
+     "q": "安い + おいしい (« bon marché et délicieux »)",
+     "a": [
+      "安くておいしい",
+      "やすくておいしい"
+     ]
+    },
+    {
+     "q": "早い → adverbe",
+     "a": [
+      "早く",
+      "はやく"
+     ]
+    },
+    {
+     "q": "上手 → « devenir doué » (poli)",
+     "a": [
+      "上手になります",
+      "じょうずになります"
+     ]
+    }
+   ],
+   "trad": [
+    [
+     "Le voyage au Japon était super.",
+     "日本の{旅行|りょこう}はとてもよかったです。"
+    ],
+    [
+     "Hier, il ne faisait pas chaud.",
+     "{昨日|きのう}は{暑|あつ}くなかったです。"
+    ],
+    [
+     "Kyoto était calme et beau.",
+     "{京都|きょうと}は{静|しず}かできれいでした。"
+    ],
+    [
+     "Ma fille est gentille et drôle.",
+     "{娘|むすめ}は{優|やさ}しくて{面白|おもしろ}いです。"
+    ],
+    [
+     "Il s'est mis à faire froid.",
+     "{寒|さむ}くなりました。"
+    ]
+   ],
+   "prod": {
+    "p": "Raconte un souvenir (un voyage, un repas, un week-end) en 6 phrases : au moins 3 adjectifs au passé (dont un négatif), une liaison くて / で et un adjectif + なりました.",
+    "m": "去年、{娘|むすめ}と{京都|きょうと}に行きました。\n天気はとてもよかったです。\n{神社|じんじゃ}は{静|しず}かできれいでした。\nラーメンは安くておいしかったです。\nでも、ホテルはあまり広くなかったです。\n{娘|むすめ}は日本が{大好|だいす}きになりました！"
+   },
+   "vocab": [
+    [
+     "{便利|べんり}な",
+     "pratique"
+    ],
+    [
+     "有名な",
+     "célèbre"
+    ],
+    [
+     "{暇|ひま}な",
+     "libre, désœuvré"
+    ],
+    [
+     "{忙|いそが}しい",
+     "occupé"
+    ],
+    [
+     "{簡単|かんたん}な",
+     "simple, facile"
+    ],
+    [
+     "大切な",
+     "précieux, important"
+    ],
+    [
+     "{大丈夫|だいじょうぶ}な",
+     "ça va, sans problème"
+    ],
+    [
+     "楽しい",
+     "amusant, agréable"
+    ],
+    [
+     "おいしい",
+     "bon, délicieux"
+    ],
+    [
+     "まずい",
+     "mauvais (au goût)"
+    ],
+    [
+     "{甘|あま}い",
+     "sucré"
+    ],
+    [
+     "辛い",
+     "épicé"
+    ],
+    [
+     "速い",
+     "rapide"
+    ],
+    [
+     "{遅|おそ}い",
+     "lent, tard"
+    ],
+    [
+     "強い",
+     "fort"
+    ],
+    [
+     "弱い",
+     "faible"
+    ],
+    [
+     "早く",
+     "tôt (adverbe)"
+    ],
+    [
+     "なる",
+     "devenir · groupe 1"
+    ]
+   ]
+  },
+  {
+   "n": 11,
+   "jp": "私の{家族|かぞく}",
+   "sub": "bilan de l'unité 2",
+   "goal": "Tout réunir pour lire, puis écrire, un vrai portrait de famille.",
+   "saveur": "L'exercice 5 de Susume est un mini-portrait de famille (métiers, animaux, école) : c'est le modèle de ton bilan. Tous tes maîtres de l'unité y passent : Sasuke (ます), Kakashi (ません), Chopper et Robin (と, も), Shanks (が), Tanjiro (いる, ある) et Kurapika (くない).",
+   "blocks": [
+    {
+     "h": "1. Lis le portrait de Yui",
+     "p": "Un texte original, à la manière de Susume. Lis, écoute, puis cache la traduction et vérifie que tu comprends tout.",
+     "ex": [
+      [
+       "私の名前はゆいです。高校生です。",
+       "Je m'appelle Yui. Je suis lycéenne."
+      ],
+      [
+       "うちは[四人|よにん]{家族|かぞく}です。父と母と姉と私です。",
+       "Nous sommes quatre : mon père, ma mère, ma grande sœur et moi."
+      ],
+      [
+       "{猫|ねこ}も{二匹|にひき}います。白くて小さい{猫|ねこ}です。",
+       "Il y a aussi deux chats. Ce sont des chats blancs et petits."
+      ],
+      [
+       "父は{銀行|ぎんこう}で{働|はたら}いています。とても{忙|いそが}しいです。",
+       "Mon père travaille dans une banque. Il est très occupé."
+      ],
+      [
+       "母は{料理|りょうり}が上手です。母の{料理|りょうり}はいつもおいしいです。",
+       "Ma mère est douée en cuisine. Ses plats sont toujours délicieux."
+      ],
+      [
+       "姉は大学生です。[一人|ひとり]で東京に住んでいます。",
+       "Ma grande sœur est étudiante. Elle vit seule à Tokyo."
+      ],
+      [
+       "先週、姉が家に来ました。みんなで{晩|ばん}ご{飯|はん}を食べました。楽しかったです！",
+       "La semaine dernière, ma sœur est venue à la maison. On a dîné tous ensemble. C'était super !"
+      ]
+     ]
+    },
+    {
+     "h": "2. Les particules de l'unité",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>Particule</th><th>Rôle</th><th>Exemple</th></tr></thead><tbody>\n<tr><td class=\"jp\">は</td><td>thème</td><td class=\"jp\">姉は大学生です。</td></tr>\n<tr><td class=\"jp\">が</td><td>sujet ; interrogatif ; {好|す}き, 上手 ; « mais »</td><td class=\"jp\">母は{料理|りょうり}が上手です。</td></tr>\n<tr><td class=\"jp\">と</td><td>« et » (liste complète) ; « avec »</td><td class=\"jp\">父と母 · 姉と行きます</td></tr>\n<tr><td class=\"jp\">や</td><td>« et, entre autres »</td><td class=\"jp\">パンや{果物|くだもの}</td></tr>\n<tr><td class=\"jp\">も</td><td>« aussi », « non plus »</td><td class=\"jp\">{猫|ねこ}もいます。</td></tr>\n<tr><td class=\"jp\">に</td><td>lieu où l'on est (いる, ある, 住む)</td><td class=\"jp\">東京に住んでいます。</td></tr>\n<tr><td class=\"jp\">で</td><td>lieu d'une action ; moyen ; quantité</td><td class=\"jp\">{銀行|ぎんこう}で{働|はたら}きます · 電車で · みんなで</td></tr></tbody></table></div>"
+    },
+    {
+     "h": "3. Les conjugaisons de l'unité (forme polie)",
+     "table": "<div class=\"scroll\"><table><thead><tr><th></th><th>Verbe 行く</th><th>En い : 高い</th><th>En な : {静|しず}か</th><th>Nom : 学生</th></tr></thead><tbody>\n<tr><td>Présent</td><td class=\"jp\">行きます</td><td class=\"jp\">高いです</td><td class=\"jp\">{静|しず}かです</td><td class=\"jp\">学生です</td></tr>\n<tr><td>Négatif</td><td class=\"jp\">行きません</td><td class=\"jp\">高くないです</td><td class=\"jp\">{静|しず}かじゃないです</td><td class=\"jp\">学生じゃないです</td></tr>\n<tr><td>Passé</td><td class=\"jp\">行きました</td><td class=\"jp\">高かったです</td><td class=\"jp\">{静|しず}かでした</td><td class=\"jp\">学生でした</td></tr>\n<tr><td>Passé négatif</td><td class=\"jp\">行きませんでした</td><td class=\"jp\">高くなかったです</td><td class=\"jp\">{静|しず}かじゃなかったです</td><td class=\"jp\">学生じゃなかったです</td></tr></tbody></table></div>",
+     "after": "<p class=\"note\">Remarque : l'adjectif en な et le nom se conjuguent exactement de la même façon. Seul l'adjectif en い fait bande à part.</p>"
+    },
+    {
+     "h": "4. Les dix pièges de l'unité",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>❌</th><th>✅</th></tr></thead><tbody>\n<tr><td class=\"jp\">{帰|かえ}ます</td><td class=\"jp\">{帰|かえ}ります</td></tr>\n<tr><td class=\"jp\">くない (来る)</td><td class=\"jp\">こない</td></tr>\n<tr><td class=\"jp\">広いじゃない</td><td class=\"jp\">広くない</td></tr>\n<tr><td class=\"jp\">いくない</td><td class=\"jp\">よくない</td></tr>\n<tr><td class=\"jp\">おいしいでした</td><td class=\"jp\">おいしかったです</td></tr>\n<tr><td class=\"jp\">元気犬</td><td class=\"jp\">元気な犬</td></tr>\n<tr><td class=\"jp\">{猫|ねこ}を{好|す}きです</td><td class=\"jp\">{猫|ねこ}が{好|す}きです</td></tr>\n<tr><td class=\"jp\">{猫|ねこ}があります</td><td class=\"jp\">{猫|ねこ}がいます</td></tr>\n<tr><td class=\"jp\">{公園|こうえん}に{遊|あそ}びます</td><td class=\"jp\">{公園|こうえん}で{遊|あそ}びます</td></tr>\n<tr><td class=\"jp\">よんにん · さんひき</td><td class=\"jp\">よにん · さんびき</td></tr></tbody></table></div>"
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Dans le texte, 白くて小さい{猫|ねこ} veut dire :",
+     "o": [
+      "des chats blancs et petits",
+      "des chats blancs, pas petits",
+      "un petit chat dans une boîte blanche"
+     ],
+     "a": 0,
+     "w": "白い → 白くて : « blanc et… »."
+    },
+    {
+     "q": "Pourquoi {銀行|ぎんこう}で (et pas に) dans 父は{銀行|ぎんこう}で{働|はたら}いています ?",
+     "o": [
+      "で = lieu d'une action",
+      "で = moyen",
+      "に est impossible avec {銀行|ぎんこう}"
+     ],
+     "a": 0,
+     "w": "{働|はたら}く est une action : で. Pour l'existence (いる, ある), ce serait に."
+    },
+    {
+     "q": "« Ma grande sœur vit seule » :",
+     "o": [
+      "姉は[一人|ひとり]に住んでいます。",
+      "姉は[一人|ひとり]で住んでいます。"
+     ],
+     "a": 1,
+     "w": "[一人|ひとり]で = seul."
+    },
+    {
+     "q": "« La soirée n'était pas amusante » :",
+     "o": [
+      "楽しいじゃなかったです。",
+      "楽しくなかったです。",
+      "楽しくないでした。"
+     ],
+     "a": 1,
+     "w": "い → くなかった + です."
+    },
+    {
+     "q": "« Il n'y a personne à la maison » :",
+     "o": [
+      "家にだれもいません。",
+      "家にだれもありません。",
+      "家はだれがいません。"
+     ],
+     "a": 0,
+     "w": "Des personnes → いません ; だれも + négatif."
+    },
+    {
+     "q": "「ご兄弟は？」 Tu as un petit frère :",
+     "o": [
+      "弟さんがいます。",
+      "弟がいます。"
+     ],
+     "a": 1,
+     "w": "Ta propre famille : 弟, sans さん."
+    },
+    {
+     "q": "« Mon père comme moi aimons le foot » :",
+     "o": [
+      "父も私もサッカーが{好|す}きです。",
+      "父と私もサッカーを{好|す}きです。"
+     ],
+     "a": 0,
+     "w": "A も B も, et {好|す}き → が."
+    }
+   ],
+   "fill": [
+    {
+     "q": "姉は東京＿住んでいます。",
+     "a": [
+      "に"
+     ]
+    },
+    {
+     "q": "母は{料理|りょうり}＿上手です。",
+     "a": [
+      "が"
+     ]
+    },
+    {
+     "q": "{猫|ねこ}が二＿＿います。(le compteur, en kana)",
+     "a": [
+      "ひき"
+     ]
+    },
+    {
+     "q": "{静|しず}か → passé poli",
+     "a": [
+      "しずかでした",
+      "静かでした"
+     ]
+    },
+    {
+     "q": "来る → forme en ない",
+     "a": [
+      "こない",
+      "来ない"
+     ]
+    }
+   ],
+   "trad": [
+    [
+     "Nous sommes quatre : mes parents, ma petite sœur et moi.",
+     "うちは[四人|よにん]{家族|かぞく}です。両親と妹と私です。"
+    ],
+    [
+     "Ma petite sœur est collégienne.",
+     "妹は中学生です。"
+    ],
+    [
+     "Mon grand-père n'est pas très en forme.",
+     "{祖父|そふ}はあまり元気じゃないです。"
+    ],
+    [
+     "Le week-end dernier, nous avons mangé au restaurant à quatre.",
+     "先週末、[四人|よにん]でレストランで食べました。"
+    ],
+    [
+     "Votre fille est très mignonne !",
+     "{娘|むすめ}さんはとてもかわいいですね！"
+    ]
+   ],
+   "prod": {
+    "p": "Bilan de l'unité : le portrait de ta famille en 8 à 10 phrases. Combien vous êtes ; qui fait quoi et où (で) ; qui aime quoi (が{好|す}き) ; un animal ou un objet chez vous (いる, ある) ; deux adjectifs au négatif ; un souvenir au passé. Envoie-le à Claude : ce texte servira de base au retour.",
+    "m": "私の{家族|かぞく}を{紹介|しょうかい}します。\nうちは[二人|ふたり]{家族|かぞく}です。{娘|むすめ}と私です。\n{娘|むすめ}は{八歳|はっさい}です。明るくて{優|やさ}しい子です。\n{娘|むすめ}は絵が上手です。{猫|ねこ}が{大好|だいす}きです。\nでも、うちには{猫|ねこ}がいません。\n私はロンドンの会社で{働|はたら}いています。\n仕事は{忙|いそが}しいですが、あまり{難|むずか}しくないです。\n両親はフランスに住んでいます。\n去年、両親がロンドンに来ました。みんなで{公園|こうえん}に行きました。\nとても楽しかったです！"
+   },
+   "vocab": [
+    [
+     "電気",
+     "électricité, lumière"
+    ],
+    [
+     "つける",
+     "allumer · groupe 2"
+    ],
+    [
+     "{消|け}す",
+     "éteindre · groupe 1"
+    ],
+    [
+     "開ける",
+     "ouvrir · groupe 2"
+    ],
+    [
+     "{閉|し}める",
+     "fermer · groupe 2"
+    ],
+    [
+     "エアコン",
+     "climatisation"
+    ],
+    [
+     "ストーブ",
+     "chauffage (poêle)"
+    ],
+    [
+     "{暖|あたた}かい",
+     "doux, bien chaud"
+    ],
+    [
+     "{涼|すず}しい",
+     "frais (agréable)"
+    ],
+    [
+     "住所",
+     "adresse"
+    ],
+    [
+     "近所",
+     "voisinage"
+    ],
+    [
+     "マンション",
+     "immeuble, résidence"
+    ],
+    [
+     "{引っ越し|ひっこし}",
+     "déménagement"
+    ],
+    [
+     "[大家|おおや]さん",
+     "propriétaire"
+    ],
+    [
+     "{家賃|やちん}",
+     "loyer"
+    ],
+    [
+     "かぎ",
+     "clé"
+    ]
+   ]
+  }
+ ]
+}
