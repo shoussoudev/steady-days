@@ -1,0 +1,4037 @@
+{
+ "id": "u3",
+ "n": 3,
+ "title": "Ma semaine type",
+ "jp": "第三課 · わたしのいっしゅうかん",
+ "intro": "Quatorze jours pour raconter ta semaine : la forme neutre des verbes (présent, négatif, passé), l'heure, les jours et les dates, les durées, les particules を, に, で, へ, から, まで, et les démonstratifs こそあど. Révisions aux jours 5, 10 et 13, et une grande révision des unités 1 à 3 au jour 14. Chaque jour : 15 min de leçon, puis 5 min de vocabulaire.",
+ "next": "la reprise avec Claude : l'unité 4, « Mes passe-temps » (la forme en て)",
+ "days": [
+  {
+   "n": 1,
+   "jp": "食べる",
+   "sub": "forme neutre : dictionnaire et négatif (ない)",
+   "goal": "Passer de la forme polie à la forme neutre (celle du dictionnaire) et à son négatif, pour parler entre amis et comprendre les animés.",
+   "saveur": "Retour à Konoha (livre Animés, ép. 2) : <b>Kakashi</b> t'accueille dans l'équipe 7 (« Yare yare… ») et pose ses règles : le verbe, c'est le <b>chakra</b> de la phrase. Dans Susume (ch. 4), <b>Morgan</b> raconte sa semaine d'étudiant, et la règle 18 des 50 règles résume la forme neutre en un tableau.",
+   "blocks": [
+    {
+     "h": "1. La semaine de Morgan, en version courte",
+     "p": "Le texte 3 de Susume, résumé avec mes mots. Écoute-le : il contient tout le programme de l'unité (heures, jours, から・まで, に・で). Tu le reliras en entier au jour 13.",
+     "ex": [
+      [
+       "毎日、朝[八時|はちじ]に起きます。",
+       "Tous les jours, je me lève à 8 h."
+      ],
+      [
+       "{月曜日|げつようび}から{金曜日|きんようび}まで大学に行きます。",
+       "Du lundi au vendredi, je vais à l'université."
+      ],
+      [
+       "{授業|じゅぎょう}は[十時|じゅうじ]から始まります。",
+       "Les cours commencent à 10 h."
+      ],
+      [
+       "家から大学まで[四十五分|よんじゅうごふん]かかります。",
+       "De chez moi à l'université, il faut 45 minutes."
+      ],
+      [
+       "{授業|じゅぎょう}の後、{図書館|としょかん}で{勉強|べんきょう}します。",
+       "Après les cours, j'étudie à la bibliothèque."
+      ]
+     ]
+    },
+    {
+     "h": "2. La forme neutre : à quoi elle sert",
+     "p": "C'est la forme du dictionnaire (食べる). On l'emploie entre amis et en famille, à l'écrit (journal intime, réseaux sociaux), dans tous les mangas et les animés, et comme base de beaucoup de constructions. Les règles de Kakashi : le verbe ne change pas selon la personne, il n'y a pas de futur, et il va à la fin.",
+     "ex": [
+      [
+       "ナルトは食べる。",
+       "Naruto mange."
+      ],
+      [
+       "[明日|あした]、ナルトは食べる。",
+       "Demain, Naruto mangera."
+      ],
+      [
+       "日本語を{勉強|べんきょう}する。",
+       "J'étudie le japonais."
+      ],
+      [
+       "何する？",
+       "Tu fais quoi ? (familier)"
+      ]
+     ]
+    },
+    {
+     "h": "3. De ます à la forme neutre",
+     "p": "Groupe 1 : le son en « i » devant ます repasse en « u ». Groupe 2 : ます → る. Irréguliers : する et 来る（くる）.",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>Groupe</th><th>Forme polie</th><th>Forme neutre</th></tr></thead><tbody>\n<tr><td>1</td><td class=\"jp\">飲みます</td><td class=\"jp\">飲む</td></tr>\n<tr><td>1</td><td class=\"jp\">{書|か}きます</td><td class=\"jp\">{書|か}く</td></tr>\n<tr><td>1</td><td class=\"jp\">話します</td><td class=\"jp\">話す</td></tr>\n<tr><td>1</td><td class=\"jp\">{待|ま}ちます</td><td class=\"jp\">{待|ま}つ</td></tr>\n<tr><td>1</td><td class=\"jp\">買います</td><td class=\"jp\">買う</td></tr>\n<tr><td>1 (piège)</td><td class=\"jp\">{帰|かえ}ります</td><td class=\"jp\">{帰|かえ}る</td></tr>\n<tr><td>2</td><td class=\"jp\">食べます</td><td class=\"jp\">食べる</td></tr>\n<tr><td>2</td><td class=\"jp\">見ます</td><td class=\"jp\">見る</td></tr>\n<tr><td>irrégulier</td><td class=\"jp\">します</td><td class=\"jp\">する</td></tr>\n<tr><td>irrégulier</td><td class=\"jp\">来ます（き）</td><td class=\"jp\">来る（く）</td></tr></tbody></table></div>"
+    },
+    {
+     "h": "4. Le négatif neutre : ない",
+     "p": "Tu l'as aperçu dans l'unité 2 ; cette fois, on le maîtrise. Groupe 1 : « u » → « a » + ない (et う → <b>わ</b>). Groupe 2 : る → ない. Irréguliers : しない, 来ない (<b>こ</b>ない). Et ある → ない.",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>Dictionnaire</th><th>Négatif neutre</th></tr></thead><tbody>\n<tr><td class=\"jp\">飲む</td><td class=\"jp\">飲まない</td></tr>\n<tr><td class=\"jp\">行く</td><td class=\"jp\">行かない</td></tr>\n<tr><td class=\"jp\">話す</td><td class=\"jp\">話さない</td></tr>\n<tr><td class=\"jp\">{待|ま}つ</td><td class=\"jp\">{待|ま}たない</td></tr>\n<tr><td class=\"jp\">買う</td><td class=\"jp\">買わない</td></tr>\n<tr><td class=\"jp\">{帰|かえ}る</td><td class=\"jp\">{帰|かえ}らない</td></tr>\n<tr><td class=\"jp\">食べる</td><td class=\"jp\">食べない</td></tr>\n<tr><td class=\"jp\">見る</td><td class=\"jp\">見ない</td></tr>\n<tr><td class=\"jp\">する</td><td class=\"jp\">しない</td></tr>\n<tr><td class=\"jp\">来る</td><td class=\"jp\">来ない（こない）</td></tr>\n<tr><td class=\"jp\">ある</td><td class=\"jp\">ない</td></tr></tbody></table></div>",
+     "ex": [
+      [
+       "そう思わない。",
+       "Je ne pense pas."
+      ],
+      [
+       "今日は行かない。",
+       "Aujourd'hui, je n'y vais pas."
+      ],
+      [
+       "サスケは{戻|もど}らない。",
+       "Sasuke ne revient pas."
+      ]
+     ]
+    },
+    {
+     "h": "5. Poli ou neutre : qui parle à qui",
+     "p": "Avec un inconnu, un commerçant, un collègue : ます. Avec un ami, ta fille, ou dans ton journal : forme neutre. Une question neutre se fait à l'intonation, sans か. うん = oui, ううん = non (familiers).",
+     "ex": [
+      [
+       "食べますか。— はい、食べます。",
+       "Vous mangez ? — Oui. (poli)"
+      ],
+      [
+       "食べる？— うん、食べる。",
+       "Tu manges ? — Ouais. (neutre)"
+      ],
+      [
+       "行く？— ううん、行かない。",
+       "Tu y vas ? — Non, j'y vais pas."
+      ]
+     ]
+    }
+   ],
+   "qcm": [
+    {
+     "q": "飲みます à la forme neutre :",
+     "o": [
+      "飲む",
+      "飲みる",
+      "飲る"
+     ],
+     "a": 0,
+     "w": "Groupe 1 : み → む."
+    },
+    {
+     "q": "来ます（きます） à la forme neutre se lit :",
+     "o": [
+      "きる",
+      "くる",
+      "こる"
+     ],
+     "a": 1,
+     "w": "来る se lit くる : la lecture change."
+    },
+    {
+     "q": "買う au négatif neutre :",
+     "o": [
+      "買あない",
+      "買わない",
+      "買いない"
+     ],
+     "a": 1,
+     "w": "う → わ + ない."
+    },
+    {
+     "q": "ある au négatif neutre :",
+     "o": [
+      "あらない",
+      "ない",
+      "ありない"
+     ],
+     "a": 1,
+     "w": "ある → ない, à retenir par cœur."
+    },
+    {
+     "q": "{帰|かえ}る au négatif neutre :",
+     "o": [
+      "{帰|かえ}ない",
+      "{帰|かえ}らない"
+     ],
+     "a": 1,
+     "w": "Faux groupe 2 : る → ら + ない."
+    },
+    {
+     "q": "Tu demandes ton chemin à un inconnu, il ne comprend pas. Il dit :",
+     "o": [
+      "わからない。",
+      "わかりません。"
+     ],
+     "a": 1,
+     "w": "Avec un inconnu : forme polie."
+    },
+    {
+     "q": "« Tu viens ? » à un ami :",
+     "o": [
+      "来る？",
+      "来ますか。",
+      "来るですか。"
+     ],
+     "a": 0,
+     "w": "Entre amis : forme neutre + intonation montante."
+    }
+   ],
+   "fill": [
+    {
+     "q": "{書|か}きます → forme neutre",
+     "a": [
+      "かく",
+      "書く"
+     ]
+    },
+    {
+     "q": "話します → forme neutre",
+     "a": [
+      "はなす",
+      "話す"
+     ]
+    },
+    {
+     "q": "{待|ま}つ → négatif neutre",
+     "a": [
+      "またない",
+      "待たない"
+     ]
+    },
+    {
+     "q": "する → négatif neutre",
+     "a": [
+      "しない"
+     ]
+    },
+    {
+     "q": "来る → négatif neutre",
+     "a": [
+      "こない",
+      "来ない"
+     ]
+    }
+   ],
+   "trad": [
+    [
+     "Je mange. (neutre)",
+     "食べる。"
+    ],
+    [
+     "Demain, je ne travaille pas. (neutre)",
+     "[明日|あした]は{働|はたら}かない。"
+    ],
+    [
+     "Tu bois un café ? (à un ami)",
+     "コーヒー、飲む？"
+    ],
+    [
+     "Je ne comprends pas. (neutre)",
+     "わからない。"
+    ],
+    [
+     "Aujourd'hui, je ne vais pas à l'école. (neutre)",
+     "今日は学校に行かない。"
+    ]
+   ],
+   "prod": {
+    "p": "Écris 6 phrases sur ta journée à la forme neutre, comme dans un journal intime : 4 affirmatives et 2 négatives.",
+    "m": "毎朝[七時|しちじ]に起きる。\nコーヒーを飲む。\n会社に行く。\n{昼|ひる}はあまり食べない。\n夜、{娘|むすめ}と{遊|あそ}ぶ。\nテレビは見ない。"
+   },
+   "vocab": [
+    [
+     "起きる",
+     "se lever · groupe 2"
+    ],
+    [
+     "{寝|ね}る",
+     "se coucher, dormir · groupe 2"
+    ],
+    [
+     "顔を{洗|あら}う",
+     "se laver le visage"
+    ],
+    [
+     "{歯|は}をみがく",
+     "se brosser les dents"
+    ],
+    [
+     "シャワーを{浴|あ}びる",
+     "prendre une douche"
+    ],
+    [
+     "朝ご{飯|はん}",
+     "petit-déjeuner"
+    ],
+    [
+     "{昼|ひる}ご{飯|はん}",
+     "déjeuner"
+    ],
+    [
+     "{晩|ばん}ご{飯|はん}",
+     "dîner"
+    ],
+    [
+     "出かける",
+     "sortir (de chez soi) · groupe 2"
+    ],
+    [
+     "始まる",
+     "commencer (tout seul) · groupe 1"
+    ],
+    [
+     "終わる",
+     "se terminer · groupe 1"
+    ],
+    [
+     "思う",
+     "penser · groupe 1"
+    ],
+    [
+     "わかる",
+     "comprendre · groupe 1"
+    ],
+    [
+     "うん",
+     "oui (familier)"
+    ],
+    [
+     "ううん",
+     "non (familier)"
+    ],
+    [
+     "バイト",
+     "petit boulot"
+    ],
+    [
+     "大学",
+     "université"
+    ],
+    [
+     "{授業|じゅぎょう}",
+     "cours"
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "jp": "食べた",
+   "sub": "passé neutre : た, った, んだ, いた",
+   "goal": "Former le passé neutre (forme en た) des trois groupes, avec les terminaisons du groupe 1 et l'exception 行った.",
+   "saveur": "Mission de rang B (Animés, ép. 22) : le Hokage t'envoie au village d'Iwa étudier le <b>Doton</b>, la technique de la Terre, c'est-à-dire le passé. <b>Kakashi</b> prévient : « Accrochez-vous, ça se complique à partir d'ici ! » Bonne nouvelle : ce tableau, c'est aussi celui de la forme en て de l'unité 4 (ton erreur du test : かって au lieu de かいて).",
+   "blocks": [
+    {
+     "h": "1. Groupe 2 et irréguliers : facile",
+     "p": "Groupe 2 : る → た. Irréguliers : する → した, 来る → 来た (<b>き</b>た).",
+     "ex": [
+      [
+       "食べる → 食べた",
+       "manger → j'ai mangé"
+      ],
+      [
+       "見る → 見た",
+       "voir → j'ai vu"
+      ],
+      [
+       "ボルトはテレビを見た。",
+       "Boruto a regardé la télé."
+      ],
+      [
+       "{昨日|きのう}、友{達|だち}が来た。",
+       "Hier, un ami est venu."
+      ]
+     ]
+    },
+    {
+     "h": "2. Groupe 1 : la comptine des terminaisons",
+     "p": "Le groupe 1 change selon sa dernière syllabe. Récite la comptine : « う つ る → った ; む ぶ ぬ → んだ ; く → いた ; ぐ → いだ ; す → した ».",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>Fin</th><th>Passé</th><th>Exemples</th></tr></thead><tbody>\n<tr><td class=\"jp\">う · つ · る</td><td class=\"jp\">った</td><td class=\"jp\">買う → 買った · {待|ま}つ → {待|ま}った · {帰|かえ}る → {帰|かえ}った</td></tr>\n<tr><td class=\"jp\">む · ぶ · ぬ</td><td class=\"jp\">んだ</td><td class=\"jp\">飲む → 飲んだ · {遊|あそ}ぶ → {遊|あそ}んだ · 死ぬ → 死んだ</td></tr>\n<tr><td class=\"jp\">く</td><td class=\"jp\">いた</td><td class=\"jp\">{書|か}く → {書|か}いた · {聞|き}く → {聞|き}いた</td></tr>\n<tr><td class=\"jp\">ぐ</td><td class=\"jp\">いだ</td><td class=\"jp\">泳ぐ → 泳いだ</td></tr>\n<tr><td class=\"jp\">す</td><td class=\"jp\">した</td><td class=\"jp\">話す → 話した</td></tr></tbody></table></div>"
+    },
+    {
+     "h": "3. L'exception : 行く → 行った",
+     "p": "行く finit par く, mais son passé est 行った, jamais « 行いた ». C'est l'erreur la plus fréquente, sur le verbe le plus utile.",
+     "ex": [
+      [
+       "日本に行った。",
+       "Je suis allé au Japon."
+      ],
+      [
+       "どこに行った？",
+       "Tu es allé où ?"
+      ],
+      [
+       "先週、{京都|きょうと}に行った。",
+       "La semaine dernière, je suis allé à Kyoto."
+      ]
+     ]
+    },
+    {
+     "h": "4. Les faux groupe 2, encore",
+     "p": "Les verbes qui font ります à la forme polie sont du groupe 1 : {帰|かえ}る → {帰|かえ}った, 入る → 入った, 知る → 知った, 走る → 走った. Mais 見る → 見た, 起きる → 起きた (vrais groupe 2).",
+     "ex": [
+      [
+       "家に{帰|かえ}った。",
+       "Je suis rentré à la maison."
+      ],
+      [
+       "部屋に入った。",
+       "Je suis entré dans la pièce."
+      ],
+      [
+       "[七時|しちじ]に起きた。",
+       "Je me suis levé à 7 h."
+      ]
+     ]
+    },
+    {
+     "h": "5. Passé neutre et passé poli",
+     "p": "Le passé poli se forme toujours sur ます (ました) : seule la forme neutre a besoin de la comptine.",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>Neutre</th><th>Poli</th></tr></thead><tbody>\n<tr><td class=\"jp\">食べた</td><td class=\"jp\">食べました</td></tr>\n<tr><td class=\"jp\">飲んだ</td><td class=\"jp\">飲みました</td></tr>\n<tr><td class=\"jp\">行った</td><td class=\"jp\">行きました</td></tr>\n<tr><td class=\"jp\">した</td><td class=\"jp\">しました</td></tr></tbody></table></div>",
+     "ex": [
+      [
+       "何を食べた？— ラーメンを食べた。",
+       "T'as mangé quoi ? — Des ramens."
+      ],
+      [
+       "何を食べましたか。— ラーメンを食べました。",
+       "Qu'avez-vous mangé ? — Des ramens."
+      ]
+     ]
+    }
+   ],
+   "qcm": [
+    {
+     "q": "飲む au passé neutre :",
+     "o": [
+      "飲った",
+      "飲んだ",
+      "飲いた"
+     ],
+     "a": 1,
+     "w": "む → んだ."
+    },
+    {
+     "q": "行く au passé neutre :",
+     "o": [
+      "行いた",
+      "行った",
+      "行んだ"
+     ],
+     "a": 1,
+     "w": "L'exception : 行った."
+    },
+    {
+     "q": "{書|か}く au passé neutre :",
+     "o": [
+      "{書|か}った",
+      "{書|か}いた",
+      "{書|か}んだ"
+     ],
+     "a": 1,
+     "w": "く → いた."
+    },
+    {
+     "q": "話す au passé neutre :",
+     "o": [
+      "話った",
+      "話した",
+      "話いた"
+     ],
+     "a": 1,
+     "w": "す → した."
+    },
+    {
+     "q": "来る au passé neutre se lit :",
+     "o": [
+      "くた",
+      "こた",
+      "きた"
+     ],
+     "a": 2,
+     "w": "来た se lit きた."
+    },
+    {
+     "q": "{帰|かえ}る au passé neutre :",
+     "o": [
+      "{帰|かえ}た",
+      "{帰|かえ}った"
+     ],
+     "a": 1,
+     "w": "Faux groupe 2 : る → った."
+    },
+    {
+     "q": "泳ぐ au passé neutre :",
+     "o": [
+      "泳いだ",
+      "泳いた",
+      "泳った"
+     ],
+     "a": 0,
+     "w": "ぐ → いだ."
+    }
+   ],
+   "fill": [
+    {
+     "q": "買う → passé neutre",
+     "a": [
+      "かった",
+      "買った"
+     ]
+    },
+    {
+     "q": "{遊|あそ}ぶ → passé neutre",
+     "a": [
+      "あそんだ",
+      "遊んだ"
+     ]
+    },
+    {
+     "q": "{待|ま}つ → passé neutre",
+     "a": [
+      "まった",
+      "待った"
+     ]
+    },
+    {
+     "q": "{聞|き}く → passé neutre",
+     "a": [
+      "きいた",
+      "聞いた"
+     ]
+    },
+    {
+     "q": "する → passé neutre",
+     "a": [
+      "した"
+     ]
+    }
+   ],
+   "trad": [
+    [
+     "J'ai mangé des onigiris. (neutre)",
+     "おにぎりを食べた。"
+    ],
+    [
+     "Hier, je suis allé à Londres. (neutre)",
+     "{昨日|きのう}、ロンドンに行った。"
+    ],
+    [
+     "Ma fille a lu un manga. (neutre)",
+     "{娘|むすめ}は{漫画|まんが}を読んだ。"
+    ],
+    [
+     "J'ai attendu une heure. (neutre)",
+     "[一時間|いちじかん]{待|ま}った。"
+    ],
+    [
+     "Tu as acheté quoi ? (à un ami)",
+     "何を買った？"
+    ]
+   ],
+   "prod": {
+    "p": "Ton week-end dernier en 6 phrases, à la forme neutre (journal intime) : au moins un verbe de chaque ligne de la comptine (った, んだ, いた, した) et le verbe 行った.",
+    "m": "{土曜日|どようび}、{娘|むすめ}と{公園|こうえん}に行った。\n{娘|むすめ}は友{達|だち}と{遊|あそ}んだ。\n私は本を読んだ。\n夜、日本の歌を{聞|き}いた。\n{日曜日|にちようび}は家でゆっくりした。\nラーメンを作った。"
+   },
+   "vocab": [
+    [
+     "パン",
+     "pain"
+    ],
+    [
+     "{卵|たまご}",
+     "œuf"
+    ],
+    [
+     "{牛乳|ぎゅうにゅう}",
+     "lait"
+    ],
+    [
+     "肉",
+     "viande"
+    ],
+    [
+     "魚",
+     "poisson"
+    ],
+    [
+     "{野菜|やさい}",
+     "légumes"
+    ],
+    [
+     "{果物|くだもの}",
+     "fruits"
+    ],
+    [
+     "お茶",
+     "thé"
+    ],
+    [
+     "水",
+     "eau"
+    ],
+    [
+     "コーヒー",
+     "café"
+    ],
+    [
+     "ジュース",
+     "jus"
+    ],
+    [
+     "お{菓子|かし}",
+     "gâteaux, sucreries"
+    ],
+    [
+     "ご{飯|はん}",
+     "riz cuit, repas"
+    ],
+    [
+     "作る",
+     "fabriquer, préparer · groupe 1"
+    ],
+    [
+     "{洗|あら}う",
+     "laver · groupe 1"
+    ],
+    [
+     "食べ物",
+     "nourriture"
+    ],
+    [
+     "飲み物",
+     "boisson"
+    ],
+    [
+     "おにぎり",
+     "boulette de riz"
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "jp": "食べなかった",
+   "sub": "passé négatif なかった ; だ, だった (noms, adjectifs)",
+   "goal": "Compléter la forme neutre : le passé négatif des verbes, puis les quatre formes neutres des noms et des adjectifs.",
+   "saveur": "Animés, ép. 28 : après le Suiton (négatif) et le Doton (passé), tu fusionnes les deux comme <b>Yamato</b> pour obtenir le <b>Mokuton</b>, le passé négatif, en t'infiltrant dans les laboratoires de l'ANBU. La règle 27 des 50 règles donne le tableau de だ, et Susume (p. 160) met en garde contre une erreur très fréquente : mélanger poli et neutre dans une même phrase.",
+   "blocks": [
+    {
+     "h": "1. Passé négatif : ない → なかった",
+     "p": "On part du négatif neutre et on remplace ない par なかった. Ça marche pour tous les verbes, sans exception.",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>Négatif</th><th>Passé négatif</th></tr></thead><tbody>\n<tr><td class=\"jp\">食べない</td><td class=\"jp\">食べなかった</td></tr>\n<tr><td class=\"jp\">飲まない</td><td class=\"jp\">飲まなかった</td></tr>\n<tr><td class=\"jp\">行かない</td><td class=\"jp\">行かなかった</td></tr>\n<tr><td class=\"jp\">買わない</td><td class=\"jp\">買わなかった</td></tr>\n<tr><td class=\"jp\">しない</td><td class=\"jp\">しなかった</td></tr>\n<tr><td class=\"jp\">来ない（こ）</td><td class=\"jp\">来なかった（こ）</td></tr>\n<tr><td class=\"jp\">ない（ある）</td><td class=\"jp\">なかった</td></tr></tbody></table></div>",
+     "ex": [
+      [
+       "ナルトはラーメンを食べなかった。",
+       "Naruto n'a pas mangé ses ramens."
+      ],
+      [
+       "{昨日|きのう}は何もしなかった。",
+       "Hier, je n'ai rien fait."
+      ],
+      [
+       "だれも来なかった。",
+       "Personne n'est venu."
+      ]
+     ]
+    },
+    {
+     "h": "2. Les quatre formes neutres d'un verbe",
+     "table": "<div class=\"scroll\"><table><thead><tr><th></th><th>行く</th><th>食べる</th><th>する</th><th>来る</th></tr></thead><tbody>\n<tr><td>Présent</td><td class=\"jp\">行く</td><td class=\"jp\">食べる</td><td class=\"jp\">する</td><td class=\"jp\">来る（く）</td></tr>\n<tr><td>Négatif</td><td class=\"jp\">行かない</td><td class=\"jp\">食べない</td><td class=\"jp\">しない</td><td class=\"jp\">来ない（こ）</td></tr>\n<tr><td>Passé</td><td class=\"jp\">行った</td><td class=\"jp\">食べた</td><td class=\"jp\">した</td><td class=\"jp\">来た（き）</td></tr>\n<tr><td>Passé négatif</td><td class=\"jp\">行かなかった</td><td class=\"jp\">食べなかった</td><td class=\"jp\">しなかった</td><td class=\"jp\">来なかった（こ）</td></tr></tbody></table></div>",
+     "after": "<p class=\"note\">来る change trois fois de lecture : く, こ, き. Le livre Animés le répète : à apprendre par cœur.</p>"
+    },
+    {
+     "h": "3. Noms et adjectifs en な : だ",
+     "p": "です a sa forme neutre : だ. Négatif : じゃない ; passé : だった ; passé négatif : じゃなかった. Entre amis, on laisse souvent tomber だ au présent (今日は休み！).",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>Poli</th><th>Neutre</th></tr></thead><tbody>\n<tr><td class=\"jp\">学生です</td><td class=\"jp\">学生だ</td></tr>\n<tr><td class=\"jp\">学生じゃないです</td><td class=\"jp\">学生じゃない</td></tr>\n<tr><td class=\"jp\">学生でした</td><td class=\"jp\">学生だった</td></tr>\n<tr><td class=\"jp\">学生じゃなかったです</td><td class=\"jp\">学生じゃなかった</td></tr></tbody></table></div>",
+     "ex": [
+      [
+       "今日は休みだ。",
+       "Aujourd'hui, c'est repos."
+      ],
+      [
+       "{教科書|きょうかしょ}じゃなかった。{辞書|じしょ}だった。",
+       "Ce n'était pas un manuel. C'était un dictionnaire."
+      ],
+      [
+       "{静|しず}かだった。",
+       "C'était calme."
+      ]
+     ]
+    },
+    {
+     "h": "4. Adjectifs en い : on enlève です",
+     "p": "Pour un adjectif en い, la forme neutre, c'est simplement… sans です. <span class=\"warn\" style=\"display:block\">❌ 高いだ　❌ おいしかっただ</span>",
+     "ex": [
+      [
+       "高い。",
+       "C'est cher."
+      ],
+      [
+       "高くない。",
+       "Ce n'est pas cher."
+      ],
+      [
+       "高かった。",
+       "C'était cher."
+      ],
+      [
+       "高くなかった。",
+       "Ce n'était pas cher."
+      ],
+      [
+       "この本はあまり{面白|おもしろ}くない。",
+       "Ce livre n'est pas très intéressant."
+      ]
+     ]
+    },
+    {
+     "h": "5. Un seul registre par phrase",
+     "p": "Dans une phrase longue, seul le <b>dernier</b> verbe est poli ; ceux d'avant restent neutres. Jamais poli puis neutre : c'est l'erreur de débutant que signale Susume.",
+     "ex": [
+      [
+       "{昼|ひる}はたくさん食べたから、今夜は食べません。",
+       "J'ai beaucoup mangé ce midi, alors je ne mange pas ce soir. (poli, correct)"
+      ],
+      [
+       "{昼|ひる}はたくさん食べたから、今夜は食べない。",
+       "Même phrase, entre amis (neutre, correct)."
+      ],
+      [
+       "{昼|ひる}はたくさん食べましたから、今夜は食べない。",
+       "❌ Poli puis neutre : à éviter."
+      ]
+     ]
+    }
+   ],
+   "qcm": [
+    {
+     "q": "飲む au passé négatif neutre :",
+     "o": [
+      "飲まなかった",
+      "飲みなかった",
+      "飲まないだった"
+     ],
+     "a": 0,
+     "w": "飲まない → 飲まなかった."
+    },
+    {
+     "q": "来る au passé négatif neutre se lit :",
+     "o": [
+      "きなかった",
+      "こなかった",
+      "くなかった"
+     ],
+     "a": 1,
+     "w": "Comme le négatif : こ."
+    },
+    {
+     "q": "学生です au passé, forme neutre :",
+     "o": [
+      "学生だった",
+      "学生でした",
+      "学生かった"
+     ],
+     "a": 0,
+     "w": "です → でした (poli), だ → だった (neutre)."
+    },
+    {
+     "q": "« C'est cher » à la forme neutre :",
+     "o": [
+      "高いだ",
+      "高い",
+      "高いだった"
+     ],
+     "a": 1,
+     "w": "Adjectif en い : on enlève です, sans だ."
+    },
+    {
+     "q": "元気じゃありませんでした à la forme neutre :",
+     "o": [
+      "元気じゃなかった",
+      "元気くなかった",
+      "元気だったない"
+     ],
+     "a": 0,
+     "w": "Adjectif en な : comme un nom, じゃなかった."
+    },
+    {
+     "q": "ある au passé négatif neutre :",
+     "o": [
+      "あらなかった",
+      "なかった",
+      "ありなかった"
+     ],
+     "a": 1,
+     "w": "ない → なかった."
+    },
+    {
+     "q": "Quelle phrase mélange mal les registres ?",
+     "o": [
+      "食べたから、食べません。",
+      "食べましたから、食べない。",
+      "食べたから、食べない。"
+     ],
+     "a": 1,
+     "w": "Poli puis neutre : à éviter."
+    }
+   ],
+   "fill": [
+    {
+     "q": "行かない → passé négatif",
+     "a": [
+      "いかなかった",
+      "行かなかった"
+     ]
+    },
+    {
+     "q": "する → passé négatif neutre",
+     "a": [
+      "しなかった"
+     ]
+    },
+    {
+     "q": "休みです → forme neutre",
+     "a": [
+      "やすみだ",
+      "休みだ"
+     ]
+    },
+    {
+     "q": "{静|しず}か → passé, forme neutre",
+     "a": [
+      "しずかだった",
+      "静かだった"
+     ]
+    },
+    {
+     "q": "おいしい → passé négatif, forme neutre",
+     "a": [
+      "おいしくなかった"
+     ]
+    }
+   ],
+   "trad": [
+    [
+     "Hier, je n'ai pas bu d'alcool. (neutre)",
+     "{昨日|きのう}はお酒を飲まなかった。"
+    ],
+    [
+     "Ce n'était pas cher. (neutre)",
+     "高くなかった。"
+    ],
+    [
+     "C'était un jour de repos. (neutre)",
+     "休みだった。"
+    ],
+    [
+     "Personne n'est venu. (neutre)",
+     "だれも来なかった。"
+    ],
+    [
+     "Le film n'était pas intéressant. (neutre)",
+     "映画は{面白|おもしろ}くなかった。"
+    ]
+   ],
+   "prod": {
+    "p": "Un message à un ami japonais (forme neutre) pour raconter une journée ratée, en 6 phrases : au moins deux passés négatifs de verbes, un nom ou adjectif en な au passé (だった) et un adjectif en い au passé.",
+    "m": "{昨日|きのう}は{大変|たいへん}だった。\n朝、起きなかった！\n電車に乗らなかった。タクシーで行った。\n{会議|かいぎ}は{面白|おもしろ}くなかった。\n{昼|ひる}ご{飯|はん}も食べなかった。\nでも、夜のラーメンはおいしかった！"
+   },
+   "vocab": [
+    [
+     "レストラン",
+     "restaurant"
+    ],
+    [
+     "メニュー",
+     "carte, menu"
+    ],
+    [
+     "{注文|ちゅうもん}する",
+     "commander"
+    ],
+    [
+     "{予約|よやく}する",
+     "réserver"
+    ],
+    [
+     "お皿",
+     "assiette"
+    ],
+    [
+     "はし",
+     "baguettes"
+    ],
+    [
+     "スプーン",
+     "cuillère"
+    ],
+    [
+     "フォーク",
+     "fourchette"
+    ],
+    [
+     "コップ",
+     "verre"
+    ],
+    [
+     "お{弁当|べんとう}",
+     "bentô, panier-repas"
+    ],
+    [
+     "{食堂|しょくどう}",
+     "cantine, petit restaurant"
+    ],
+    [
+     "いただきます",
+     "bon appétit (avant de manger)"
+    ],
+    [
+     "ごちそうさまでした",
+     "merci pour le repas (après)"
+    ],
+    [
+     "おなかがすく",
+     "avoir faim"
+    ],
+    [
+     "{料理|りょうり}",
+     "cuisine, plat"
+    ],
+    [
+     "お{会計|かいけい}",
+     "l'addition"
+    ],
+    [
+     "{大変|たいへん}な",
+     "dur, pénible"
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "jp": "何時ですか",
+   "sub": "l'heure : 時, 分, 半, 午前・午後 ; salutations",
+   "goal": "Dire et demander l'heure, situer une action à une heure précise (に), et saluer selon le moment de la journée.",
+   "saveur": "Kuroko's Basket (Animés, ép. 27) : tu deviens <b>manager de l'équipe de Seirin</b> et tu dois organiser l'emploi du temps de <b>Kagami</b>. Susume (p. 161-165) donne les compteurs 時 et 分 avec leurs pièges, et la règle 4 des 50 règles rappelle : un moment chiffré prend に. L'écoute des nombres revient pour t'entraîner aux minutes.",
+   "listen": true,
+   "blocks": [
+    {
+     "h": "1. Les heures : 時（じ）",
+     "p": "Trois pièges : 4 h = <b>よ</b>じ, 7 h = <b>しち</b>じ, 9 h = <b>く</b>じ. Quelle heure est-il ? 今何時ですか。",
+     "table": "<div class=\"scroll\"><table><tbody>\n<tr><td class=\"jp\">1 いちじ</td><td class=\"jp\">2 にじ</td><td class=\"jp\">3 さんじ</td><td class=\"jp\">4 <b>よじ</b></td></tr>\n<tr><td class=\"jp\">5 ごじ</td><td class=\"jp\">6 ろくじ</td><td class=\"jp\">7 <b>しちじ</b></td><td class=\"jp\">8 はちじ</td></tr>\n<tr><td class=\"jp\">9 <b>くじ</b></td><td class=\"jp\">10 じゅうじ</td><td class=\"jp\">11 じゅういちじ</td><td class=\"jp\">12 じゅうにじ</td></tr></tbody></table></div>",
+     "ex": [
+      [
+       "今何時ですか。",
+       "Quelle heure est-il ?"
+      ],
+      [
+       "[四時|よじ]です。",
+       "Il est 4 h."
+      ],
+      [
+       "[七時|しちじ]です。",
+       "Il est 7 h."
+      ],
+      [
+       "[九時|くじ]です。",
+       "Il est 9 h."
+      ]
+     ]
+    },
+    {
+     "h": "2. Les minutes : 分（ふん・ぷん）",
+     "p": "Le compteur le plus capricieux : 1, 3, 4, 6, 8 et 10 font ぷん. Et 30 minutes = 半（はん）, « et demie ».",
+     "table": "<div class=\"scroll\"><table><tbody>\n<tr><td class=\"jp\">1 <b>いっぷん</b></td><td class=\"jp\">2 にふん</td><td class=\"jp\">3 <b>さんぷん</b></td><td class=\"jp\">4 <b>よんぷん</b></td><td class=\"jp\">5 ごふん</td></tr>\n<tr><td class=\"jp\">6 <b>ろっぷん</b></td><td class=\"jp\">7 ななふん</td><td class=\"jp\">8 <b>はっぷん</b></td><td class=\"jp\">9 きゅうふん</td><td class=\"jp\">10 <b>じゅっぷん</b></td></tr></tbody></table></div>",
+     "ex": [
+      [
+       "[九時十分|くじじゅっぷん]です。",
+       "Il est 9 h 10."
+      ],
+      [
+       "[四時半|よじはん]です。",
+       "Il est 4 h 30."
+      ],
+      [
+       "[二時十五分|にじじゅうごふん]です。",
+       "Il est 2 h 15."
+      ],
+      [
+       "[八時四十五分|はちじよんじゅうごふん]です。",
+       "Il est 8 h 45."
+      ]
+     ]
+    },
+    {
+     "h": "3. Matin ou soir ? 午前・午後",
+     "p": "On compte souvent de 1 à 12. Pour préciser, on met 午前 (matin), 午後 (après-midi), 朝 ou 夜 <b>avant</b> l'heure. ～ごろ = vers.",
+     "ex": [
+      [
+       "[午後三時|ごごさんじ]",
+       "15 h"
+      ],
+      [
+       "[午前八時|ごぜんはちじ]",
+       "8 h du matin"
+      ],
+      [
+       "[夜十時|よるじゅうじ]ごろ{寝|ね}ます。",
+       "Je me couche vers 22 h."
+      ],
+      [
+       "朝[六時半|ろくじはん]に起きます。",
+       "Je me lève à 6 h 30."
+      ]
+     ]
+    },
+    {
+     "h": "4. À quelle heure ? 何時に",
+     "p": "Une heure précise prend に. Mais pas de に avec 今日, [明日|あした], 毎日 ou 今 (règle 4 des 50 règles).",
+     "ex": [
+      [
+       "何時に起きますか。— [七時|しちじ]に起きます。",
+       "À quelle heure te lèves-tu ? — À 7 h."
+      ],
+      [
+       "{授業|じゅぎょう}は[十時|じゅうじ]に始まります。",
+       "Le cours commence à 10 h."
+      ],
+      [
+       "毎日[九時半|くじはん]に会社に行きます。",
+       "Tous les jours, je vais au bureau à 9 h 30."
+      ],
+      [
+       "[明日|あした]行きます。",
+       "J'y vais demain (pas de に)."
+      ]
+     ]
+    },
+    {
+     "h": "5. Les salutations de la journée",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>Expression</th><th>Quand</th></tr></thead><tbody>\n<tr><td class=\"jp\">おはようございます</td><td>le matin (おはよう entre amis)</td></tr>\n<tr><td class=\"jp\">こんにちは</td><td>dès la fin de matinée</td></tr>\n<tr><td class=\"jp\">こんばんは</td><td>le soir</td></tr>\n<tr><td class=\"jp\">おやすみなさい</td><td>en allant se coucher</td></tr>\n<tr><td class=\"jp\">じゃあね・またね</td><td>à plus (entre amis)</td></tr>\n<tr><td class=\"jp\">さようなら</td><td>au revoir (plutôt formel, ou pour longtemps)</td></tr>\n<tr><td class=\"jp\">お先に失礼します</td><td>en quittant le travail avant les autres</td></tr></tbody></table></div>"
+    }
+   ],
+   "qcm": [
+    {
+     "q": "4 h :",
+     "o": [
+      "よんじ",
+      "よじ",
+      "しじ"
+     ],
+     "a": 1,
+     "w": "4 h = よじ."
+    },
+    {
+     "q": "9 h :",
+     "o": [
+      "きゅうじ",
+      "くじ"
+     ],
+     "a": 1,
+     "w": "9 h = くじ."
+    },
+    {
+     "q": "6 minutes :",
+     "o": [
+      "ろくふん",
+      "ろっぷん",
+      "ろくぷん"
+     ],
+     "a": 1,
+     "w": "6 + 分 → ろっぷん."
+    },
+    {
+     "q": "10 minutes :",
+     "o": [
+      "じゅうふん",
+      "じゅっぷん"
+     ],
+     "a": 1,
+     "w": "10 + 分 → じゅっぷん."
+    },
+    {
+     "q": "« 15 h » :",
+     "o": [
+      "午前三時",
+      "午後三時",
+      "三時午後"
+     ],
+     "a": 1,
+     "w": "午後 avant l'heure."
+    },
+    {
+     "q": "« Je me lève à 7 h » :",
+     "o": [
+      "七時起きます。",
+      "七時に起きます。",
+      "七時で起きます。"
+     ],
+     "a": 1,
+     "w": "Heure précise → に."
+    },
+    {
+     "q": "« Je vais à Kyoto demain » :",
+     "o": [
+      "明日に{京都|きょうと}に行きます。",
+      "明日{京都|きょうと}に行きます。"
+     ],
+     "a": 1,
+     "w": "Pas de に après 明日."
+    }
+   ],
+   "fill": [
+    {
+     "q": "4 h 30 (en kana)",
+     "a": [
+      "よじはん"
+     ]
+    },
+    {
+     "q": "3 minutes (en kana)",
+     "a": [
+      "さんぷん"
+     ]
+    },
+    {
+     "q": "7 h (en kana)",
+     "a": [
+      "しちじ"
+     ]
+    },
+    {
+     "q": "8 minutes (en kana)",
+     "a": [
+      "はっぷん",
+      "はちふん"
+     ]
+    },
+    {
+     "q": "何時＿{寝|ね}ますか。",
+     "a": [
+      "に"
+     ]
+    }
+   ],
+   "trad": [
+    [
+     "Quelle heure est-il ? — Il est 2 h 20.",
+     "今何時ですか。— [二時二十分|にじにじゅっぷん]です。"
+    ],
+    [
+     "Je me lève à 6 h 30.",
+     "[六時半|ろくじはん]に起きます。"
+    ],
+    [
+     "Le cours commence à 10 h.",
+     "{授業|じゅぎょう}は[十時|じゅうじ]に始まります。"
+    ],
+    [
+     "Je me couche vers 23 h.",
+     "[夜十一時|よるじゅういちじ]ごろ{寝|ね}ます。"
+    ],
+    [
+     "À 13 h, je déjeune avec un collègue.",
+     "[午後一時|ごごいちじ]に{同僚|どうりょう}と{昼|ひる}ご{飯|はん}を食べます。"
+    ]
+   ],
+   "prod": {
+    "p": "Ta journée type, heure par heure, en 6 phrases (forme polie) : le lever, le départ, le travail, le déjeuner, le retour, le coucher. Utilise に, 午前・午後 ou ごろ.",
+    "m": "朝[六時半|ろくじはん]に起きます。\n[八時|はちじ]に家を出ます。\n[九時|くじ]から会社で{働|はたら}きます。\n[午後一時|ごごいちじ]ごろ{昼|ひる}ご{飯|はん}を食べます。\n[六時|ろくじ]に{帰|かえ}ります。\n[十一時|じゅういちじ]に{寝|ね}ます。"
+   },
+   "vocab": [
+    [
+     "時間",
+     "heure (durée), temps"
+    ],
+    [
+     "{時計|とけい}",
+     "montre, horloge"
+    ],
+    [
+     "午前",
+     "matin (a.m.)"
+    ],
+    [
+     "午後",
+     "après-midi (p.m.)"
+    ],
+    [
+     "朝",
+     "matin"
+    ],
+    [
+     "{昼|ひる}",
+     "midi, journée"
+    ],
+    [
+     "{晩|ばん}",
+     "soir"
+    ],
+    [
+     "夜",
+     "nuit, soir"
+    ],
+    [
+     "半",
+     "et demie"
+    ],
+    [
+     "～ごろ",
+     "vers (une heure)"
+    ],
+    [
+     "今",
+     "maintenant"
+    ],
+    [
+     "何時",
+     "quelle heure"
+    ],
+    [
+     "早い",
+     "tôt"
+    ],
+    [
+     "{遅|おそ}い",
+     "tard, lent"
+    ],
+    [
+     "毎朝",
+     "chaque matin"
+    ],
+    [
+     "毎{晩|ばん}",
+     "chaque soir"
+    ],
+    [
+     "～分",
+     "minute(s)"
+    ],
+    [
+     "お先に失礼します",
+     "je pars avant vous (au travail)"
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "jp": "{復習|ふくしゅう}",
+   "sub": "révision des jours 1 à 4",
+   "goal": "Consolider la forme neutre (présent, négatif, passé, passé négatif) et l'heure avant d'attaquer les dates.",
+   "saveur": "Pause dans le vestiaire de Seirin : la coach <b>Riko</b> relit le planning de <b>Kagami</b>, écrit à la forme neutre comme un vrai journal. Tu fais pareil. N'oublie pas : si un point te résiste, touche « ⚑ Je bloque ».",
+   "listen": true,
+   "blocks": [
+    {
+     "h": "1. La forme neutre en un tableau",
+     "table": "<div class=\"scroll\"><table><thead><tr><th></th><th>Présent</th><th>Négatif</th><th>Passé</th><th>Passé négatif</th></tr></thead><tbody>\n<tr><td class=\"jp\">飲む</td><td class=\"jp\">飲む</td><td class=\"jp\">飲まない</td><td class=\"jp\">飲んだ</td><td class=\"jp\">飲まなかった</td></tr>\n<tr><td class=\"jp\">行く</td><td class=\"jp\">行く</td><td class=\"jp\">行かない</td><td class=\"jp\">行った</td><td class=\"jp\">行かなかった</td></tr>\n<tr><td class=\"jp\">{帰|かえ}る</td><td class=\"jp\">{帰|かえ}る</td><td class=\"jp\">{帰|かえ}らない</td><td class=\"jp\">{帰|かえ}った</td><td class=\"jp\">{帰|かえ}らなかった</td></tr>\n<tr><td class=\"jp\">食べる</td><td class=\"jp\">食べる</td><td class=\"jp\">食べない</td><td class=\"jp\">食べた</td><td class=\"jp\">食べなかった</td></tr>\n<tr><td class=\"jp\">する</td><td class=\"jp\">する</td><td class=\"jp\">しない</td><td class=\"jp\">した</td><td class=\"jp\">しなかった</td></tr>\n<tr><td class=\"jp\">来る</td><td class=\"jp\">くる</td><td class=\"jp\">こない</td><td class=\"jp\">きた</td><td class=\"jp\">こなかった</td></tr></tbody></table></div>"
+    },
+    {
+     "h": "2. だ et les adjectifs, forme neutre",
+     "table": "<div class=\"scroll\"><table><thead><tr><th></th><th>Présent</th><th>Négatif</th><th>Passé</th><th>Passé négatif</th></tr></thead><tbody>\n<tr><td class=\"jp\">学生</td><td class=\"jp\">学生だ</td><td class=\"jp\">学生じゃない</td><td class=\"jp\">学生だった</td><td class=\"jp\">学生じゃなかった</td></tr>\n<tr><td class=\"jp\">{静|しず}か</td><td class=\"jp\">{静|しず}かだ</td><td class=\"jp\">{静|しず}かじゃない</td><td class=\"jp\">{静|しず}かだった</td><td class=\"jp\">{静|しず}かじゃなかった</td></tr>\n<tr><td class=\"jp\">高い</td><td class=\"jp\">高い</td><td class=\"jp\">高くない</td><td class=\"jp\">高かった</td><td class=\"jp\">高くなかった</td></tr></tbody></table></div>"
+    },
+    {
+     "h": "3. Lis et écoute : la journée de Kagami",
+     "p": "Un petit journal à la forme neutre. Lis, écoute, puis vérifie la traduction.",
+     "ex": [
+      [
+       "カガミは毎朝[七時|しちじ]に起きる。",
+       "Kagami se lève à 7 h tous les matins."
+      ],
+      [
+       "[七時半|しちじはん]にシャワーを{浴|あ}びる。",
+       "À 7 h 30, il prend une douche."
+      ],
+      [
+       "学校は[八時半|はちじはん]に始まる。",
+       "L'école commence à 8 h 30."
+      ],
+      [
+       "{昨日|きのう}は[午後四時|ごごよじ]から{練習|れんしゅう}があった。",
+       "Hier, il y avait entraînement à partir de 16 h."
+      ],
+      [
+       "でも、クロコは来なかった。",
+       "Mais Kuroko n'est pas venu."
+      ],
+      [
+       "カガミは[夜十時|よるじゅうじ]に{寝|ね}た。とても{疲|つか}れた。",
+       "Kagami s'est couché à 22 h. Il était très fatigué."
+      ]
+     ]
+    },
+    {
+     "h": "4. Les pièges à retenir",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>❌</th><th>✅</th></tr></thead><tbody>\n<tr><td class=\"jp\">行いた</td><td class=\"jp\">行った</td></tr>\n<tr><td class=\"jp\">くない (来る)</td><td class=\"jp\">こない</td></tr>\n<tr><td class=\"jp\">{帰|かえ}た</td><td class=\"jp\">{帰|かえ}った</td></tr>\n<tr><td class=\"jp\">高いだ</td><td class=\"jp\">高い</td></tr>\n<tr><td class=\"jp\">食べましたから、食べない</td><td class=\"jp\">食べたから、食べません</td></tr>\n<tr><td class=\"jp\">よんじ</td><td class=\"jp\">よじ</td></tr>\n<tr><td class=\"jp\">ろくふん</td><td class=\"jp\">ろっぷん</td></tr>\n<tr><td class=\"jp\">[明日|あした]に行きます</td><td class=\"jp\">[明日|あした]行きます</td></tr></tbody></table></div>"
+    }
+   ],
+   "qcm": [
+    {
+     "q": "読む au passé neutre :",
+     "o": [
+      "読った",
+      "読んだ",
+      "読いた"
+     ],
+     "a": 1,
+     "w": "む → んだ."
+    },
+    {
+     "q": "会う au négatif neutre :",
+     "o": [
+      "会あない",
+      "会わない",
+      "会いない"
+     ],
+     "a": 1,
+     "w": "う → わ + ない."
+    },
+    {
+     "q": "来なかった se lit :",
+     "o": [
+      "きなかった",
+      "こなかった"
+     ],
+     "a": 1,
+     "w": "Négatif de 来る : こ."
+    },
+    {
+     "q": "9 h 30 :",
+     "o": [
+      "きゅうじはん",
+      "くじはん",
+      "くじさんじゅう"
+     ],
+     "a": 1,
+     "w": "9 h = くじ, et demie = はん."
+    },
+    {
+     "q": "« Ce n'était pas un étudiant » (neutre) :",
+     "o": [
+      "学生じゃなかった",
+      "学生くなかった",
+      "学生だったない"
+     ],
+     "a": 0,
+     "w": "Nom : じゃなかった."
+    },
+    {
+     "q": "「何時に来る？」 Réponse :",
+     "o": [
+      "三時に来る。",
+      "三時で来る。",
+      "三時が来る。"
+     ],
+     "a": 0,
+     "w": "Heure précise → に."
+    },
+    {
+     "q": "{聞|き}く au passé neutre :",
+     "o": [
+      "{聞|き}った",
+      "{聞|き}いた",
+      "{聞|き}んだ"
+     ],
+     "a": 1,
+     "w": "く → いた."
+    }
+   ],
+   "fill": [
+    {
+     "q": "話す → passé neutre",
+     "a": [
+      "はなした",
+      "話した"
+     ]
+    },
+    {
+     "q": "入る → passé neutre",
+     "a": [
+      "はいった",
+      "入った"
+     ]
+    },
+    {
+     "q": "飲む → passé négatif neutre",
+     "a": [
+      "のまなかった",
+      "飲まなかった"
+     ]
+    },
+    {
+     "q": "1 minute (en kana)",
+     "a": [
+      "いっぷん"
+     ]
+    },
+    {
+     "q": "7 h 45 (en kana)",
+     "a": [
+      "しちじよんじゅうごふん"
+     ]
+    }
+   ],
+   "trad": [
+    [
+     "Hier, je me suis couché à minuit. (neutre)",
+     "{昨日|きのう}は[夜十二時|よるじゅうにじ]に{寝|ね}た。"
+    ],
+    [
+     "Je n'ai rien acheté. (neutre)",
+     "何も買わなかった。"
+    ],
+    [
+     "Tu rentres à quelle heure ? (à un ami)",
+     "何時に{帰|かえ}る？"
+    ],
+    [
+     "Ce matin, il faisait froid. (neutre)",
+     "[今朝|けさ]は{寒|さむ}かった。"
+    ]
+   ],
+   "prod": {
+    "p": "Le journal d'hier (forme neutre), en 6 à 8 phrases, avec des heures : lever, repas, travail, soirée. Au moins deux passés négatifs.",
+    "m": "{昨日|きのう}は[六時|ろくじ]に起きた。\n朝ご{飯|はん}は食べなかった。\n[八時|はちじ]に電車に乗った。\n会社で[九時|くじ]から[六時|ろくじ]まで{働|はたら}いた。\n{昼|ひる}は{同僚|どうりょう}とラーメンを食べた。\n夜、テレビは見なかった。\n日本語を[三十分|さんじゅっぷん]{勉強|べんきょう}した。\n[十一時|じゅういちじ]に{寝|ね}た。"
+   },
+   "vocab": [
+    [
+     "言葉",
+     "mot, langue"
+    ],
+    [
+     "{意味|いみ}",
+     "sens, signification"
+    ],
+    [
+     "漢字",
+     "kanji"
+    ],
+    [
+     "ひらがな",
+     "hiragana"
+    ],
+    [
+     "カタカナ",
+     "katakana"
+    ],
+    [
+     "文",
+     "phrase"
+    ],
+    [
+     "作文",
+     "rédaction"
+    ],
+    [
+     "{質問|しつもん}",
+     "question"
+    ],
+    [
+     "答え",
+     "réponse"
+    ],
+    [
+     "{辞書|じしょ}",
+     "dictionnaire"
+    ],
+    [
+     "{例|れい}",
+     "exemple"
+    ],
+    [
+     "{問題|もんだい}",
+     "problème, exercice"
+    ],
+    [
+     "発音",
+     "prononciation"
+    ],
+    [
+     "{練習|れんしゅう}する",
+     "s'entraîner"
+    ],
+    [
+     "{覚|おぼ}える",
+     "retenir, mémoriser · groupe 2"
+    ],
+    [
+     "{忘|わす}れる",
+     "oublier · groupe 2"
+    ],
+    [
+     "{英語|えいご}",
+     "anglais"
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "jp": "{何曜日|なんようび}？",
+   "sub": "jours de la semaine, mois, date",
+   "goal": "Nommer les jours et les mois, dire une date complète et demander « quel jour ? ».",
+   "saveur": "Toujours chez Seirin (Animés, ép. 27) : tu espionnes le calendrier de l'équipe d'<b>Aomine</b> et tu construis le planning de la semaine avec la coach <b>Riko</b>. Astuce du livre : les jours sont des éléments, comme les techniques de Naruto (火 Katon, 水 Suiton, 木 Mokuton, 土 Doton). Susume (p. 165-170) ajoute les ères impériales : 2026 = {令和|れいわ}8年.",
+   "blocks": [
+    {
+     "h": "1. Les jours de la semaine : {曜日|ようび}",
+     "p": "Comme en français, ils suivent les astres. Quel jour ? {何曜日|なんようび}ですか。 Le week-end : 週末.",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>Jour</th><th>Sens</th><th>Astre</th></tr></thead><tbody>\n<tr><td class=\"jp\">{月曜日|げつようび}</td><td>lundi</td><td>la lune</td></tr>\n<tr><td class=\"jp\">{火曜日|かようび}</td><td>mardi</td><td>le feu (Mars)</td></tr>\n<tr><td class=\"jp\">{水曜日|すいようび}</td><td>mercredi</td><td>l'eau (Mercure)</td></tr>\n<tr><td class=\"jp\">{木曜日|もくようび}</td><td>jeudi</td><td>le bois (Jupiter)</td></tr>\n<tr><td class=\"jp\">{金曜日|きんようび}</td><td>vendredi</td><td>l'or, le métal (Vénus)</td></tr>\n<tr><td class=\"jp\">{土曜日|どようび}</td><td>samedi</td><td>la terre (Saturne)</td></tr>\n<tr><td class=\"jp\">{日曜日|にちようび}</td><td>dimanche</td><td>le soleil</td></tr></tbody></table></div>",
+     "ex": [
+      [
+       "今日は{何曜日|なんようび}ですか。— {火曜日|かようび}です。",
+       "Quel jour sommes-nous ? — Mardi."
+      ],
+      [
+       "{土曜日|どようび}に{試合|しあい}があります。",
+       "Il y a un match samedi."
+      ],
+      [
+       "{日曜日|にちようび}は休みです。",
+       "Le dimanche, c'est repos."
+      ]
+     ]
+    },
+    {
+     "h": "2. Les mois : 月（がつ）",
+     "p": "Nombre + 月. Pièges : avril <b>し</b>がつ, juillet <b>しち</b>がつ, septembre <b>く</b>がつ. Quel mois ? [何月|なんがつ].",
+     "table": "<div class=\"scroll\"><table><tbody>\n<tr><td class=\"jp\">1 いちがつ</td><td class=\"jp\">2 にがつ</td><td class=\"jp\">3 さんがつ</td><td class=\"jp\">4 <b>しがつ</b></td></tr>\n<tr><td class=\"jp\">5 ごがつ</td><td class=\"jp\">6 ろくがつ</td><td class=\"jp\">7 <b>しちがつ</b></td><td class=\"jp\">8 はちがつ</td></tr>\n<tr><td class=\"jp\">9 <b>くがつ</b></td><td class=\"jp\">10 じゅうがつ</td><td class=\"jp\">11 じゅういちがつ</td><td class=\"jp\">12 じゅうにがつ</td></tr></tbody></table></div>",
+     "ex": [
+      [
+       "日本の{新学期|しんがっき}は[四月|しがつ]です。",
+       "Au Japon, la rentrée, c'est en avril."
+      ],
+      [
+       "[七月|しちがつ]に日本に行きます。",
+       "En juillet, je vais au Japon."
+      ],
+      [
+       "[九月|くがつ]は{秋|あき}です。",
+       "Septembre, c'est l'automne."
+      ]
+     ]
+    },
+    {
+     "h": "3. Les jours du mois : le compteur le plus irrégulier",
+     "p": "De 1 à 10 : à apprendre par cœur. De 11 à 31 : nombre + にち, sauf le 14, le 20 et le 24. Quel jour ? [何日|なんにち].",
+     "table": "<div class=\"scroll\"><table><tbody>\n<tr><td class=\"jp\">1 <b>ついたち</b></td><td class=\"jp\">2 ふつか</td><td class=\"jp\">3 みっか</td><td class=\"jp\">4 よっか</td><td class=\"jp\">5 いつか</td></tr>\n<tr><td class=\"jp\">6 むいか</td><td class=\"jp\">7 なのか</td><td class=\"jp\">8 ようか</td><td class=\"jp\">9 ここのか</td><td class=\"jp\">10 とおか</td></tr>\n<tr><td class=\"jp\">14 <b>じゅうよっか</b></td><td class=\"jp\">20 <b>はつか</b></td><td class=\"jp\">24 <b>にじゅうよっか</b></td><td class=\"jp\">15 じゅうごにち</td><td class=\"jp\">31 さんじゅういちにち</td></tr></tbody></table></div>",
+     "ex": [
+      [
+       "[一日|ついたち]",
+       "le 1er"
+      ],
+      [
+       "[二十日|はつか]",
+       "le 20"
+      ],
+      [
+       "[三月三日|さんがつみっか]は{ひな祭り|ひなまつり}です。",
+       "Le 3 mars, c'est la fête des filles."
+      ],
+      [
+       "{誕生日|たんじょうび}は[五月五日|ごがついつか]です。",
+       "Mon anniversaire, c'est le 5 mai."
+      ]
+     ]
+    },
+    {
+     "h": "4. Une date complète : année → mois → jour",
+     "p": "L'ordre japonais va du plus grand au plus petit : 年（ねん）, 月, 日, puis le jour de la semaine.",
+     "ex": [
+      [
+       "[2026年12月9日|にせんにじゅうろくねんじゅうにがつここのか]、{水曜日|すいようび}",
+       "Mercredi 9 décembre 2026 (ton départ !)"
+      ],
+      [
+       "[2027年7月4日|にせんにじゅうななねんしちがつよっか]",
+       "Le 4 juillet 2027 (le JLPT)"
+      ],
+      [
+       "[何月何日|なんがつなんにち]ですか。",
+       "Quelle date ? (quel mois, quel jour ?)"
+      ],
+      [
+       "{令和|れいわ}8年",
+       "l'an 8 de l'ère Reiwa = 2026"
+      ]
+     ]
+    },
+    {
+     "h": "5. に avec les jours et les dates",
+     "p": "Jour de la semaine, date, mois, année : に ({月曜日|げつようび}に, [五月|ごがつ]に, 2027年に). Les mots sans chiffre (今週, 来月, 週末) : pas de に.",
+     "ex": [
+      [
+       "[七月四日|しちがつよっか]に試験があります。",
+       "Il y a un examen le 4 juillet."
+      ],
+      [
+       "{金曜日|きんようび}に映画を見ます。",
+       "Vendredi, je regarde un film."
+      ],
+      [
+       "来月、日本に行きます。",
+       "Le mois prochain, je vais au Japon."
+      ]
+     ]
+    }
+   ],
+   "qcm": [
+    {
+     "q": "mercredi :",
+     "o": [
+      "{木曜日|もくようび}",
+      "{水曜日|すいようび}",
+      "{火曜日|かようび}"
+     ],
+     "a": 1,
+     "w": "水 = l'eau (Mercure)."
+    },
+    {
+     "q": "avril :",
+     "o": [
+      "よんがつ",
+      "しがつ"
+     ],
+     "a": 1,
+     "w": "Avril : しがつ."
+    },
+    {
+     "q": "septembre :",
+     "o": [
+      "きゅうがつ",
+      "くがつ"
+     ],
+     "a": 1,
+     "w": "Septembre : くがつ."
+    },
+    {
+     "q": "le 1er (du mois) :",
+     "o": [
+      "いちにち",
+      "ついたち",
+      "ひとひ"
+     ],
+     "a": 1,
+     "w": "Le 1er : ついたち (いちにち = une journée)."
+    },
+    {
+     "q": "le 20 :",
+     "o": [
+      "にじゅうにち",
+      "はつか",
+      "にじゅっか"
+     ],
+     "a": 1,
+     "w": "Le 20 : はつか."
+    },
+    {
+     "q": "L'ordre d'une date en japonais :",
+     "o": [
+      "jour, mois, année",
+      "année, mois, jour",
+      "mois, jour, année"
+     ],
+     "a": 1,
+     "w": "Du plus grand au plus petit."
+    },
+    {
+     "q": "« Le match est samedi » :",
+     "o": [
+      "{試合|しあい}は{土曜日|どようび}です。",
+      "{試合|しあい}は{土曜日|どようび}にです。"
+     ],
+     "a": 0,
+     "w": "Devant です, pas de に."
+    }
+   ],
+   "fill": [
+    {
+     "q": "le 3 (du mois, en kana)",
+     "a": [
+      "みっか"
+     ]
+    },
+    {
+     "q": "le 8 (en kana)",
+     "a": [
+      "ようか"
+     ]
+    },
+    {
+     "q": "le 14 (en kana)",
+     "a": [
+      "じゅうよっか"
+     ]
+    },
+    {
+     "q": "juillet (en kana)",
+     "a": [
+      "しちがつ"
+     ]
+    },
+    {
+     "q": "今日は＿＿＿＿ですか。(quel jour de la semaine ?)",
+     "a": [
+      "なんようび",
+      "何曜日"
+     ]
+    }
+   ],
+   "trad": [
+    [
+     "Quelle date sommes-nous ? — Le 4 décembre.",
+     "今日は[何日|なんにち]ですか。— [十二月四日|じゅうにがつよっか]です。"
+    ],
+    [
+     "Mon anniversaire, c'est le 10 octobre.",
+     "私の{誕生日|たんじょうび}は[十月十日|じゅうがつとおか]です。"
+    ],
+    [
+     "En avril, je vais au Japon.",
+     "[四月|しがつ]に日本に行きます。"
+    ],
+    [
+     "Vendredi, je vais au cinéma.",
+     "{金曜日|きんようび}に{映画館|えいがかん}に行きます。"
+    ],
+    [
+     "Le dimanche, c'est repos.",
+     "{日曜日|にちようび}は休みです。"
+    ]
+   ],
+   "prod": {
+    "p": "Les dates importantes de ton année, en 5 ou 6 phrases : ton anniversaire, celui de ta fille, ton départ, le JLPT (le 4 juillet 2027), et ton jour préféré de la semaine.",
+    "m": "私の{誕生日|たんじょうび}は[三月十二日|さんがつじゅうににち]です。\n{娘|むすめ}の{誕生日|たんじょうび}は[九月二十日|くがつはつか]です。\n[十二月九日|じゅうにがつここのか]に{旅行|りょこう}に行きます。\nJLPTは[2027年7月4日|にせんにじゅうななねんしちがつよっか]です。\n私は{金曜日|きんようび}が{好|す}きです。\n週末が近いです！"
+   },
+   "vocab": [
+    [
+     "{月曜日|げつようび}",
+     "lundi"
+    ],
+    [
+     "{火曜日|かようび}",
+     "mardi"
+    ],
+    [
+     "{水曜日|すいようび}",
+     "mercredi"
+    ],
+    [
+     "{木曜日|もくようび}",
+     "jeudi"
+    ],
+    [
+     "{金曜日|きんようび}",
+     "vendredi"
+    ],
+    [
+     "{土曜日|どようび}",
+     "samedi"
+    ],
+    [
+     "{日曜日|にちようび}",
+     "dimanche"
+    ],
+    [
+     "週末",
+     "week-end"
+    ],
+    [
+     "{誕生日|たんじょうび}",
+     "anniversaire"
+    ],
+    [
+     "休み",
+     "repos, congé, vacances"
+    ],
+    [
+     "{祝日|しゅくじつ}",
+     "jour férié"
+    ],
+    [
+     "カレンダー",
+     "calendrier"
+    ],
+    [
+     "{何曜日|なんようび}",
+     "quel jour (de la semaine)"
+    ],
+    [
+     "[何月|なんがつ]",
+     "quel mois"
+    ],
+    [
+     "[何日|なんにち]",
+     "quel jour (date)"
+    ],
+    [
+     "[今月|こんげつ]",
+     "ce mois-ci"
+    ],
+    [
+     "来月",
+     "le mois prochain"
+    ],
+    [
+     "先月",
+     "le mois dernier"
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "jp": "いつ？",
+   "sub": "durée 間, expressions de temps ; いつ, どれぐらい, いくら, いくつ",
+   "goal": "Distinguer un moment (二時) d'une durée (二時間), situer dans le temps (先週, 来年…) et poser les questions いつ, どれぐらい, いくら, いくつ.",
+   "saveur": "Fairy Tail (Animés, ép. 26) : en mission avec <b>Wendy</b>, la mage du Dragon céleste, tu apprends à demander « quand » et « combien »… avant qu'une guilde ennemie n'attaque. Conseil pratique du livre : au magasin, montre l'article et dis いくらですか, même sans connaître le mot. Susume (p. 171-172) apporte 間 pour la durée.",
+   "blocks": [
+    {
+     "h": "1. Moment ou durée : 間（かん）",
+     "p": "二時 = 2 h (l'heure qu'il est). 二時間 = pendant 2 heures. On ajoute 間 après le compteur : 一年間, 一週間, 一か月間. Pour les minutes, 分 suffit. Une journée : [一日|いちにち].",
+     "ex": [
+      [
+       "[二時|にじ]に会います。",
+       "On se voit à 2 h."
+      ],
+      [
+       "[二時間|にじかん]{勉強|べんきょう}します。",
+       "J'étudie pendant 2 heures."
+      ],
+      [
+       "[一週間|いっしゅうかん]日本にいます。",
+       "Je suis au Japon pendant une semaine."
+      ],
+      [
+       "[三か月|さんかげつ]日本語を{勉強|べんきょう}しました。",
+       "J'ai étudié le japonais pendant trois mois."
+      ],
+      [
+       "[一時間半|いちじかんはん]かかります。",
+       "Ça prend une heure et demie."
+      ]
+     ]
+    },
+    {
+     "h": "2. かかる : « ça prend » (du temps, de l'argent)",
+     "p": "Durée + かかります. Combien de temps ? どれぐらい (ou どのくらい) かかりますか。",
+     "ex": [
+      [
+       "家から会社まで[三十分|さんじゅっぷん]かかります。",
+       "De chez moi au bureau, il faut 30 minutes."
+      ],
+      [
+       "{駅|えき}までどれぐらいかかりますか。",
+       "Combien de temps jusqu'à la gare ?"
+      ],
+      [
+       "[二十分|にじゅっぷん]ぐらいです。",
+       "Environ 20 minutes."
+      ]
+     ]
+    },
+    {
+     "h": "3. Le temps qui passe : hier, cette semaine, l'an prochain",
+     "p": "Ces mots n'ont pas de chiffre, donc pas de に. Deux bonus : おととい (avant-hier) et あさって (après-demain).",
+     "table": "<div class=\"scroll\"><table><thead><tr><th></th><th>Jour</th><th>Semaine</th><th>Mois</th><th>Année</th></tr></thead><tbody>\n<tr><td>Passé</td><td class=\"jp\">{昨日|きのう}</td><td class=\"jp\">先週</td><td class=\"jp\">先月</td><td class=\"jp\">去年（きょねん）</td></tr>\n<tr><td>Présent</td><td class=\"jp\">今日（きょう）</td><td class=\"jp\">今週</td><td class=\"jp\">今月（こんげつ）</td><td class=\"jp\">今年（ことし）</td></tr>\n<tr><td>Futur</td><td class=\"jp\">[明日|あした]</td><td class=\"jp\">来週</td><td class=\"jp\">来月</td><td class=\"jp\">来年</td></tr>\n<tr><td>Chaque</td><td class=\"jp\">毎日</td><td class=\"jp\">毎週</td><td class=\"jp\">毎月（まいつき）</td><td class=\"jp\">毎年（まいとし）</td></tr></tbody></table></div>"
+    },
+    {
+     "h": "4. Quand ? いつ ; « quand » (pas une question) : 時に",
+     "p": "いつ = « quand ? ». Pour « quand j'étais enfant », on dit {子供|こども}の時（とき）に : nom + の + 時.",
+     "ex": [
+      [
+       "いつ日本に行きますか。— 来年行きます。",
+       "Quand vas-tu au Japon ? — L'an prochain."
+      ],
+      [
+       "いつ{帰|かえ}りますか。",
+       "Quand rentres-tu ?"
+      ],
+      [
+       "{子供|こども}の時に、{漫画|まんが}をたくさん読みました。",
+       "Quand j'étais enfant, j'ai lu beaucoup de mangas."
+      ]
+     ]
+    },
+    {
+     "h": "5. Combien ? いくら, いくつ, 何人, どれぐらい",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>Mot</th><th>Pour</th><th>Exemple</th></tr></thead><tbody>\n<tr><td class=\"jp\">いくら</td><td>un prix</td><td class=\"jp\">これはいくらですか。</td></tr>\n<tr><td class=\"jp\">いくつ</td><td>un nombre d'objets, l'âge</td><td class=\"jp\">りんごはいくつありますか。</td></tr>\n<tr><td class=\"jp\">[何人|なんにん]</td><td>des personnes</td><td class=\"jp\">[何人|なんにん]いますか。</td></tr>\n<tr><td class=\"jp\">どれぐらい</td><td>une durée, une quantité approximative</td><td class=\"jp\">どれぐらいかかりますか。</td></tr></tbody></table></div>",
+     "ex": [
+      [
+       "すみません、これはいくらですか。",
+       "Excusez-moi, combien coûte ceci ?"
+      ],
+      [
+       "{切符|きっぷ}はいくらですか。",
+       "Combien coûte le billet ?"
+      ]
+     ]
+    }
+   ],
+   "qcm": [
+    {
+     "q": "« pendant 2 heures » :",
+     "o": [
+      "二時",
+      "二時間",
+      "二時半"
+     ],
+     "a": 1,
+     "w": "Durée : 時間."
+    },
+    {
+     "q": "« 3 semaines » :",
+     "o": [
+      "三週",
+      "三週間",
+      "三週日"
+     ],
+     "a": 1,
+     "w": "Durée en semaines : 週間."
+    },
+    {
+     "q": "« l'an dernier » :",
+     "o": [
+      "来年",
+      "去年",
+      "今年"
+     ],
+     "a": 1,
+     "w": "去年 = きょねん."
+    },
+    {
+     "q": "« Combien ça coûte ? » :",
+     "o": [
+      "いくつですか。",
+      "いくらですか。",
+      "{何人|なんにん}ですか。"
+     ],
+     "a": 1,
+     "w": "Prix : いくら."
+    },
+    {
+     "q": "« Combien de temps ça prend ? » :",
+     "o": [
+      "いつかかりますか。",
+      "どれぐらいかかりますか。"
+     ],
+     "a": 1,
+     "w": "Durée approximative : どれぐらい."
+    },
+    {
+     "q": "今年 se lit :",
+     "o": [
+      "いまとし",
+      "ことし",
+      "こんねん"
+     ],
+     "a": 1,
+     "w": "Lecture spéciale : ことし."
+    },
+    {
+     "q": "« Quand j'étais enfant » :",
+     "o": [
+      "{子供|こども}のいつ",
+      "{子供|こども}の時に",
+      "{子供|こども}に時"
+     ],
+     "a": 1,
+     "w": "Nom + の + 時に."
+    }
+   ],
+   "fill": [
+    {
+     "q": "« une semaine » (durée, en kana)",
+     "a": [
+      "いっしゅうかん"
+     ]
+    },
+    {
+     "q": "« une journée » (en kana)",
+     "a": [
+      "いちにち"
+     ]
+    },
+    {
+     "q": "来年 (en kana)",
+     "a": [
+      "らいねん"
+     ]
+    },
+    {
+     "q": "日本に＿＿行きますか。(quand ?)",
+     "a": [
+      "いつ"
+     ]
+    },
+    {
+     "q": "これは＿＿＿ですか。(combien ça coûte ?)",
+     "a": [
+      "いくら"
+     ]
+    }
+   ],
+   "trad": [
+    [
+     "J'ai étudié le japonais pendant un an.",
+     "[一年間|いちねんかん]日本語を{勉強|べんきょう}しました。"
+    ],
+    [
+     "L'an prochain, je passe le JLPT.",
+     "来年、JLPTを受けます。"
+    ],
+    [
+     "Combien de temps faut-il jusqu'à la gare ?",
+     "{駅|えき}までどれぐらいかかりますか。"
+    ],
+    [
+     "Combien coûte ce billet ?",
+     "この{切符|きっぷ}はいくらですか。"
+    ],
+    [
+     "Tu rentres quand ? (à un ami)",
+     "いつ{帰|かえ}る？"
+    ]
+   ],
+   "prod": {
+    "p": "Parle de ton japonais en 5 ou 6 phrases : depuis combien de temps tu l'étudies (間), combien de minutes par jour, quand tu iras au Japon et combien de temps tu y resteras.",
+    "m": "日本語を[一年間|いちねんかん]{勉強|べんきょう}しました。\n毎日[二十分|にじゅっぷん]{勉強|べんきょう}します。\n漢字を[三百五十|さんびゃくごじゅう]{覚|おぼ}えました！\n来年、日本に行きます。\n[二週間|にしゅうかん]ぐらい日本にいます。\n[七月|しちがつ]にJLPTを受けます。"
+   },
+   "vocab": [
+    [
+     "[一時間|いちじかん]",
+     "une heure (durée)"
+    ],
+    [
+     "[三十分|さんじゅっぷん]",
+     "trente minutes"
+    ],
+    [
+     "[一日|いちにち]",
+     "une journée"
+    ],
+    [
+     "[一週間|いっしゅうかん]",
+     "une semaine (durée)"
+    ],
+    [
+     "[一か月|いっかげつ]",
+     "un mois (durée)"
+    ],
+    [
+     "[一年|いちねん]",
+     "un an"
+    ],
+    [
+     "かかる",
+     "prendre (du temps, de l'argent) · groupe 1"
+    ],
+    [
+     "～ぐらい",
+     "environ"
+    ],
+    [
+     "いつ",
+     "quand"
+    ],
+    [
+     "どれぐらい",
+     "combien (environ)"
+    ],
+    [
+     "いくら",
+     "combien (prix)"
+    ],
+    [
+     "いくつ",
+     "combien (d'objets), quel âge"
+    ],
+    [
+     "おととい",
+     "avant-hier"
+    ],
+    [
+     "あさって",
+     "après-demain"
+    ],
+    [
+     "[今年|ことし]",
+     "cette année"
+    ],
+    [
+     "来年",
+     "l'an prochain"
+    ],
+    [
+     "去年",
+     "l'an dernier"
+    ],
+    [
+     "{切符|きっぷ}",
+     "billet, ticket"
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "jp": "本を読む",
+   "sub": "を : le complément d'objet, le lieu parcouru",
+   "goal": "Marquer le complément d'objet avec を, savoir quand ce n'est pas を, et utiliser を pour un lieu qu'on traverse ou qu'on quitte.",
+   "saveur": "One Piece, retour sur East Blue (Animés, ép. 4) : <b>Zoro</b>, le bras droit de Luffy, c'est la particule を… et il s'est encore perdu ! Ton entraînement : le ramener au bateau avant la Marine. Susume (p. 173) et la règle 5 des 50 règles ajoutent un piège : かばんの中を見ます, on « regarde l'intérieur du sac ».",
+   "blocks": [
+    {
+     "h": "1. を : ce qui subit l'action",
+     "p": "を (prononcé « o ») marque le complément d'objet direct, juste avant le verbe. L'astuce de l'ép. 4 : si on peut demander « … quoi ? », c'est を.",
+     "ex": [
+      [
+       "ルフィは肉を食べる。",
+       "Luffy mange de la viande."
+      ],
+      [
+       "ゾロはお酒を飲む。",
+       "Zoro boit du saké."
+      ],
+      [
+       "本を読みました。",
+       "J'ai lu un livre."
+      ],
+      [
+       "テレビを見ません。",
+       "Je ne regarde pas la télé."
+      ]
+     ]
+    },
+    {
+     "h": "2. Avec les verbes en する",
+     "p": "On peut dire 日本語を{勉強|べんきょう}します ou 日本語の{勉強|べんきょう}をします. À l'oral, le を entre le nom et する tombe souvent.",
+     "ex": [
+      [
+       "{勉強|べんきょう}をします。",
+       "J'étudie."
+      ],
+      [
+       "{勉強|べんきょう}します。",
+       "J'étudie (même sens)."
+      ],
+      [
+       "日本語を{勉強|べんきょう}します。",
+       "J'étudie le japonais."
+      ],
+      [
+       "買い物をします。",
+       "Je fais les courses."
+      ]
+     ]
+    },
+    {
+     "h": "3. Le lieu qu'on parcourt ou qu'on quitte",
+     "p": "Avec un verbe de mouvement, を marque l'espace traversé ({公園|こうえん}を{散歩|さんぽ}する, 道を歩く) ou le lieu qu'on quitte (家を出る, 電車を{降|お}りる).",
+     "ex": [
+      [
+       "{公園|こうえん}を{散歩|さんぽ}します。",
+       "Je me promène dans le parc."
+      ],
+      [
+       "道を歩きます。",
+       "Je marche dans la rue."
+      ],
+      [
+       "[八時|はちじ]に家を出ます。",
+       "Je quitte la maison à 8 h."
+      ],
+      [
+       "電車を{降|お}ります。",
+       "Je descends du train."
+      ],
+      [
+       "鳥は空を{飛|と}ぶ。",
+       "Les oiseaux volent dans le ciel."
+      ]
+     ]
+    },
+    {
+     "h": "4. Quand ce n'est pas を",
+     "p": "L'astuce « … quoi ? » ne marche pas toujours. Certains verbes demandent une autre particule : à apprendre avec le verbe.",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>Verbe</th><th>Particule</th><th>Exemple</th></tr></thead><tbody>\n<tr><td>ある, いる</td><td class=\"jp\">が</td><td class=\"jp\">犬がいます。</td></tr>\n<tr><td>{好|す}き, わかる, 上手</td><td class=\"jp\">が</td><td class=\"jp\">日本語がわかります。</td></tr>\n<tr><td>会う (voir quelqu'un)</td><td class=\"jp\">に</td><td class=\"jp\">友{達|だち}に会います。</td></tr>\n<tr><td>乗る (monter dans)</td><td class=\"jp\">に</td><td class=\"jp\">電車に乗ります。</td></tr>\n<tr><td>{戦|たたか}う (se battre contre)</td><td class=\"jp\">と</td><td class=\"jp\">ゾロは{海賊|かいぞく}と{戦|たたか}う。</td></tr></tbody></table></div>"
+    },
+    {
+     "h": "5. を ou が : ouvrir ou s'ouvrir",
+     "p": "Certains verbes vont par paires : l'un avec を (quelqu'un fait l'action), l'autre avec が (ça se fait tout seul). 開ける / 開く, 始める / 始まる, {閉|し}める / {閉|し}まる.",
+     "ex": [
+      [
+       "{窓|まど}を開けます。",
+       "J'ouvre la fenêtre."
+      ],
+      [
+       "{窓|まど}が開きました。",
+       "La fenêtre s'est ouverte."
+      ],
+      [
+       "{授業|じゅぎょう}を始めます。",
+       "Je commence le cours (le professeur)."
+      ],
+      [
+       "{授業|じゅぎょう}が始まります。",
+       "Le cours commence."
+      ]
+     ]
+    }
+   ],
+   "qcm": [
+    {
+     "q": "« Je regarde la télé » :",
+     "o": [
+      "テレビが見ます。",
+      "テレビを見ます。",
+      "テレビに見ます。"
+     ],
+     "a": 1,
+     "w": "Objet de l'action → を."
+    },
+    {
+     "q": "« Je vois un ami » :",
+     "o": [
+      "友{達|だち}を会います。",
+      "友{達|だち}に会います。"
+     ],
+     "a": 1,
+     "w": "会う se construit avec に."
+    },
+    {
+     "q": "« Je monte dans le train » :",
+     "o": [
+      "電車を乗ります。",
+      "電車に乗ります。"
+     ],
+     "a": 1,
+     "w": "乗る se construit avec に."
+    },
+    {
+     "q": "« Je me promène dans le parc » :",
+     "o": [
+      "{公園|こうえん}を{散歩|さんぽ}します。",
+      "{公園|こうえん}に{散歩|さんぽ}します。"
+     ],
+     "a": 0,
+     "w": "Espace parcouru → を."
+    },
+    {
+     "q": "« Le cours commence » :",
+     "o": [
+      "{授業|じゅぎょう}を始まります。",
+      "{授業|じゅぎょう}が始まります。"
+     ],
+     "a": 1,
+     "w": "始まる : ça commence tout seul → が."
+    },
+    {
+     "q": "« Je sors de la maison à 8 h » :",
+     "o": [
+      "八時に家を出ます。",
+      "八時に家に出ます。",
+      "八時で家を出ます。"
+     ],
+     "a": 0,
+     "w": "Lieu qu'on quitte → を."
+    },
+    {
+     "q": "« J'aime les mangas » :",
+     "o": [
+      "{漫画|まんが}を{好|す}きです。",
+      "{漫画|まんが}が{好|す}きです。"
+     ],
+     "a": 1,
+     "w": "{好|す}き → が."
+    }
+   ],
+   "fill": [
+    {
+     "q": "毎朝コーヒー＿飲みます。",
+     "a": [
+      "を"
+     ]
+    },
+    {
+     "q": "電車＿{降|お}ります。",
+     "a": [
+      "を"
+     ]
+    },
+    {
+     "q": "友{達|だち}＿会いました。",
+     "a": [
+      "に"
+     ]
+    },
+    {
+     "q": "ドア＿{閉|し}めます。(je ferme la porte)",
+     "a": [
+      "を"
+     ]
+    },
+    {
+     "q": "{授業|じゅぎょう}＿終わりました。",
+     "a": [
+      "が"
+     ]
+    }
+   ],
+   "trad": [
+    [
+     "Hier, j'ai lu un livre.",
+     "{昨日|きのう}、本を読みました。"
+    ],
+    [
+     "Je fais les courses avec ma fille.",
+     "{娘|むすめ}と買い物をします。"
+    ],
+    [
+     "Je descends du bus devant la gare.",
+     "{駅|えき}の前でバスを{降|お}ります。"
+    ],
+    [
+     "J'ai vu mon professeur.",
+     "先生に会いました。"
+    ],
+    [
+     "Je traverse le pont.",
+     "{橋|はし}を{渡|わた}ります。"
+    ]
+   ],
+   "prod": {
+    "p": "Un samedi à Londres en 6 phrases (polie) : au moins 4 を différents (un objet, un verbe en する, un lieu parcouru, un lieu quitté) et un 会います.",
+    "m": "[十時|じゅうじ]に家を出ます。\n{公園|こうえん}を{散歩|さんぽ}します。\nカフェで友{達|だち}に会います。\nコーヒーを飲みます。\n本屋で{漫画|まんが}を買います。\n夜は日本語の{勉強|べんきょう}をします。"
+   },
+   "vocab": [
+    [
+     "{授業|じゅぎょう}",
+     "cours"
+    ],
+    [
+     "教室",
+     "salle de classe"
+    ],
+    [
+     "{宿題|しゅくだい}",
+     "devoirs"
+    ],
+    [
+     "テスト",
+     "test, contrôle"
+    ],
+    [
+     "試験",
+     "examen"
+    ],
+    [
+     "ノート",
+     "cahier"
+    ],
+    [
+     "えんぴつ",
+     "crayon"
+    ],
+    [
+     "{消|け}しゴム",
+     "gomme"
+    ],
+    [
+     "{教科書|きょうかしょ}",
+     "manuel"
+    ],
+    [
+     "答える",
+     "répondre · groupe 2"
+    ],
+    [
+     "開く",
+     "s'ouvrir · groupe 1"
+    ],
+    [
+     "始める",
+     "commencer (qqch) · groupe 2"
+    ],
+    [
+     "{降|お}りる",
+     "descendre (d'un véhicule) · groupe 2"
+    ],
+    [
+     "{散歩|さんぽ}する",
+     "se promener"
+    ],
+    [
+     "会う",
+     "voir, rencontrer (に) · groupe 1"
+    ],
+    [
+     "歩く",
+     "marcher · groupe 1"
+    ],
+    [
+     "{橋|はし}",
+     "pont"
+    ],
+    [
+     "{渡|わた}る",
+     "traverser · groupe 1"
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "jp": "学校に行く",
+   "sub": "に, で, へ : où, quand, à qui",
+   "goal": "Choisir entre に, で et へ : destination, moment, destinataire, lieu d'existence ou lieu d'action.",
+   "saveur": "One Piece (Animés, ép. 16) : avant Grand Line, tu recrutes <b>Usopp</b>, le sniper menteur, qui est la particule に, puis <b>Sanji</b>, le cuisinier du Baratie, qui est で. Kaya t'offre le Going Merry au passage. Susume (p. 174-179) donne cinq emplois de に et ajoute へ, la particule de la direction (日本へようこそ).",
+   "blocks": [
+    {
+     "h": "1. に : la destination et le destinataire",
+     "p": "Avec un verbe de mouvement (行く, 来る, {帰|かえ}る, 入る, 乗る), に marque le point d'arrivée. Avec 教える, あげる, 電話する, 会う…, la personne visée.",
+     "ex": [
+      [
+       "バラティエに行く。",
+       "Aller au Baratie."
+      ],
+      [
+       "日本に来ました。",
+       "Je suis venu au Japon."
+      ],
+      [
+       "ウソップにコツを教える。",
+       "J'apprends une astuce à Usopp."
+      ],
+      [
+       "母に電話しました。",
+       "J'ai téléphoné à ma mère."
+      ],
+      [
+       "{娘|むすめ}にプレゼントをあげました。",
+       "J'ai offert un cadeau à ma fille."
+      ]
+     ]
+    },
+    {
+     "h": "2. に : le moment et le changement",
+     "p": "Moment chiffré : [三時|さんじ]に, {月曜日|げつようび}に, [五月|ごがつ]に. Résultat d'un changement : ～になる. D'où la réplique culte de Luffy !",
+     "ex": [
+      [
+       "[十時|じゅうじ]に{練習|れんしゅう}する。",
+       "S'entraîner à 10 h."
+      ],
+      [
+       "{海賊王|かいぞくおう}に、おれはなる！",
+       "Le roi des pirates, ce sera moi !"
+      ],
+      [
+       "大人になりました。",
+       "Je suis devenu adulte."
+      ]
+     ]
+    },
+    {
+     "h": "3. に ou で ? Le tableau de Sanji",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>Verbe</th><th>Particule</th><th>Exemple</th></tr></thead><tbody>\n<tr><td>déplacement (行く, 来る, 入る)</td><td class=\"jp\">に</td><td class=\"jp\">{島|しま}に行く</td></tr>\n<tr><td>existence (いる, ある, 住む)</td><td class=\"jp\">に</td><td class=\"jp\">{島|しま}に住む</td></tr>\n<tr><td>action dans le lieu (食べる, {働|はたら}く, {遊|あそ}ぶ)</td><td class=\"jp\">で</td><td class=\"jp\">{島|しま}で{遊|あそ}ぶ</td></tr></tbody></table></div>",
+     "ex": [
+      [
+       "サンジはバラティエで{働|はたら}く。",
+       "Sanji travaille au Baratie."
+      ],
+      [
+       "{公園|こうえん}に鳥がいます。",
+       "Il y a des oiseaux dans le parc."
+      ],
+      [
+       "{公園|こうえん}で食べます。",
+       "Je mange au parc."
+      ]
+     ]
+    },
+    {
+     "h": "4. へ : la direction",
+     "p": "へ (prononcé « e ») insiste sur la direction plutôt que sur l'arrivée. Avec les verbes de mouvement, に et へ s'échangent presque toujours. Mais devant の, seul へ marche (東京へのバス), et on dit 日本へようこそ, ou わかなへ en tête de lettre.",
+     "ex": [
+      [
+       "パリへ行きます。",
+       "Je vais vers Paris (direction)."
+      ],
+      [
+       "日本へようこそ！",
+       "Bienvenue au Japon !"
+      ],
+      [
+       "東京へのバスはどこですか。",
+       "Où est le bus pour Tokyo ?"
+      ]
+     ]
+    },
+    {
+     "h": "5. Le récap des particules de lieu",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>Particule</th><th>Rôle</th><th>Exemple</th></tr></thead><tbody>\n<tr><td class=\"jp\">に</td><td>lieu où l'on est ; destination ; moment chiffré ; destinataire ; changement</td><td class=\"jp\">東京にいる · 日本に行く · [三時|さんじ]に · 母に · 医者になる</td></tr>\n<tr><td class=\"jp\">で</td><td>lieu de l'action ; moyen</td><td class=\"jp\">{庭|にわ}で{遊|あそ}ぶ · 電車で</td></tr>\n<tr><td class=\"jp\">へ</td><td>direction</td><td class=\"jp\">あちらへ行く</td></tr>\n<tr><td class=\"jp\">を</td><td>espace parcouru ; lieu quitté</td><td class=\"jp\">{公園|こうえん}を{散歩|さんぽ}する · 家を出る</td></tr></tbody></table></div>"
+    }
+   ],
+   "qcm": [
+    {
+     "q": "« Je vais à l'école » :",
+     "o": [
+      "学校で行きます。",
+      "学校に行きます。"
+     ],
+     "a": 1,
+     "w": "Destination → に."
+    },
+    {
+     "q": "« J'étudie à l'école » :",
+     "o": [
+      "学校に{勉強|べんきょう}します。",
+      "学校で{勉強|べんきょう}します。"
+     ],
+     "a": 1,
+     "w": "Lieu d'une action → で."
+    },
+    {
+     "q": "« J'habite à Londres » :",
+     "o": [
+      "ロンドンで住んでいます。",
+      "ロンドンに住んでいます。"
+     ],
+     "a": 1,
+     "w": "住む : existence → に."
+    },
+    {
+     "q": "« J'ai téléphoné à ma mère » :",
+     "o": [
+      "母で電話しました。",
+      "母に電話しました。",
+      "母を電話しました。"
+     ],
+     "a": 1,
+     "w": "Destinataire → に."
+    },
+    {
+     "q": "« Bienvenue au Japon ! » :",
+     "o": [
+      "日本にようこそ！",
+      "日本へようこそ！"
+     ],
+     "a": 1,
+     "w": "Expression figée avec へ."
+    },
+    {
+     "q": "« le bus pour Kyoto » :",
+     "o": [
+      "{京都|きょうと}にのバス",
+      "{京都|きょうと}へのバス"
+     ],
+     "a": 1,
+     "w": "Devant の, seulement へ."
+    },
+    {
+     "q": "« Je deviendrai médecin » :",
+     "o": [
+      "医者になります。",
+      "医者がなります。",
+      "医者でなります。"
+     ],
+     "a": 0,
+     "w": "Changement : ～になる."
+    }
+   ],
+   "fill": [
+    {
+     "q": "サンジはバラティエ＿{働|はたら}く。",
+     "a": [
+      "で"
+     ]
+    },
+    {
+     "q": "ウソップは船の中＿いる。",
+     "a": [
+      "に"
+     ]
+    },
+    {
+     "q": "[三時|さんじ]＿{駅|えき}に{着|つ}きます。",
+     "a": [
+      "に"
+     ]
+    },
+    {
+     "q": "友{達|だち}＿手紙を{書|か}きました。",
+     "a": [
+      "に",
+      "へ"
+     ]
+    },
+    {
+     "q": "大人＿なりました。",
+     "a": [
+      "に"
+     ]
+    }
+   ],
+   "trad": [
+    [
+     "J'ai mangé au restaurant avec un ami.",
+     "友{達|だち}とレストランで食べました。"
+    ],
+    [
+     "Ma fille rentre à la maison à 16 h.",
+     "{娘|むすめ}は[四時|よじ]に家に{帰|かえ}ります。"
+    ],
+    [
+     "J'ai offert des fleurs à ma mère.",
+     "母に花をあげました。"
+    ],
+    [
+     "Il y a un chat sur le bateau.",
+     "船に{猫|ねこ}がいます。"
+    ],
+    [
+     "Je vais à Tokyo en train.",
+     "電車で東京に行きます。"
+    ]
+   ],
+   "prod": {
+    "p": "Tes prochaines vacances au Japon en 6 phrases : où tu vas (に ou へ), quand (に), où tu fais quoi (で), comment (で), et à qui tu envoies une carte postale (に).",
+    "m": "[四月|しがつ]に日本へ行きます。\n{飛行機|ひこうき}で東京に行きます。\n東京で[一週間|いっしゅうかん]{観光|かんこう}します。\n{京都|きょうと}で{神社|じんじゃ}を見ます。\n{新幹線|しんかんせん}で{大阪|おおさか}に行きます。\n{娘|むすめ}に絵はがきを送ります。"
+   },
+   "vocab": [
+    [
+     "電車",
+     "train"
+    ],
+    [
+     "地下鉄",
+     "métro"
+    ],
+    [
+     "バス",
+     "bus"
+    ],
+    [
+     "タクシー",
+     "taxi"
+    ],
+    [
+     "自転車",
+     "vélo"
+    ],
+    [
+     "{飛行機|ひこうき}",
+     "avion"
+    ],
+    [
+     "船",
+     "bateau"
+    ],
+    [
+     "{新幹線|しんかんせん}",
+     "shinkansen"
+    ],
+    [
+     "{空港|くうこう}",
+     "aéroport"
+    ],
+    [
+     "乗る",
+     "monter (dans un véhicule, に) · groupe 1"
+    ],
+    [
+     "{乗り換える|のりかえる}",
+     "changer (de train) · groupe 2"
+    ],
+    [
+     "{着|つ}く",
+     "arriver · groupe 1"
+    ],
+    [
+     "送る",
+     "envoyer · groupe 1"
+    ],
+    [
+     "あげる",
+     "donner, offrir · groupe 2"
+    ],
+    [
+     "電話する",
+     "téléphoner (à : に)"
+    ],
+    [
+     "手紙",
+     "lettre"
+    ],
+    [
+     "絵はがき",
+     "carte postale"
+    ]
+   ]
+  },
+  {
+   "n": 10,
+   "jp": "{復習|ふくしゅう}",
+   "sub": "révision des jours 6 à 9",
+   "goal": "Consolider les dates, les durées et les particules を, に, で, へ avant les démonstratifs et から・まで.",
+   "saveur": "Retour au gymnase de Seirin : <b>Riko</b> affiche le planning de la semaine, et tu dois le lire d'un coup d'œil, comme un vrai manager. Tout y est : jours, heures, durées, et les particules d'Usopp, Sanji et Zoro.",
+   "blocks": [
+    {
+     "h": "1. Le temps en un tableau",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>Pour dire…</th><th>Japonais</th><th>Particule</th></tr></thead><tbody>\n<tr><td>une heure</td><td class=\"jp\">[三時半|さんじはん]</td><td class=\"jp\">に</td></tr>\n<tr><td>une date</td><td class=\"jp\">[五月三日|ごがつみっか]</td><td class=\"jp\">に</td></tr>\n<tr><td>un jour</td><td class=\"jp\">{月曜日|げつようび}</td><td class=\"jp\">に</td></tr>\n<tr><td>une durée</td><td class=\"jp\">[二時間|にじかん] · [三日間|みっかかん] · [一週間|いっしゅうかん]</td><td class=\"jp\">rien</td></tr>\n<tr><td>un mot sans chiffre</td><td class=\"jp\">今日 · [明日|あした] · 毎日 · 来週 · [今年|ことし]</td><td class=\"jp\">rien</td></tr></tbody></table></div>"
+    },
+    {
+     "h": "2. Les particules de lieu",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>Particule</th><th>Quand</th><th>Exemple</th></tr></thead><tbody>\n<tr><td class=\"jp\">に</td><td>on y est, on y va, à qui</td><td class=\"jp\">家にいる · 家に{帰|かえ}る · 母に</td></tr>\n<tr><td class=\"jp\">で</td><td>on y fait quelque chose ; avec quoi</td><td class=\"jp\">家で食べる · バスで</td></tr>\n<tr><td class=\"jp\">へ</td><td>vers (direction)</td><td class=\"jp\">パリへ</td></tr>\n<tr><td class=\"jp\">を</td><td>on le traverse, on le quitte</td><td class=\"jp\">道を歩く · 家を出る</td></tr></tbody></table></div>"
+    },
+    {
+     "h": "3. Lis et écoute : le planning de Seirin",
+     "ex": [
+      [
+       "今週の{月曜日|げつようび}は{練習|れんしゅう}があります。",
+       "Ce lundi, il y a entraînement."
+      ],
+      [
+       "{水曜日|すいようび}はプールでトレーニングをします。",
+       "Mercredi, on s'entraîne à la piscine."
+      ],
+      [
+       "{金曜日|きんようび}の[午後四時|ごごよじ]に{体育館|たいいくかん}に行きます。",
+       "Vendredi, à 16 h, on va au gymnase."
+      ],
+      [
+       "{土曜日|どようび}に{試合|しあい}があります。[二時間|にじかん]ぐらいかかります。",
+       "Samedi, il y a un match. Ça dure environ deux heures."
+      ],
+      [
+       "{日曜日|にちようび}は休みです。だれも学校に来ません。",
+       "Dimanche, c'est repos. Personne ne vient à l'école."
+      ]
+     ]
+    },
+    {
+     "h": "4. Les pièges à retenir",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>❌</th><th>✅</th></tr></thead><tbody>\n<tr><td class=\"jp\">[明日|あした]に行きます</td><td class=\"jp\">[明日|あした]行きます</td></tr>\n<tr><td class=\"jp\">二時かかります</td><td class=\"jp\">[二時間|にじかん]かかります</td></tr>\n<tr><td class=\"jp\">よんがつ</td><td class=\"jp\">しがつ</td></tr>\n<tr><td class=\"jp\">いちにち (le 1er)</td><td class=\"jp\">ついたち</td></tr>\n<tr><td class=\"jp\">{公園|こうえん}に{遊|あそ}びます</td><td class=\"jp\">{公園|こうえん}で{遊|あそ}びます</td></tr>\n<tr><td class=\"jp\">友{達|だち}を会います</td><td class=\"jp\">友{達|だち}に会います</td></tr>\n<tr><td class=\"jp\">電車を乗ります</td><td class=\"jp\">電車に乗ります</td></tr></tbody></table></div>"
+    }
+   ],
+   "qcm": [
+    {
+     "q": "「{誕生日|たんじょうび}はいつですか。」",
+     "o": [
+      "[五月|ごがつ]です。",
+      "[五時間|ごじかん]です。",
+      "[五日間|いつかかん]です。"
+     ],
+     "a": 0,
+     "w": "いつ appelle un moment, pas une durée."
+    },
+    {
+     "q": "le 5 (du mois) :",
+     "o": [
+      "ごにち",
+      "いつか",
+      "ごか"
+     ],
+     "a": 1,
+     "w": "Le 5 : いつか."
+    },
+    {
+     "q": "dimanche :",
+     "o": [
+      "{日曜日|にちようび}",
+      "{月曜日|げつようび}",
+      "{土曜日|どようび}"
+     ],
+     "a": 0,
+     "w": "日 = le soleil."
+    },
+    {
+     "q": "« J'attends le bus à l'arrêt » :",
+     "o": [
+      "バス{停|てい}にバスを{待|ま}ちます。",
+      "バス{停|てい}でバスを{待|ま}ちます。"
+     ],
+     "a": 1,
+     "w": "Attendre est une action → で."
+    },
+    {
+     "q": "« Je monte dans le taxi » :",
+     "o": [
+      "タクシーに乗ります。",
+      "タクシーを乗ります。"
+     ],
+     "a": 0,
+     "w": "乗る → に."
+    },
+    {
+     "q": "« Je me promène tous les jours dans le parc » :",
+     "o": [
+      "毎日に{公園|こうえん}を{散歩|さんぽ}します。",
+      "毎日{公園|こうえん}を{散歩|さんぽ}します。"
+     ],
+     "a": 1,
+     "w": "毎日 : pas de に."
+    },
+    {
+     "q": "« La réunion est à 15 h 30 » :",
+     "o": [
+      "{会議|かいぎ}は[午後三時半|ごごさんじはん]です。",
+      "{会議|かいぎ}は[午後三時半|ごごさんじはん]にです。"
+     ],
+     "a": 0,
+     "w": "Devant です, pas de に."
+    }
+   ],
+   "fill": [
+    {
+     "q": "le 20 (en kana)",
+     "a": [
+      "はつか"
+     ]
+    },
+    {
+     "q": "une semaine (durée, en kana)",
+     "a": [
+      "いっしゅうかん"
+     ]
+    },
+    {
+     "q": "母＿手紙を{書|か}きました。",
+     "a": [
+      "に",
+      "へ"
+     ]
+    },
+    {
+     "q": "{公園|こうえん}＿{散歩|さんぽ}します。",
+     "a": [
+      "を",
+      "で"
+     ]
+    },
+    {
+     "q": "{図書館|としょかん}＿本を読みます。",
+     "a": [
+      "で"
+     ]
+    }
+   ],
+   "trad": [
+    [
+     "Mon avion arrive à Narita le 2 avril.",
+     "{飛行機|ひこうき}は[四月二日|しがつふつか]に{成田|なりた}に{着|つ}きます。"
+    ],
+    [
+     "Le trajet prend environ trois heures.",
+     "[三時間|さんじかん]ぐらいかかります。"
+    ],
+    [
+     "Le samedi, je retrouve mes amis dans un café.",
+     "{土曜日|どようび}はカフェで友{達|だち}に会います。"
+    ],
+    [
+     "Tous les matins, je quitte la maison à 8 h.",
+     "毎朝[八時|はちじ]に家を出ます。"
+    ],
+    [
+     "La semaine prochaine, je ne vais pas au bureau.",
+     "来週は会社に行きません。"
+    ]
+   ],
+   "prod": {
+    "p": "Ton agenda de la semaine prochaine, jour par jour, en 5 à 7 phrases : ce que tu fais, où (に ou で), à quelle heure et avec qui.",
+    "m": "{月曜日|げつようび}は[九時|くじ]から会社で{働|はたら}きます。\n{火曜日|かようび}の夜、{娘|むすめ}とプールに行きます。\n{水曜日|すいようび}に{歯医者|はいしゃ}に行きます。\n{木曜日|もくようび}は家で日本語を{勉強|べんきょう}します。\n{金曜日|きんようび}、{同僚|どうりょう}とレストランで食べます。\n{土曜日|どようび}は{公園|こうえん}を{散歩|さんぽ}します。\n{日曜日|にちようび}は何もしません！"
+   },
+   "vocab": [
+    [
+     "会社",
+     "entreprise"
+    ],
+    [
+     "会社{員|いん}",
+     "employé·e de bureau"
+    ],
+    [
+     "仕事",
+     "travail"
+    ],
+    [
+     "{同僚|どうりょう}",
+     "collègue"
+    ],
+    [
+     "{会議|かいぎ}",
+     "réunion"
+    ],
+    [
+     "{事務所|じむしょ}",
+     "bureau (le lieu)"
+    ],
+    [
+     "{店員|てんいん}",
+     "vendeur, vendeuse"
+    ],
+    [
+     "{警官|けいかん}",
+     "policier"
+    ],
+    [
+     "医者",
+     "médecin"
+    ],
+    [
+     "{歯医者|はいしゃ}",
+     "dentiste"
+    ],
+    [
+     "{銀行員|ぎんこういん}",
+     "employé·e de banque"
+    ],
+    [
+     "{忙|いそが}しい",
+     "occupé"
+    ],
+    [
+     "{暇|ひま}な",
+     "libre, désœuvré"
+    ],
+    [
+     "休む",
+     "être absent, se reposer · groupe 1"
+    ],
+    [
+     "{働|はたら}く",
+     "travailler · groupe 1"
+    ],
+    [
+     "{給料|きゅうりょう}",
+     "salaire"
+    ]
+   ]
+  },
+  {
+   "n": 11,
+   "jp": "これ・それ",
+   "sub": "こそあど ; どこ, どう, どうやって",
+   "goal": "Montrer et situer avec こ, そ, あ, ど (これ, この, ここ, こちら…), et demander où, comment et par quel moyen.",
+   "saveur": "Bleach (Animés, ép. 14) : bienvenue à la Soul Society ! <b>Rukia</b> te corrige, ce ne sont pas des katanas mais des zanpakutō. Son conseil voyage : dans un magasin, montre du doigt et dis これください. Puis Fairy Tail (ép. 20) : <b>Panther Lily</b>, le chat de Gajeel, t'apprend どこ, どう et どうやって. Le tableau complet est dans Susume (p. 177) et la règle 29 des 50 règles.",
+   "blocks": [
+    {
+     "h": "1. Trois distances et une question",
+     "p": "こ = près de moi. そ = près de toi. あ = loin des deux. ど = la question.",
+     "table": "<div class=\"scroll\"><table><thead><tr><th></th><th>こ</th><th>そ</th><th>あ</th><th>ど</th></tr></thead><tbody>\n<tr><td>chose (seule)</td><td class=\"jp\">これ</td><td class=\"jp\">それ</td><td class=\"jp\">あれ</td><td class=\"jp\">どれ</td></tr>\n<tr><td>+ nom</td><td class=\"jp\">この</td><td class=\"jp\">その</td><td class=\"jp\">あの</td><td class=\"jp\">どの</td></tr>\n<tr><td>lieu</td><td class=\"jp\">ここ</td><td class=\"jp\">そこ</td><td class=\"jp\">あそこ</td><td class=\"jp\">どこ</td></tr>\n<tr><td>direction, poli</td><td class=\"jp\">こちら</td><td class=\"jp\">そちら</td><td class=\"jp\">あちら</td><td class=\"jp\">どちら</td></tr></tbody></table></div>"
+    },
+    {
+     "h": "2. これ ou この ?",
+     "p": "これ, それ, あれ s'emploient seuls. この, その, あの sont toujours suivis d'un nom. <span class=\"warn\" style=\"display:block\">❌ これ本　❌ このは　→　✅ この本 · これは</span>",
+     "ex": [
+      [
+       "これは何ですか。",
+       "Qu'est-ce que c'est ?"
+      ],
+      [
+       "この刀は{俺|おれ}の刀だ。",
+       "Ce sabre-ci est mon sabre."
+      ],
+      [
+       "そのかばんの中に何がある？",
+       "Qu'y a-t-il dans ce sac (près de toi) ?"
+      ],
+      [
+       "あの化け物は何ですか。",
+       "C'est quoi, ce monstre là-bas ?"
+      ],
+      [
+       "これください！",
+       "Je veux ça, s'il vous plaît !"
+      ]
+     ]
+    },
+    {
+     "h": "3. Les lieux : ここ, そこ, あそこ, どこ",
+     "p": "こちら, そちら, あちら, どちら en sont les versions polies, et servent aussi à présenter quelqu'un.",
+     "ex": [
+      [
+       "ここは教室です。",
+       "Ici, c'est la salle de classe."
+      ],
+      [
+       "そこは{体育館|たいいくかん}です。",
+       "Là, c'est le gymnase."
+      ],
+      [
+       "あそこは{庭|にわ}です。",
+       "Là-bas, c'est le jardin."
+      ],
+      [
+       "トイレはどこですか。",
+       "Où sont les toilettes ?"
+      ],
+      [
+       "こちらは田中さんです。",
+       "Je vous présente M. Tanaka."
+      ]
+     ]
+    },
+    {
+     "h": "4. どう et どうやって",
+     "p": "どう = comment (un état, un avis) ; version polie : いかが. どうやって = par quel moyen ; on répond souvent avec で.",
+     "ex": [
+      [
+       "日本の食べ物はどうですか。",
+       "Comment trouves-tu la nourriture japonaise ?"
+      ],
+      [
+       "コーヒーはいかがですか。",
+       "Voulez-vous un café ?"
+      ],
+      [
+       "どうやって{駅|えき}に行きますか。— バスで行きます。",
+       "Comment vas-tu à la gare ? — En bus."
+      ],
+      [
+       "どうする？",
+       "On fait quoi ?"
+      ]
+     ]
+    },
+    {
+     "h": "5. Quelque part, nulle part, n'importe où",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>Mot</th><th>Sens</th><th>Exemple</th></tr></thead><tbody>\n<tr><td class=\"jp\">どこか</td><td>quelque part</td><td class=\"jp\">どこかに行く？</td></tr>\n<tr><td class=\"jp\">どこにも + négatif</td><td>nulle part</td><td class=\"jp\">どこにも行かない。</td></tr>\n<tr><td class=\"jp\">どこでも</td><td>n'importe où</td><td class=\"jp\">どこでもいい。</td></tr>\n<tr><td class=\"jp\">何か</td><td>quelque chose</td><td class=\"jp\">何か食べる？</td></tr>\n<tr><td class=\"jp\">だれか</td><td>quelqu'un</td><td class=\"jp\">だれか来た。</td></tr></tbody></table></div>"
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Le livre est dans ta main :",
+     "o": [
+      "これは本です。",
+      "それは本です。",
+      "あれは本です。"
+     ],
+     "a": 0,
+     "w": "Près de moi → こ."
+    },
+    {
+     "q": "« Ce vélo (près de toi) est-il vieux ? » :",
+     "o": [
+      "この自転車は古いですか。",
+      "その自転車は古いですか。",
+      "あの自転車は古いですか。"
+     ],
+     "a": 1,
+     "w": "Près de l'interlocuteur → そ."
+    },
+    {
+     "q": "Quelle phrase est fausse ?",
+     "o": [
+      "この本は高いです。",
+      "これ本は高いです。",
+      "これは高いです。"
+     ],
+     "a": 1,
+     "w": "これ ne se colle pas à un nom : この本."
+    },
+    {
+     "q": "« Où sont les toilettes ? » :",
+     "o": [
+      "トイレはどこですか。",
+      "トイレはどれですか。",
+      "トイレはどうですか。"
+     ],
+     "a": 0,
+     "w": "Lieu → どこ."
+    },
+    {
+     "q": "« Comment (par quel moyen) vas-tu à la gare ? » :",
+     "o": [
+      "どうやって{駅|えき}に行きますか。",
+      "どう{駅|えき}に行きますか。",
+      "どこに{駅|えき}に行きますか。"
+     ],
+     "a": 0,
+     "w": "Moyen → どうやって."
+    },
+    {
+     "q": "「日本はどうでしたか。」 Réponse :",
+     "o": [
+      "電車で行きました。",
+      "とても楽しかったです。",
+      "東京です。"
+     ],
+     "a": 1,
+     "w": "どう demande un avis."
+    },
+    {
+     "q": "« Je ne vais nulle part » :",
+     "o": [
+      "どこかに行きません。",
+      "どこにも行きません。",
+      "どこでも行きません。"
+     ],
+     "a": 1,
+     "w": "どこにも + négatif."
+    }
+   ],
+   "fill": [
+    {
+     "q": "＿＿ください。(ça, dans ta main)",
+     "a": [
+      "これ"
+     ]
+    },
+    {
+     "q": "＿＿人はだれですか。(cette personne là-bas)",
+     "a": [
+      "あの"
+     ]
+    },
+    {
+     "q": "{駅|えき}は＿＿ですか。(où ?)",
+     "a": [
+      "どこ"
+     ]
+    },
+    {
+     "q": "＿＿＿は田中さんです。(je vous présente, poli)",
+     "a": [
+      "こちら"
+     ]
+    },
+    {
+     "q": "日本の食べ物は＿＿ですか。(comment ?)",
+     "a": [
+      "どう",
+      "いかが"
+     ]
+    }
+   ],
+   "trad": [
+    [
+     "Combien coûte ce sac (près de toi) ?",
+     "そのかばんはいくらですか。"
+    ],
+    [
+     "Qu'est-ce que c'est, ça là-bas ?",
+     "あれは何ですか。"
+    ],
+    [
+     "Lequel est ton parapluie ?",
+     "どれがあなたの{傘|かさ}ですか。"
+    ],
+    [
+     "Comment était le voyage ?",
+     "{旅行|りょこう}はどうでしたか。"
+    ],
+    [
+     "Celui-ci, s'il vous plaît.",
+     "これください。"
+    ]
+   ],
+   "prod": {
+    "p": "Tu fais visiter ta maison (ou ton quartier) à un ami japonais, en 6 phrases : ここ, そこ, あそこ, この, あれ, et une question avec どう.",
+    "m": "ここは台所です。\nこの{冷蔵庫|れいぞうこ}は新しいです。\nそこは{娘|むすめ}の部屋です。\nあそこに{公園|こうえん}があります。\nあれは{娘|むすめ}の学校です。\nこの家はどうですか。"
+   },
+   "vocab": [
+    [
+     "道",
+     "rue, chemin"
+    ],
+    [
+     "角",
+     "coin (de rue) : かど"
+    ],
+    [
+     "{信号|しんごう}",
+     "feu (de circulation)"
+    ],
+    [
+     "{交差点|こうさてん}",
+     "carrefour"
+    ],
+    [
+     "まっすぐ",
+     "tout droit"
+    ],
+    [
+     "曲がる",
+     "tourner · groupe 1"
+    ],
+    [
+     "向こう",
+     "de l'autre côté"
+    ],
+    [
+     "地図",
+     "carte, plan"
+    ],
+    [
+     "{建物|たてもの}",
+     "bâtiment"
+    ],
+    [
+     "入口",
+     "entrée"
+    ],
+    [
+     "出口",
+     "sortie"
+    ],
+    [
+     "どちら",
+     "où, lequel (poli)"
+    ],
+    [
+     "あちら",
+     "par là-bas (poli)"
+    ],
+    [
+     "いかが",
+     "comment (poli)"
+    ],
+    [
+     "どうやって",
+     "comment, par quel moyen"
+    ],
+    [
+     "{傘|かさ}",
+     "parapluie"
+    ],
+    [
+     "ください",
+     "donnez-moi, s'il vous plaît"
+    ]
+   ]
+  },
+  {
+   "n": 12,
+   "jp": "から・まで",
+   "sub": "から, まで, までに ; には, でも, からの",
+   "goal": "Dire « de… à… » dans l'espace et dans le temps, distinguer まで (jusqu'à) et までに (avant), et combiner les particules.",
+   "saveur": "Grand Line (Animés, ép. 37) : tu recrutes <b>Franky</b>, le cyborg charpentier « suuuuper », qui est から, puis <b>Brook</b>, le squelette musicien à la coupe afro, qui est まで. Susume reprend la phrase de Morgan : 家から大学まで四十五分かかります. La règle 10 des 50 règles montre comment empiler les particules (には, でも, からの).",
+   "blocks": [
+    {
+     "h": "1. から : le point de départ",
+     "p": "Lieu ou moment : « de, depuis, à partir de ». Aussi la source : 友{達|だち}から本をもらいました (j'ai reçu un livre de mon ami).",
+     "ex": [
+      [
+       "ルフィはイーストブルーから来ました。",
+       "Luffy est venu d'East Blue."
+      ],
+      [
+       "フランスから来ました。",
+       "Je viens de France."
+      ],
+      [
+       "[明日|あした]から日本語を{勉強|べんきょう}します。",
+       "À partir de demain, j'étudie le japonais."
+      ],
+      [
+       "友{達|だち}から手紙をもらいました。",
+       "J'ai reçu une lettre d'un ami."
+      ]
+     ]
+    },
+    {
+     "h": "2. まで : le point d'arrivée",
+     "p": "« Jusqu'à », pour un lieu ou un moment.",
+     "ex": [
+      [
+       "{駅|えき}まで歩きます。",
+       "Je marche jusqu'à la gare."
+      ],
+      [
+       "[夜十時|よるじゅうじ]まで{働|はたら}きました。",
+       "J'ai travaillé jusqu'à 22 h."
+      ],
+      [
+       "ゾロは何時まで{寝|ね}ますか。",
+       "Jusqu'à quelle heure Zoro dort-il ?"
+      ]
+     ]
+    },
+    {
+     "h": "3. A から B まで : de A à B",
+     "ex": [
+      [
+       "家から大学まで[四十五分|よんじゅうごふん]かかります。",
+       "De chez moi à l'université, il faut 45 minutes."
+      ],
+      [
+       "{月曜日|げつようび}から{金曜日|きんようび}まで会社に行きます。",
+       "Du lundi au vendredi, je vais au bureau."
+      ],
+      [
+       "ブルックは朝から夜まで歌います。",
+       "Brook chante du matin au soir."
+      ],
+      [
+       "{図書館|としょかん}は[九時|くじ]から[七時|しちじ]までです。",
+       "La bibliothèque est ouverte de 9 h à 19 h."
+      ],
+      [
+       "東京から{大阪|おおさか}まで{新幹線|しんかんせん}で[二時間半|にじかんはん]です。",
+       "De Tokyo à Osaka, c'est 2 h 30 en shinkansen."
+      ]
+     ]
+    },
+    {
+     "h": "4. まで ou までに ?",
+     "p": "まで : l'action dure jusqu'à la limite. までに : l'action se fait une fois, avant la limite (date limite).",
+     "ex": [
+      [
+       "[五時|ごじ]まで{働|はたら}きます。",
+       "Je travaille jusqu'à 17 h."
+      ],
+      [
+       "[五時|ごじ]までに{帰|かえ}ります。",
+       "Je rentre avant 17 h."
+      ],
+      [
+       "{金曜日|きんようび}までにレポートを出します。",
+       "Je rends le rapport avant vendredi."
+      ],
+      [
+       "[明日|あした]までにこの本を読みます。",
+       "Je lis ce livre d'ici demain."
+      ]
+     ]
+    },
+    {
+     "h": "5. Empiler les particules : には, でも, からの",
+     "p": "は et も se placent après に, で, から, まで (には, でも, からも). Mais ils remplacent が, は et を (jamais « がは » ni « をも »). の peut suivre から, まで, へ devant un nom.",
+     "ex": [
+      [
+       "パリにはエッフェル{塔|とう}があります。",
+       "À Paris, il y a la tour Eiffel."
+      ],
+      [
+       "はしでもフォークでも食べます。",
+       "Je mange aussi bien avec des baguettes qu'avec une fourchette."
+      ],
+      [
+       "母からの手紙です。",
+       "C'est une lettre de ma mère."
+      ],
+      [
+       "東京までの{切符|きっぷ}をください。",
+       "Un billet pour Tokyo, s'il vous plaît."
+      ]
+     ]
+    }
+   ],
+   "qcm": [
+    {
+     "q": "« Je viens de France » :",
+     "o": [
+      "フランスから来ました。",
+      "フランスまで来ました。"
+     ],
+     "a": 0,
+     "w": "Point de départ → から."
+    },
+    {
+     "q": "« de 9 h à 17 h » :",
+     "o": [
+      "九時まで五時から",
+      "九時から五時まで",
+      "九時に五時まで"
+     ],
+     "a": 1,
+     "w": "A から B まで."
+    },
+    {
+     "q": "« Je rendrai ce livre avant lundi » :",
+     "o": [
+      "{月曜日|げつようび}まで返します。",
+      "{月曜日|げつようび}までに返します。"
+     ],
+     "a": 1,
+     "w": "Une seule action avant la limite → までに."
+    },
+    {
+     "q": "« Je dors jusqu'à 10 h » :",
+     "o": [
+      "十時までに{寝|ね}ます。",
+      "十時まで{寝|ね}ます。"
+     ],
+     "a": 1,
+     "w": "L'action dure jusqu'à la limite → まで."
+    },
+    {
+     "q": "« À Paris aussi, il y a des musées » :",
+     "o": [
+      "パリにも{美術館|びじゅつかん}があります。",
+      "パリもに{美術館|びじゅつかん}があります。"
+     ],
+     "a": 0,
+     "w": "に reste, も vient après : にも."
+    },
+    {
+     "q": "« une lettre de ma mère » :",
+     "o": [
+      "母からの手紙",
+      "母から手紙",
+      "母の手紙から"
+     ],
+     "a": 0,
+     "w": "から + の + nom."
+    },
+    {
+     "q": "« J'ai reçu un livre d'un ami » :",
+     "o": [
+      "友{達|だち}から本をもらいました。",
+      "友{達|だち}まで本をもらいました。"
+     ],
+     "a": 0,
+     "w": "La source → から."
+    }
+   ],
+   "fill": [
+    {
+     "q": "家から会社＿＿[三十分|さんじゅっぷん]かかります。",
+     "a": [
+      "まで"
+     ]
+    },
+    {
+     "q": "[明日|あした]＿＿休みです。(à partir de demain)",
+     "a": [
+      "から"
+     ]
+    },
+    {
+     "q": "{金曜日|きんようび}＿＿＿{宿題|しゅくだい}を出します。(avant vendredi)",
+     "a": [
+      "までに"
+     ]
+    },
+    {
+     "q": "何時＿＿{働|はたら}きますか。(jusqu'à quelle heure ?)",
+     "a": [
+      "まで"
+     ]
+    },
+    {
+     "q": "東京＿＿＿{切符|きっぷ} (le billet pour Tokyo)",
+     "a": [
+      "までの",
+      "への"
+     ]
+    }
+   ],
+   "trad": [
+    [
+     "Je travaille du lundi au vendredi.",
+     "{月曜日|げつようび}から{金曜日|きんようび}まで{働|はたら}きます。"
+    ],
+    [
+     "Combien de temps de Londres à Paris en train ?",
+     "ロンドンからパリまで電車でどれぐらいかかりますか。"
+    ],
+    [
+     "Je rentre avant 19 h.",
+     "[午後七時|ごごしちじ]までに{帰|かえ}ります。"
+    ],
+    [
+     "J'ai étudié du matin au soir.",
+     "朝から{晩|ばん}まで{勉強|べんきょう}しました。"
+    ],
+    [
+     "À partir de demain, j'étudie 20 minutes par jour.",
+     "[明日|あした]から毎日[二十分|にじゅっぷん]{勉強|べんきょう}します。"
+    ]
+   ],
+   "prod": {
+    "p": "Ton trajet et tes horaires en 5 ou 6 phrases : d'où à où tu vas, combien de temps ça prend, de quelle heure à quelle heure tu travailles, et une chose à faire avant une date (までに).",
+    "m": "家から会社まで地下鉄で[二十五分|にじゅうごふん]かかります。\n[九時|くじ]から[五時半|ごじはん]まで{働|はたら}きます。\n{昼|ひる}休みは[十二時|じゅうにじ]から[一時|いちじ]までです。\n[六時|ろくじ]までに{娘|むすめ}の学校に行きます。\n[十二月九日|じゅうにがつここのか]から{旅行|りょこう}に行きます。\nそれまでに{荷物|にもつ}を{準備|じゅんび}します。"
+   },
+   "vocab": [
+    [
+     "{旅行|りょこう}",
+     "voyage"
+    ],
+    [
+     "ホテル",
+     "hôtel"
+    ],
+    [
+     "{写真|しゃしん}",
+     "photo"
+    ],
+    [
+     "{お土産|おみやげ}",
+     "souvenir (cadeau)"
+    ],
+    [
+     "予定",
+     "programme, projet"
+    ],
+    [
+     "海",
+     "mer"
+    ],
+    [
+     "山",
+     "montagne"
+    ],
+    [
+     "{荷物|にもつ}",
+     "bagages"
+    ],
+    [
+     "{準備|じゅんび}する",
+     "préparer"
+    ],
+    [
+     "もらう",
+     "recevoir · groupe 1"
+    ],
+    [
+     "返す",
+     "rendre · groupe 1"
+    ],
+    [
+     "出発する",
+     "partir (en voyage)"
+    ],
+    [
+     "夏休み",
+     "vacances d'été"
+    ],
+    [
+     "{美術館|びじゅつかん}",
+     "musée d'art"
+    ],
+    [
+     "{観光|かんこう}",
+     "tourisme"
+    ],
+    [
+     "パスポート",
+     "passeport"
+    ],
+    [
+     "{遅|おく}れる",
+     "être en retard · groupe 2"
+    ],
+    [
+     "{間に合|まにあ}う",
+     "être à l'heure · groupe 1"
+    ]
+   ]
+  },
+  {
+   "n": 13,
+   "jp": "私の一週間",
+   "sub": "bilan : ma semaine type",
+   "goal": "Tout réunir pour lire, puis écrire, ta semaine type.",
+   "saveur": "Le texte 3 de Susume, la semaine de <b>Morgan</b>, sert de modèle. Tous tes maîtres de l'unité y passent : Kakashi (forme neutre, passé), Zoro (を), Usopp et Sanji (に, で), Rukia (こそあど), Kagami et Riko (l'heure et la date), Franky et Brook (から, まで).",
+   "blocks": [
+    {
+     "h": "1. La semaine de Morgan, en entier",
+     "p": "Ma version du texte 3 de Susume. Lis-la, écoute-la, puis vérifie que tu comprends chaque phrase sans la traduction.",
+     "ex": [
+      [
+       "私は大学生です。毎日、朝[八時|はちじ]に起きます。",
+       "Je suis étudiant. Tous les jours, je me lève à 8 h."
+      ],
+      [
+       "{月曜日|げつようび}から{金曜日|きんようび}まで大学に行きます。",
+       "Du lundi au vendredi, je vais à l'université."
+      ],
+      [
+       "{授業|じゅぎょう}は[十時|じゅうじ]から始まります。家から大学まで[四十五分|よんじゅうごふん]かかります。",
+       "Les cours commencent à 10 h. De chez moi à l'université, il faut 45 minutes."
+      ],
+      [
+       "大学の{隣|となり}にカフェがあります。ときどきそこで朝ご{飯|はん}を食べます。",
+       "À côté de l'université, il y a un café. J'y prends parfois mon petit-déjeuner."
+      ],
+      [
+       "大学の後ろに大きな{公園|こうえん}があります。{昼|ひる}は友{達|だち}とそこで{一緒|いっしょ}に食べます。",
+       "Derrière l'université, il y a un grand parc. Le midi, j'y mange avec des amis."
+      ],
+      [
+       "{授業|じゅぎょう}の後、{公園|こうえん}の前の{図書館|としょかん}で{勉強|べんきょう}します。そして、家に{帰|かえ}ります。",
+       "Après les cours, j'étudie à la bibliothèque devant le parc. Puis je rentre."
+      ],
+      [
+       "{土曜日|どようび}は午後に{授業|じゅぎょう}があります。{日曜日|にちようび}はバイトをします。",
+       "Le samedi, j'ai cours l'après-midi. Le dimanche, je travaille (petit boulot)."
+      ]
+     ]
+    },
+    {
+     "h": "2. La fréquence : いつも, よく, ときどき, あまり, {全然|ぜんぜん}",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>Mot</th><th>Sens</th><th>Verbe</th></tr></thead><tbody>\n<tr><td class=\"jp\">いつも</td><td>toujours</td><td>affirmatif</td></tr>\n<tr><td class=\"jp\">よく</td><td>souvent</td><td>affirmatif</td></tr>\n<tr><td class=\"jp\">たいてい</td><td>d'habitude</td><td>affirmatif</td></tr>\n<tr><td class=\"jp\">ときどき</td><td>de temps en temps</td><td>affirmatif</td></tr>\n<tr><td class=\"jp\">あまり</td><td>pas souvent</td><td>négatif</td></tr>\n<tr><td class=\"jp\">{全然|ぜんぜん}</td><td>jamais, pas du tout</td><td>négatif</td></tr></tbody></table></div>",
+     "ex": [
+      [
+       "いつも[七時|しちじ]に起きます。",
+       "Je me lève toujours à 7 h."
+      ],
+      [
+       "よく映画を見ます。",
+       "Je regarde souvent des films."
+      ],
+      [
+       "ときどき{料理|りょうり}をします。",
+       "Je cuisine de temps en temps."
+      ],
+      [
+       "あまりテレビを見ません。",
+       "Je ne regarde pas souvent la télé."
+      ],
+      [
+       "{全然|ぜんぜん}{運動|うんどう}しません。",
+       "Je ne fais jamais de sport."
+      ]
+     ]
+    },
+    {
+     "h": "3. Enchaîner les actions : それから, そして, その後",
+     "ex": [
+      [
+       "朝ご{飯|はん}を食べます。それから、会社に行きます。",
+       "Je prends mon petit-déjeuner. Ensuite, je vais au bureau."
+      ],
+      [
+       "{授業|じゅぎょう}の後、{図書館|としょかん}に行きます。",
+       "Après les cours, je vais à la bibliothèque."
+      ],
+      [
+       "[六時|ろくじ]に{帰|かえ}ります。[その後|そのあと]、{晩|ばん}ご{飯|はん}を作ります。",
+       "Je rentre à 18 h. Après ça, je prépare le dîner."
+      ]
+     ]
+    },
+    {
+     "h": "4. L'unité en un tableau",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>Point</th><th>À retenir</th></tr></thead><tbody>\n<tr><td>Forme neutre</td><td class=\"jp\">飲む · 飲まない · 飲んだ · 飲まなかった ; 行った ; 来る : く, こ, き</td></tr>\n<tr><td>だ</td><td class=\"jp\">学生だ · じゃない · だった · じゃなかった ; 高い, sans だ</td></tr>\n<tr><td>L'heure</td><td class=\"jp\">よじ · しちじ · くじ ; いっぷん, さんぷん, ろっぷん, じゅっぷん ; 半</td></tr>\n<tr><td>La date</td><td class=\"jp\">ついたち, ふつか… とおか, はつか ; しがつ, しちがつ, くがつ ; année → mois → jour</td></tr>\n<tr><td>Durée</td><td class=\"jp\">～時間, ～週間, ～か月 ; かかる ; どれぐらい</td></tr>\n<tr><td>Particules</td><td class=\"jp\">を objet, lieu parcouru · に destination, moment · で action, moyen · へ direction · から, まで, までに</td></tr>\n<tr><td>こそあど</td><td class=\"jp\">これ, この, ここ, こちら · どこ, どう, どうやって</td></tr></tbody></table></div>"
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Dans le texte, à quelle heure commencent les cours ?",
+     "o": [
+      "8 h",
+      "10 h",
+      "45 min"
+     ],
+     "a": 1,
+     "w": "{授業|じゅぎょう}は十時から始まります."
+    },
+    {
+     "q": "Combien de temps dure le trajet de Morgan ?",
+     "o": [
+      "10 minutes",
+      "45 minutes",
+      "4 h 15"
+     ],
+     "a": 1,
+     "w": "四十五分かかります."
+    },
+    {
+     "q": "Où Morgan étudie-t-il après les cours ?",
+     "o": [
+      "au café",
+      "à la bibliothèque",
+      "au parc"
+     ],
+     "a": 1,
+     "w": "{図書館|としょかん}で{勉強|べんきょう}します."
+    },
+    {
+     "q": "ときどき veut dire :",
+     "o": [
+      "toujours",
+      "de temps en temps",
+      "jamais"
+     ],
+     "a": 1,
+     "w": "ときどき = de temps en temps."
+    },
+    {
+     "q": "« Je ne regarde jamais la télé » :",
+     "o": [
+      "{全然|ぜんぜん}テレビを見ます。",
+      "{全然|ぜんぜん}テレビを見ません。"
+     ],
+     "a": 1,
+     "w": "{全然|ぜんぜん} + négatif."
+    },
+    {
+     "q": "大学の後ろに大きな{公園|こうえん}があります。 veut dire :",
+     "o": [
+      "Il y a un grand parc derrière l'université.",
+      "L'université est derrière un grand parc.",
+      "Après l'université, il y a un grand parc."
+     ],
+     "a": 0,
+     "w": "N の後ろに = derrière N."
+    },
+    {
+     "q": "« Ensuite, je vais au bureau » :",
+     "o": [
+      "それから、会社に行きます。",
+      "それから、会社で行きます。"
+     ],
+     "a": 0,
+     "w": "Destination → に."
+    }
+   ],
+   "fill": [
+    {
+     "q": "{月曜日|げつようび}＿＿{金曜日|きんようび}まで{働|はたら}きます。",
+     "a": [
+      "から"
+     ]
+    },
+    {
+     "q": "毎朝[七時|しちじ]＿起きます。",
+     "a": [
+      "に"
+     ]
+    },
+    {
+     "q": "{図書館|としょかん}＿{勉強|べんきょう}します。",
+     "a": [
+      "で"
+     ]
+    },
+    {
+     "q": "行く → passé neutre",
+     "a": [
+      "いった",
+      "行った"
+     ]
+    },
+    {
+     "q": "6 minutes (en kana)",
+     "a": [
+      "ろっぷん"
+     ]
+    }
+   ],
+   "trad": [
+    [
+     "D'habitude, je me lève à 6 h 30.",
+     "たいてい[六時半|ろくじはん]に起きます。"
+    ],
+    [
+     "Le dimanche, je ne vais nulle part.",
+     "{日曜日|にちようび}はどこにも行きません。"
+    ],
+    [
+     "Après le travail, je vais à la salle de sport.",
+     "仕事の後、ジムに行きます。"
+    ],
+    [
+     "De chez moi au bureau, il faut 25 minutes.",
+     "家から会社まで[二十五分|にじゅうごふん]かかります。"
+    ],
+    [
+     "La semaine dernière, je n'ai pas du tout étudié. (neutre)",
+     "先週は{全然|ぜんぜん}{勉強|べんきょう}しなかった。"
+    ]
+   ],
+   "prod": {
+    "p": "Bilan de l'unité : ta semaine type en 8 à 10 phrases, comme Morgan. Des heures (に), des jours (から・まで), ton trajet (で, かかる), des lieux (に, で), des fréquences (いつも, ときどき…), et une phrase au passé sur la semaine dernière. Envoie-la à Claude.",
+    "m": "私は会社{員|いん}です。ロンドンに住んでいます。\n平日はいつも[六時半|ろくじはん]に起きます。\n[八時|はちじ]に家を出ます。家から会社まで地下鉄で[二十五分|にじゅうごふん]かかります。\n{月曜日|げつようび}から{金曜日|きんようび}まで、[九時|くじ]から[五時半|ごじはん]まで{働|はたら}きます。\n{昼|ひる}はときどき{同僚|どうりょう}と会社の近くで食べます。\n仕事の後、{娘|むすめ}と{晩|ばん}ご{飯|はん}を作ります。\n夜、[二十分|にじゅっぷん]日本語を{勉強|べんきょう}します。\n週末はよく{公園|こうえん}を{散歩|さんぽ}します。\n先週の{土曜日|どようび}は雨でした。家で映画を見ました。"
+   },
+   "vocab": [
+    [
+     "いつも",
+     "toujours"
+    ],
+    [
+     "よく",
+     "souvent"
+    ],
+    [
+     "たいてい",
+     "d'habitude"
+    ],
+    [
+     "ときどき",
+     "de temps en temps"
+    ],
+    [
+     "あまり",
+     "pas souvent (+ négatif)"
+    ],
+    [
+     "{全然|ぜんぜん}",
+     "jamais, pas du tout (+ négatif)"
+    ],
+    [
+     "平日",
+     "jours de semaine : へいじつ"
+    ],
+    [
+     "そして",
+     "et puis"
+    ],
+    [
+     "それから",
+     "ensuite"
+    ],
+    [
+     "[その後|そのあと]",
+     "après ça"
+    ],
+    [
+     "[～の後|～のあと]",
+     "après…"
+    ],
+    [
+     "～の前に",
+     "avant…"
+    ],
+    [
+     "{運動|うんどう}する",
+     "faire du sport"
+    ],
+    [
+     "ジム",
+     "salle de sport"
+    ],
+    [
+     "{掃除|そうじ}する",
+     "faire le ménage"
+    ],
+    [
+     "{洗濯|せんたく}する",
+     "faire la lessive"
+    ],
+    [
+     "ゆっくりする",
+     "prendre son temps, se détendre"
+    ]
+   ]
+  },
+  {
+   "n": 14,
+   "jp": "大{復習|ふくしゅう}",
+   "sub": "grande révision des unités 1 à 3",
+   "goal": "Vérifier, façon JLPT N5, tout ce que tu as vu depuis le début : présentations, famille, verbes, adjectifs, particules, temps.",
+   "saveur": "Dernier jour du programme d'absence : comme les tests du livre Animés, c'est le moment de mesurer ton aura. Les questions suivent le format du JLPT N5, écrites en hiragana comme dans l'examen. Après ça, envoie à Claude ton texte et ta liste de points ⚑ « Je bloque » : ce sera le point de départ de la reprise.",
+   "listen": true,
+   "blocks": [
+    {
+     "h": "1. Toutes les particules",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>Particule</th><th>Rôle</th><th>Exemple</th></tr></thead><tbody>\n<tr><td class=\"jp\">は</td><td>thème</td><td class=\"jp\">私は学生です。</td></tr>\n<tr><td class=\"jp\">が</td><td>sujet ; interrogatif ; {好|す}き, わかる ; « mais »</td><td class=\"jp\">だれが来ますか。</td></tr>\n<tr><td class=\"jp\">を</td><td>objet ; lieu parcouru ou quitté</td><td class=\"jp\">本を読む · 家を出る</td></tr>\n<tr><td class=\"jp\">に</td><td>lieu où l'on est ; destination ; moment ; destinataire</td><td class=\"jp\">東京にいる · [三時|さんじ]に</td></tr>\n<tr><td class=\"jp\">で</td><td>lieu d'action ; moyen ; quantité</td><td class=\"jp\">家で食べる · バスで · [二人|ふたり]で</td></tr>\n<tr><td class=\"jp\">へ</td><td>direction</td><td class=\"jp\">日本へようこそ</td></tr>\n<tr><td class=\"jp\">と</td><td>« et » (liste complète) ; « avec »</td><td class=\"jp\">父と母 · 友{達|だち}と</td></tr>\n<tr><td class=\"jp\">や</td><td>« et, entre autres »</td><td class=\"jp\">パンや{果物|くだもの}</td></tr>\n<tr><td class=\"jp\">も</td><td>aussi ; non plus</td><td class=\"jp\">私も行きます。</td></tr>\n<tr><td class=\"jp\">の</td><td>relie deux noms</td><td class=\"jp\">私の本</td></tr>\n<tr><td class=\"jp\">か</td><td>question</td><td class=\"jp\">学生ですか。</td></tr>\n<tr><td class=\"jp\">から・まで</td><td>de… à…</td><td class=\"jp\">[九時|くじ]から[五時|ごじ]まで</td></tr>\n<tr><td class=\"jp\">までに</td><td>avant (date limite)</td><td class=\"jp\">{金曜日|きんようび}までに</td></tr></tbody></table></div>"
+    },
+    {
+     "h": "2. Toutes les formes d'un verbe",
+     "table": "<div class=\"scroll\"><table><thead><tr><th></th><th>行く</th><th>食べる</th><th>する</th><th>来る</th></tr></thead><tbody>\n<tr><td>Poli</td><td class=\"jp\">行きます</td><td class=\"jp\">食べます</td><td class=\"jp\">します</td><td class=\"jp\">来ます（き）</td></tr>\n<tr><td>Poli négatif</td><td class=\"jp\">行きません</td><td class=\"jp\">食べません</td><td class=\"jp\">しません</td><td class=\"jp\">来ません（き）</td></tr>\n<tr><td>Poli passé</td><td class=\"jp\">行きました</td><td class=\"jp\">食べました</td><td class=\"jp\">しました</td><td class=\"jp\">来ました（き）</td></tr>\n<tr><td>Poli passé nég.</td><td class=\"jp\">行きませんでした</td><td class=\"jp\">食べませんでした</td><td class=\"jp\">しませんでした</td><td class=\"jp\">来ませんでした（き）</td></tr>\n<tr><td>Neutre</td><td class=\"jp\">行く</td><td class=\"jp\">食べる</td><td class=\"jp\">する</td><td class=\"jp\">来る（く）</td></tr>\n<tr><td>Neutre négatif</td><td class=\"jp\">行かない</td><td class=\"jp\">食べない</td><td class=\"jp\">しない</td><td class=\"jp\">来ない（こ）</td></tr>\n<tr><td>Neutre passé</td><td class=\"jp\">行った</td><td class=\"jp\">食べた</td><td class=\"jp\">した</td><td class=\"jp\">来た（き）</td></tr>\n<tr><td>Neutre passé nég.</td><td class=\"jp\">行かなかった</td><td class=\"jp\">食べなかった</td><td class=\"jp\">しなかった</td><td class=\"jp\">来なかった（こ）</td></tr></tbody></table></div>"
+    },
+    {
+     "h": "3. Adjectifs et noms",
+     "table": "<div class=\"scroll\"><table><thead><tr><th></th><th>高い</th><th>いい</th><th>{静|しず}か</th><th>学生</th></tr></thead><tbody>\n<tr><td>Présent</td><td class=\"jp\">高いです</td><td class=\"jp\">いいです</td><td class=\"jp\">{静|しず}かです</td><td class=\"jp\">学生です</td></tr>\n<tr><td>Négatif</td><td class=\"jp\">高くないです</td><td class=\"jp\">よくないです</td><td class=\"jp\">{静|しず}かじゃないです</td><td class=\"jp\">学生じゃないです</td></tr>\n<tr><td>Passé</td><td class=\"jp\">高かったです</td><td class=\"jp\">よかったです</td><td class=\"jp\">{静|しず}かでした</td><td class=\"jp\">学生でした</td></tr>\n<tr><td>Passé nég.</td><td class=\"jp\">高くなかったです</td><td class=\"jp\">よくなかったです</td><td class=\"jp\">{静|しず}かじゃなかったです</td><td class=\"jp\">学生じゃなかったです</td></tr>\n<tr><td>Neutre</td><td class=\"jp\">高い</td><td class=\"jp\">いい</td><td class=\"jp\">{静|しず}かだ</td><td class=\"jp\">学生だ</td></tr></tbody></table></div>"
+    },
+    {
+     "h": "4. Les lectures spéciales",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>Compteur</th><th>Pièges</th></tr></thead><tbody>\n<tr><td class=\"jp\">人</td><td class=\"jp\">ひとり · ふたり · よにん</td></tr>\n<tr><td class=\"jp\">{匹|ひき}</td><td class=\"jp\">いっぴき · さんびき · ろっぴき · はっぴき · じゅっぴき</td></tr>\n<tr><td class=\"jp\">つ</td><td class=\"jp\">ひとつ · ふたつ · みっつ … とお</td></tr>\n<tr><td class=\"jp\">時</td><td class=\"jp\">よじ · しちじ · くじ</td></tr>\n<tr><td class=\"jp\">分</td><td class=\"jp\">いっぷん · さんぷん · ろっぷん · じゅっぷん</td></tr>\n<tr><td class=\"jp\">日</td><td class=\"jp\">ついたち · ふつか · はつか · じゅうよっか</td></tr>\n<tr><td class=\"jp\">月</td><td class=\"jp\">しがつ · しちがつ · くがつ</td></tr>\n<tr><td class=\"jp\">{歳|さい}</td><td class=\"jp\">はっさい · じゅっさい · はたち</td></tr></tbody></table></div>"
+    }
+   ],
+   "qcm": [
+    {
+     "q": "わたしは　まいあさ　コーヒー（　）のみます。",
+     "o": [
+      "が",
+      "を",
+      "に",
+      "で"
+     ],
+     "a": 1,
+     "w": "Objet du verbe → を."
+    },
+    {
+     "q": "きのう　ともだち（　）えいがを　みました。",
+     "o": [
+      "と",
+      "を",
+      "へ",
+      "が"
+     ],
+     "a": 0,
+     "w": "Avec quelqu'un → と."
+    },
+    {
+     "q": "この　へやは　あまり（　）です。",
+     "o": [
+      "ひろいじゃない",
+      "ひろくない",
+      "ひろくなかっ"
+     ],
+     "a": 1,
+     "w": "Adjectif en い : くない. L'erreur de ton test, normalement réglée !"
+    },
+    {
+     "q": "「五日」の　よみかたは？",
+     "o": [
+      "ごにち",
+      "いつか",
+      "いつにち"
+     ],
+     "a": 1,
+     "w": "Le 5 : いつか."
+    },
+    {
+     "q": "あした（　）がっこうに　いきます。",
+     "o": [
+      "に",
+      "で",
+      "rien"
+     ],
+     "a": 2,
+     "w": "あした : pas de particule."
+    },
+    {
+     "q": "えきまで　バス（　）いきます。",
+     "o": [
+      "に",
+      "で",
+      "を"
+     ],
+     "a": 1,
+     "w": "Moyen → で."
+    },
+    {
+     "q": "わたしは　いぬ（　）すきです。",
+     "o": [
+      "を",
+      "が",
+      "に"
+     ],
+     "a": 1,
+     "w": "{好|す}き → が."
+    }
+   ],
+   "fill": [
+    {
+     "q": "来る → passé négatif poli",
+     "a": [
+      "きませんでした",
+      "来ませんでした"
+     ]
+    },
+    {
+     "q": "行く → passé neutre",
+     "a": [
+      "いった",
+      "行った"
+     ]
+    },
+    {
+     "q": "いい → passé poli",
+     "a": [
+      "よかったです"
+     ]
+    },
+    {
+     "q": "4 personnes (en kana)",
+     "a": [
+      "よにん"
+     ]
+    },
+    {
+     "q": "le 20 (en kana)",
+     "a": [
+      "はつか"
+     ]
+    }
+   ],
+   "trad": [
+    [
+     "Enchanté, je m'appelle Cordon.",
+     "はじめまして。コルドンと申します。"
+    ],
+    [
+     "J'ai une fille. Elle a huit ans.",
+     "{娘|むすめ}が[一人|ひとり]います。{八歳|はっさい}です。"
+    ],
+    [
+     "Mon père n'est pas très en forme.",
+     "父はあまり元気じゃないです。"
+    ],
+    [
+     "Hier, je suis allé à la bibliothèque en bus.",
+     "{昨日|きのう}、バスで{図書館|としょかん}に行きました。"
+    ],
+    [
+     "Du lundi au vendredi, je travaille jusqu'à 18 h.",
+     "{月曜日|げつようび}から{金曜日|きんようび}まで、[六時|ろくじ]まで{働|はたら}きます。"
+    ]
+   ],
+   "prod": {
+    "p": "Le grand texte de la reprise : présente-toi, ta famille et ta semaine, en 10 à 12 phrases (unités 1, 2 et 3). Puis copie ta liste de points ⚑ « Je bloque » (en haut du cours) et envoie le tout à Claude.",
+    "m": "はじめまして。コルドンと申します。フランス人です。\nロンドンに住んでいます。会社{員|いん}です。\nうちは[二人|ふたり]{家族|かぞく}です。{娘|むすめ}と私です。\n{娘|むすめ}は{八歳|はっさい}です。明るくて{優|やさ}しい子です。\n両親はフランスに住んでいます。\n平日は[六時半|ろくじはん]に起きます。\n[九時|くじ]から[五時半|ごじはん]まで会社で{働|はたら}きます。\n夜、毎日[二十分|にじゅっぷん]日本語を{勉強|べんきょう}します。\n週末はよく{娘|むすめ}と{公園|こうえん}に行きます。\n先月、{娘|むすめ}と{映画館|えいがかん}に行きました。\n来年、日本に行きます。とても楽しみです！"
+   },
+   "vocab": [
+    [
+     "でも",
+     "mais"
+    ],
+    [
+     "だから",
+     "donc, c'est pourquoi"
+    ],
+    [
+     "もう",
+     "déjà"
+    ],
+    [
+     "まだ",
+     "encore, pas encore (+ nég.)"
+    ],
+    [
+     "すぐ",
+     "tout de suite"
+    ],
+    [
+     "ちょっと",
+     "un peu"
+    ],
+    [
+     "たくさん",
+     "beaucoup"
+    ],
+    [
+     "少し",
+     "un peu"
+    ],
+    [
+     "みんな",
+     "tout le monde"
+    ],
+    [
+     "全部",
+     "tout, en entier"
+    ],
+    [
+     "本当に",
+     "vraiment"
+    ],
+    [
+     "一番",
+     "le plus, numéro un"
+    ],
+    [
+     "また",
+     "encore, de nouveau"
+    ],
+    [
+     "もっと",
+     "plus, davantage"
+    ],
+    [
+     "多分",
+     "probablement"
+    ],
+    [
+     "きっと",
+     "sûrement"
+    ],
+    [
+     "{初|はじ}めて",
+     "pour la première fois"
+    ],
+    [
+     "最後",
+     "dernier, la fin"
+    ]
+   ]
+  }
+ ]
+}
