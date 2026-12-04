@@ -64,6 +64,13 @@ main{padding:8px 0 64px}
 .saveur b{color:var(--blue)}
 .blk{margin:22px 0}
 .blk h3{font-size:19px;margin-bottom:6px}
+.bh{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}.bh h3{flex:1 1 auto}
+.flag{flex:none;min-height:36px;border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:999px;padding:4px 12px;font-size:14px}
+.flag.on{border-color:var(--red);color:var(--red);background:var(--kobg)}
+.blk.flagged{border-left:4px solid var(--red);padding-left:12px}
+input.note{width:100%;font:16px Figtree,system-ui,sans-serif;min-height:40px;margin:4px 0 8px}
+.flags{background:var(--kobg);border-radius:12px;padding:12px 16px;margin:18px 0 0}.flags ul{list-style:none;padding:0;margin:6px 0}.flags li{padding:5px 0;border-top:1px dashed var(--line)}
+.flags .lk{background:none;border:0;color:var(--blue);text-decoration:underline;padding:4px 2px;font:inherit;min-height:32px}
 .blk p{margin:6px 0}
 .ex{list-style:none;padding:0;margin:10px 0}
 .ex li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start;padding:8px 0;border-top:1px dashed var(--line)}
@@ -121,7 +128,7 @@ textarea{width:100%;min-height:150px;font:18px/1.7 "Zen Maru Gothic",sans-serif;
 {
 const UNIT=/*UNIT*/null;
 const KEY='jp-unite'+UNIT.n+'-v1';
-let st={done:{},draft:{}};
+let st={done:{},draft:{},flags:{}};
 try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 
@@ -147,6 +154,10 @@ try{loadV();speechSynthesis.onvoiceschanged=loadV}catch(e){}
 const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.85;if(voices[0])u.voice=voices[0];speechSynthesis.speak(u);
  setTimeout(()=>{if(!voices.length)document.getElementById('voiceNote').style.display='block'},400)}catch(e){document.getElementById('voiceNote').style.display='block'}};
 
+const plain=s=>s.replace(/\{([^|}]+)\|[^}]+\}/g,'$1').replace(/\[([^|\]]+)\|[^\]]+\]/g,'$1').replace(/<[^>]+>/g,'');
+const flagList=()=>Object.entries(st.flags).sort((a,b)=>(a[1].day-b[1].day)||(a[0]<b[0]?-1:1));
+const flagText=L=>'Points de grammaire où je bloque :\n'+L.map(([k,f])=>`- Unité ${UNIT.n}, jour ${f.day} : ${f.h}${f.note?` (${f.note})`:''}`).join('\n');
+const copyTxt=(txt,msg,fb)=>{try{navigator.clipboard.writeText(txt).then(()=>msg.textContent='Copié. Colle-le dans une conversation avec Claude.',fb)}catch(err){fb()}};
 const norm=s=>s.replace(/[\s　。．.、,!！?？「」（）()]/g,'');
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -156,8 +167,9 @@ const drawTabs=cur=>{days.innerHTML=DAYS.map(d=>`<button class="tk${st.done[d.n]
 const show=n=>{
  const d=DAYS.find(x=>x.n===n)||DAYS[0];drawTabs(d.n);
  let h=`<p id="voiceNote">Aucune voix japonaise sur cet appareil. iPhone : Réglages › Accessibilité › Contenu énoncé › Voix › Japonais. Android : Paramètres › Synthèse vocale › installer le japonais.</p>
-<section class="sec"><h2><small>Jour ${d.n} · environ 15 min</small>${R(d.jp)} : ${d.sub}</h2><p class="lead">${d.goal}</p><div class="saveur">${R(d.saveur)}</div>`;
- h+=d.blocks.map(b=>`<div class="blk"><h3>${R(b.h)}</h3>${b.p?`<p>${R(b.p)}</p>`:''}${b.table?R(b.table):''}${b.ex?exList(b.ex):''}${b.after||''}</div>`).join('')+'</section>';
+${(L=>L.length?`<div class="flags"><b>⚑ Points à revoir · ${L.length}</b><ul>${L.map(([k,f])=>`<li><button class="lk" data-goday="${f.day}">Jour ${f.day}</button> ${esc(f.h)}${f.note?` <span class="note">— ${esc(f.note)}</span>`:''} <button class="lk" data-unflag="${k}">C'est bon</button></li>`).join('')}</ul><div class="row"><button class="btn" id="flCp">Copier pour Claude</button><span class="note" id="flMsg"></span></div></div>`:'')(flagList())}
+<section class="sec"><h2><small>Jour ${d.n} · environ 15 min</small>${R(d.jp)} : ${d.sub}</h2><p class="lead">${d.goal}</p><div class="saveur">${R(d.saveur)}</div><p class="note">⚑ Un point te résiste ? Touche « Je bloque » à côté de son titre : il s'ajoute à ta liste, à envoyer à Claude.</p>`;
+ h+=d.blocks.map((b,bi)=>{const fk=d.n+'/b'+bi,fl=st.flags[fk];return `<div class="blk${fl?' flagged':''}"><div class="bh"><h3>${R(b.h)}</h3><button class="flag${fl?' on':''}" data-flag="${fk}" aria-pressed="${!!fl}">⚑ ${fl?'À revoir':'Je bloque'}</button></div>${fl?`<input class="t note" data-note="${fk}" value="${esc(fl.note||'')}" placeholder="Qu'est-ce qui bloque ? (facultatif)" aria-label="Ce qui bloque (facultatif)">`:''}${b.p?`<p>${R(b.p)}</p>`:''}${b.table?R(b.table):''}${b.ex?exList(b.ex):''}${b.after||''}</div>`}).join('')+'</section>';
  h+=`<section class="sec"><h2><small>Exercices</small>Choisis la bonne réponse</h2><p class="lead">Réponds, puis lis l'explication. <span class="score" id="sc"></span></p>`+
   d.qcm.map((q,i)=>`<div class="q" data-q="${i}"><div class="n">${i+1} / ${d.qcm.length}</div><div class="qt">${R(q.q)}</div><div class="opts">${q.o.map((o,j)=>`<button class="opt jp" data-o="${j}">${R(o)}</button>`).join('')}</div><div class="why" hidden>${R(q.w)}</div></div>`).join('')+'</section>';
  h+=`<section class="sec"><h2><small>Exercices</small>Écris la réponse</h2><p class="lead">Avec le clavier japonais. Sans clavier, touche « Voir » et compare dans ta tête.</p>`+
@@ -174,10 +186,15 @@ const show=n=>{
  main.innerHTML=h;
  const area=document.getElementById('prod');area.value=st.draft[d.n]||'';
  area.addEventListener('input',()=>{st.draft[d.n]=area.value;save()});
+ main.oninput=e=>{const k=e.target.dataset&&e.target.dataset.note;if(k&&st.flags[k]){st.flags[k].note=e.target.value;save()}};
  let good=0,seen=0;const sc=document.getElementById('sc');
  main.onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.say!==undefined){say(b.dataset.say||curNum.k);return}
+  if(b.dataset.flag!==undefined){const k=b.dataset.flag;if(st.flags[k])delete st.flags[k];else st.flags[k]={day:d.n,h:plain(d.blocks[+k.split('/b')[1]].h)};save();const y=window.scrollY;show(d.n);window.scrollTo({top:y});return}
+  if(b.dataset.unflag!==undefined){delete st.flags[b.dataset.unflag];save();const y=window.scrollY;show(d.n);window.scrollTo({top:y});return}
+  if(b.dataset.goday!==undefined){location.hash='jour-'+b.dataset.goday;return}
+  if(b.id==='flCp'){copyTxt(flagText(flagList()),document.getElementById('flMsg'),()=>{document.getElementById('flMsg').textContent='Copie impossible ici.'});return}
   if(b.dataset.o!==undefined){const box=b.closest('.q'),q=d.qcm[+box.dataset.q];if(box.dataset.ok)return;box.dataset.ok=1;seen++;
    const opts=box.querySelectorAll('.opt');opts[q.a].classList.add('good');if(+b.dataset.o===q.a)good++;else b.classList.add('bad');
    box.querySelector('.why').hidden=false;sc.textContent=`${good} / ${seen}`;return}
@@ -188,7 +205,7 @@ const show=n=>{
   if(b.classList.contains('flip')){b.parentNode.classList.toggle('on');return}
   if(b.id==='allOn'){main.querySelectorAll('.card').forEach(c=>c.classList.add('on'));return}
   if(b.id==='mdl'){const m=document.getElementById('mdlBox');m.hidden=!m.hidden;return}
-  if(b.id==='cp'){const txt=`Unité ${UNIT.n}, jour ${d.n} (${SP(d.jp)}), production :\n${area.value}`,msg=document.getElementById('cpMsg');
+  if(b.id==='cp'){const dfl=flagList().filter(([kk])=>kk.startsWith(d.n+'/'));const txt=`Unité ${UNIT.n}, jour ${d.n} (${SP(d.jp)}), production :\n${area.value}`+(dfl.length?'\n\n'+flagText(dfl):''),msg=document.getElementById('cpMsg');
    const fb=()=>{area.select();msg.textContent='Texte sélectionné : copie-le avec le menu.'};
    try{navigator.clipboard.writeText(txt).then(()=>msg.textContent='Copié. Colle-le dans une conversation avec Claude.',fb)}catch(err){fb()}return}
   if(b.id==='stampBtn'){st.done[d.n]=!st.done[d.n];save();show(d.n);window.scrollTo({top:0});return}
