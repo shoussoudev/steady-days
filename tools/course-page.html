@@ -119,6 +119,7 @@ textarea{width:100%;min-height:150px;font:18px/1.7 "Zen Maru Gothic",sans-serif;
 
 <script>
 {
+const UNIT=/*UNIT*/null;
 const KEY='jp-unite'+UNIT.n+'-v1';
 let st={done:{},draft:{}};
 try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
@@ -131,7 +132,6 @@ const ICON='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.
 const sayBtn=t=>`<button class="say" data-say="${SP(t).replace(/"/g,'&quot;')}" aria-label="Écouter">${ICON}</button>`;
 const exList=a=>`<ul class="ex">${a.map(([j,f])=>`<li>${sayBtn(j)}<div><div class="jp">${R(j)}</div><div class="fr">${f}</div></div></li>`).join('')}</ul>`;
 
-const UNIT=/*UNIT*/null;
 const DAYS=UNIT.days;
 
 /* nombre → kana, pour l'exercice d'écoute */
@@ -205,7 +205,7 @@ const newNum=()=>{const pool=[()=>1+Math.floor(Math.random()*99),()=>100+Math.fl
  const n=pool[Math.floor(Math.random()*pool.length)]();curNum={n,k:kana(n)};const i=document.getElementById('lnIn');if(i){i.value='';i.className='t'}const a=document.getElementById('lnAns');if(a)a.hidden=true};
 
 days.onclick=e=>{const b=e.target.closest('[data-go]');if(b){location.hash='jour-'+b.dataset.go}};
-const route=()=>{const m=/^#jour-(\d)$/.exec(location.hash);show(m?+m[1]:(DAYS.find(d=>!st.done[d.n])||DAYS[0]).n);window.scrollTo({top:0})};
+const route=()=>{const m=/^#jour-(\d+)$/.exec(location.hash);show(m?+m[1]:(DAYS.find(d=>!st.done[d.n])||DAYS[0]).n);window.scrollTo({top:0})};
 window.addEventListener('hashchange',route);
 route();
 }
