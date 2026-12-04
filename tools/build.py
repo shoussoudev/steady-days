@@ -48,6 +48,8 @@ setTimeout(function(){var g=document.getElementById("sd-gate");if(g&&g.classList
 '''
 (root/"index.html").write_text(head+gate.replace("</body></html>","")+src+"\n</body></html>\n")
 for f in ["shim.js","boot.js","tasks.js","manifest.webmanifest"]:shutil.copy(root/"web"/f,root/f)
+# the Japanese course data (lessons written by Claude); the app loads it from course/
+shutil.rmtree(root/"course",ignore_errors=True);shutil.copytree(root/"web/course",root/"course")
 (root/"sw.js").write_text((root/"web/sw.js").read_text().replace("__BUILD__",stamp))
 (root/".nojekyll").write_text("")
 print("built",stamp)

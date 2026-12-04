@@ -506,6 +506,24 @@ body.has-undo .toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 .jp a span{font-family:var(--f-mono);font-size:.75rem;color:var(--muted);font-weight:400}
 .toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:10px;font-size:.88rem;z-index:20;max-width:calc(100% - 32px)}
 @media (prefers-reduced-motion:no-preference){.mood .dot{transition:transform .15s,opacity .15s}}
+.cs-today .cs-t{margin:6px 0 2px;font-size:1.05rem}.cs-today .cs-t span{font-size:1.15rem}
+.cs-nav{display:grid;gap:10px}.cs-unit .chips{margin-top:6px}.cs-day.done{color:var(--accent)}
+.cs-h{font-size:1.6rem;line-height:1.2;margin:6px 0 4px}.cs-sub{font-size:.95rem;color:var(--muted);font-weight:500}
+.cs-saveur{background:var(--bg);border-radius:10px;padding:10px 12px;margin:8px 0}
+.cs-sec{margin-top:18px}.cs-sec h3{margin:0 0 4px;font-size:1.05rem}
+.cs-ex{list-style:none;padding:0;margin:8px 0}.cs-ex li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:start;padding:7px 0;border-top:1px dashed var(--line)}
+.cs-jp{font-size:1.2rem;line-height:1.8}.cs-day-card rt,.cs-q rt,.cs-card rt,.cs-today rt,.cs-jp rt{font-size:.55em;color:var(--muted)}
+.csplay{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;font-size:.8rem;padding:0 0 0 2px;flex:none}
+.cs-table{overflow-x:auto}.cs-table table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}.cs-table th,.cs-table td{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}.cs-table th{color:var(--muted);font-weight:600;font-size:.8rem}.cs-table td.jp{font-size:1.1rem}
+.cs-day-card .warn{border-left:3px solid var(--danger);padding-left:10px}.cs-day-card .note{color:var(--muted);font-size:.88rem}
+.cs-q{border-top:1px solid var(--line);padding:12px 0}.cs-qq{margin:0 0 8px}.cs-opts{display:grid;gap:6px}
+.cs-opt{text-align:left;min-height:42px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:1.02rem}
+.cs-opt.ok,.cs-in.ok{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--bg))}.cs-opt.no,.cs-in.no{border-color:var(--danger);background:color-mix(in srgb,var(--danger) 10%,var(--bg))}.cs-opt:disabled{cursor:default;opacity:1}
+.cs-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}.cs-in{flex:1 1 180px;font-size:1.05rem;min-height:42px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.cs-prod{width:100%;font-size:1.05rem;line-height:1.7}
+.cs-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.cs-card{position:relative;border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center;min-height:100px;display:grid;justify-items:center;align-content:start;gap:2px}
+.cs-card .cs-fr{visibility:hidden;color:var(--muted)}.cs-card.on .cs-fr{visibility:visible}.cs-flip{position:absolute;inset:0;border:0;background:transparent;border-radius:12px;cursor:pointer}.cs-card .csplay{position:relative;z-index:1;width:32px;height:32px}
+.cs-end{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.cs-end p{margin:0;flex:1 1 220px}
 </style>
 
 <div class="wrap">
@@ -529,9 +547,9 @@ body.has-undo .toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 const STANDALONE=!!window.__sdStandalone;
 const TABS=[["today","Today"],["tasks","Tasks"],["journal","Journal"],["vision","Plan"],["lists","Lists"],["learn","Learn"]];
 /* each merged tab has a small switch at the top */
-const SUBS={tasks:[["todo","To-do"],["projects","Projects"]],journal:[["days","Days"],["week","Week"],["checkins","Check-ins"],["cooking","Cooking"],["dreams","Dreams"]],vision:[["year","This year"],["long","Long term"],["bucket","Bucket list"],["trips","Trips"],["dates","Dates"]],lists:[["lists","Lists"],["notes","Notes"],["quotes","Quotes"],["wishlist","Wishlist"],["backlog","Shelf"],["apps","Apps"],["spending","Spending"]],learn:[["pointers","Pointers"],["japanese","Japanese"],["reminders","Reminders"]]};
+const SUBS={tasks:[["todo","To-do"],["projects","Projects"]],journal:[["days","Days"],["week","Week"],["checkins","Check-ins"],["cooking","Cooking"],["dreams","Dreams"]],vision:[["year","This year"],["long","Long term"],["bucket","Bucket list"],["trips","Trips"],["dates","Dates"]],lists:[["lists","Lists"],["notes","Notes"],["quotes","Quotes"],["wishlist","Wishlist"],["backlog","Shelf"],["apps","Apps"],["spending","Spending"]],learn:[["pointers","Pointers"],["japanese","Japanese"],["course","Course"],["reminders","Reminders"]]};
 /* old tab names still work (saved tab, links, buttons) */
-const ROUTE={notes:["lists","notes"],quotes:["lists","quotes"],trips:["vision","trips"],dates:["vision","dates"],apps:["lists","apps"],vision:["vision"],bucket:["vision","bucket"],dreams:["journal","dreams"],today:["today"],tasks:["tasks"],journal:["journal"],lists:["lists"],learn:["learn"],todo:["tasks","todo"],projects:["tasks","projects"],habits:["journal","checkins"],cooked:["journal","cooking"],purchases:["lists","spending"],wishlist:["lists","wishlist"],backlog:["lists","backlog"],reminders:["learn","reminders"],days:["journal","days"],week:["journal","week"],spending:["lists","spending"],pointers:["learn","pointers"],japanese:["learn","japanese"],checkins:["journal","checkins"],cooking:["journal","cooking"]};
+const ROUTE={notes:["lists","notes"],quotes:["lists","quotes"],trips:["vision","trips"],dates:["vision","dates"],apps:["lists","apps"],vision:["vision"],bucket:["vision","bucket"],dreams:["journal","dreams"],today:["today"],tasks:["tasks"],journal:["journal"],lists:["lists"],learn:["learn"],todo:["tasks","todo"],projects:["tasks","projects"],habits:["journal","checkins"],cooked:["journal","cooking"],purchases:["lists","spending"],wishlist:["lists","wishlist"],backlog:["lists","backlog"],reminders:["learn","reminders"],days:["journal","days"],week:["journal","week"],spending:["lists","spending"],pointers:["learn","pointers"],japanese:["learn","japanese"],course:["learn","course"],checkins:["journal","checkins"],cooking:["journal","cooking"]};
 /* Pointers are paraphrased in plain words; source names the passage they draw on */
 const THEMES=[["tao","Taoism"],["stoic","Stoicism"],["focus","Focus"],["waste","Waste less"]];
 const POINTERS={
@@ -1695,7 +1713,7 @@ V.today=()=>{
   if(past)return `<div class="pastnote"><span>Filling in <b>${fmtDay(vd,{weekday:"long",day:"numeric",month:"long"})}</b></span><button type="button" class="btn ghost sm" data-act="viewday" data-d="${today()}">Back to today</button></div>
   <span class="grp">Notice</span>${moodCard(d,true)}${checkinCard()}${ateCard()}
   <span class="grp">Reflect</span>${reflectCard(d,true)}${footerExtras()}`;
-  const R={pointer:()=>pointerCard(pointerOfDay(),true),quote:quoteToday,vision:visionToday,"g-do":()=>`<span class="grp">Do</span>`,tasks:todayTasks,routines:()=>"",workout:workoutCard,study:studyToday,jpread:jpReadCard,
+  const R={pointer:()=>pointerCard(pointerOfDay(),true),quote:quoteToday,vision:visionToday,"g-do":()=>`<span class="grp">Do</span>`,tasks:todayTasks,routines:()=>"",workout:workoutCard,course:courseToday,study:studyToday,jpread:jpReadCard,
     "g-notice":()=>`<span class="grp">Notice</span>`,"g-feel":()=>`<span class="grp">Feel</span>`,mood:()=>moodCard(d,false),checkin:checkinCard,weigh:weighCard,ate:ateCard,wishcheck:wishCheckCard,
     "g-reflect":()=>`<span class="grp">Reflect</span>`,dream:dreamToday,trip:tripToday,groc:grocToday,dates:datesToday,apps:appsToday,media:mediaToday,reflect:()=>reflectCard(d,false),extras:footerExtras};
   const parts=todayOrder().filter(k=>!(S.settings.todayHidden||[]).includes(k)).map(k=>[k,R[k]()]);
@@ -1704,7 +1722,7 @@ V.today=()=>{
   return recapPromptCard()+shown.map(x=>x[1]).join("\n");
 };
 /* Today's blocks, in your order (Settings → Arrange Today). New blocks appear in their default place. */
-const TODAY_BLOCKS=[["pointer","Today's pointer"],["quote","A quote you saved"],["vision","Vision tile"],["trip","Trip countdown"],["g-do","“Do” heading"],["routines","Routines (Japanese, daily sport…)"],["tasks","Top 3 and today's tasks"],["workout","Heartwood workout"],["g-feel","“Feel” heading"],["dream","Morning dream note (until noon)"],["mood","Mood"],["g-notice","“Notice” heading"],["checkin","Check-in (exercise, water, fruit)"],["weigh","Weekly weigh-in"],["ate","What I ate"],["dates","Birthdays & dates"],["apps","Pinned apps"],["groc","Groceries"],["media","Monthly photo check"],["wishcheck","Wishlist “still want it?”"],["study","Japanese: WaniKani & Bunpro"],["jpread","Japanese reading"],["g-reflect","“Reflect” heading"],["reflect","Reflection and gratitude"],["extras","Links, project progress, past days"]];
+const TODAY_BLOCKS=[["pointer","Today's pointer"],["quote","A quote you saved"],["vision","Vision tile"],["trip","Trip countdown"],["g-do","“Do” heading"],["routines","Routines (Japanese, daily sport…)"],["tasks","Top 3 and today's tasks"],["workout","Heartwood workout"],["g-feel","“Feel” heading"],["dream","Morning dream note (until noon)"],["mood","Mood"],["g-notice","“Notice” heading"],["checkin","Check-in (exercise, water, fruit)"],["weigh","Weekly weigh-in"],["ate","What I ate"],["dates","Birthdays & dates"],["apps","Pinned apps"],["groc","Groceries"],["media","Monthly photo check"],["wishcheck","Wishlist “still want it?”"],["course","Japanese course (lesson of the day)"],["study","Japanese: WaniKani & Bunpro"],["jpread","Japanese reading"],["g-reflect","“Reflect” heading"],["reflect","Reflection and gratitude"],["extras","Links, project progress, past days"]];
 function todayOrder(){
   const def=TODAY_BLOCKS.map(x=>x[0]);const mine=(S.settings.todayOrder||[]).filter(k=>def.includes(k));
   /* older saved orders: the Feel section (dream + mood) takes Notice's old spot, Notice moves below mood */
@@ -1814,7 +1832,7 @@ function rtAuto(r,k){const d=getDay(k);const au=rtAutoOf(r);if(!au)return false;
   const acts=actsOf(bodyOf(d));
   if(au==="move")return hwDoneOn(k)||acts.length>0;
   if(au==="run")return acts.some(a=>a.k==="run");
-  if(au==="jp"){const st=d.study||{};return (st.wk||0)+(st.bp||0)>0||Object.values(S.settings.jpReadDone||{}).includes(k)}
+  if(au==="jp"){const st=d.study||{};return (st.wk||0)+(st.bp||0)>0||Object.values(S.settings.jpReadDone||{}).includes(k)||Object.values((S.settings.course||{}).done||{}).includes(k)}
   return false}
 const rtDone=(r,k)=>!!((getDay(k).routines||{})[r.id])||rtAuto(r,k);
 /* days in a row, counting only the days it's planned for; today only counts once it's done */
@@ -3146,6 +3164,90 @@ V.japanese=()=>{const f=S.jpFilter||"todo";const L=JP_N5.filter(g=>f==="all"?tru
     <ul class="list">${(S.jpShowAll?L:L.slice(0,5)).map(g=>`<li style="align-items:flex-start" class="${jpLearned(g[0])?"jpdone":""}"><div class="grow">${jpPoint(g)}${jpDeepPanel(g)}<div>${jpDeepBtn(g)}</div></div>${jpButtons(g)}</li>`).join("")||`<li class="empty">${f==="fav"?"Tap ☆ on a grammar point to keep it here.":f==="learned"?"Points you mark as learned collect here.":"Nothing left to learn at N5. Well done."}</li>`}</ul>
     ${L.length>5?`<button type="button" class="btn ghost" data-act="jpshowall">${S.jpShowAll?"Show the next 5 only":`Show all ${L.length}`}</button>`:""}
   </section>`};
+/* ---------- Japanese course: Claude's daily lessons (in French), loaded from course/*.json.
+   The same files build the stand-alone lesson pages (tools/course_pages.py). Progress and drafts live in settings.course, so they follow you across devices. ---------- */
+S.cs={idx:null,units:{},err:"",busy:false,ans:{},fill:{},rev:{},flip:{},mdl:{},ln:{},view:null};
+const csSt=()=>S.settings.course||{};
+const csDone=id=>!!(csSt().done||{})[id];
+function csLoad(){if(S.cs.idx||S.cs.busy||S.cs.err)return;S.cs.busy=true;
+  fetch("course/index.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("no course");return r.json()})
+    .then(ix=>Promise.all(ix.units.map(u=>fetch("course/"+u.file,{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j)S.cs.units[u.id]=j}).catch(()=>{}))).then(()=>{S.cs.idx=ix}))
+    .catch(()=>{S.cs.err="The Japanese course opens in the Steady Days app; it couldn't load here."})
+    .finally(()=>{S.cs.busy=false;render()})}
+/* every lesson day in order: {id:"u1-2", u: unit, d: day} */
+function csDays(){if(!S.cs.idx)return [];const out=[];for(const x of S.cs.idx.units){const u=S.cs.units[x.id];if(u)for(const d of u.days)out.push({id:u.id+"-"+d.n,u,d})}return out}
+const csNext=()=>{const L=csDays();return L.find(x=>!csDone(x.id))||L[L.length-1]||null};
+/* {漢字|かな} = furigana; [text|reading] = reading for the voice only */
+const csR=s=>String(s||"").replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>").replace(/\[([^|\]]+)\|([^\]]+)\]/g,"$1");
+const csSP=s=>String(s||"").replace(/<[^>]+>/g,"").replace(/\{([^|}]+)\|([^}]+)\}/g,"$2").replace(/\[([^|\]]+)\|([^\]]+)\]/g,"$2").replace(/（.*?）/g,"");
+let csVoices=[];const csLoadV=()=>{try{csVoices=speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang))}catch(_){}};
+try{csLoadV();speechSynthesis.onvoiceschanged=csLoadV}catch(_){}
+function csSay(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=.85;if(csVoices[0])u.voice=csVoices[0];speechSynthesis.speak(u);
+  setTimeout(()=>{if(!csVoices.length)toast("No Japanese voice on this device yet: add one in your phone's speech settings.")},500)}catch(_){toast("This browser can't read Japanese aloud.")}}
+const csPlay=t=>`<button type="button" class="csplay" data-act="cssay" data-t="${esc(csSP(t))}" aria-label="Listen">▶</button>`;
+const csNorm=s=>String(s||"").replace(/[\s　。．.、,!！?？「」（）()]/g,"");
+/* numbers → kana, for the listening drill */
+const CS_U=["","いち","に","さん","よん","ご","ろく","なな","はち","きゅう"],CS_H={1:"ひゃく",3:"さんびゃく",6:"ろっぴゃく",8:"はっぴゃく"},CS_S={1:"せん",3:"さんぜん",8:"はっせん"};
+const csK4=n=>{let s="";const t=Math.floor(n/1000),h=Math.floor(n/100)%10,d=Math.floor(n/10)%10,u=n%10;if(t)s+=CS_S[t]||CS_U[t]+"せん";if(h)s+=CS_H[h]||CS_U[h]+"ひゃく";if(d)s+=(d>1?CS_U[d]:"")+"じゅう";if(u)s+=CS_U[u];return s};
+const csKana=n=>n>=10000?csK4(Math.floor(n/10000))+"まん"+csK4(n%10000):(n?csK4(n):"ゼロ");
+function csNewNum(k){const P=[()=>1+Math.floor(Math.random()*99),()=>100+Math.floor(Math.random()*900),()=>1000+Math.floor(Math.random()*9000),()=>[300,600,800,3000,8000,10000,1500,12000][Math.floor(Math.random()*8)]];
+  const n=P[Math.floor(Math.random()*P.length)](),o=S.cs.ln[k]||{g:0,t:0};S.cs.ln[k]={...o,n,k:csKana(n),res:null}}
+function courseToday(){if(isPastView())return "";csLoad();const x=csNext();if(!x)return "";
+  const doneToday=Object.values(csSt().done||{}).includes(today()),all=csDays(),n=all.filter(y=>csDone(y.id)).length;
+  return `<section class="card cs-today"><div class="head"><span class="eyebrow">📘 Japanese course${doneToday?" · done today ✓":""}</span><span class="mono muted small">${n}/${all.length} days</span></div>
+    <p class="cs-t"><b>Unité ${x.u.n} · Jour ${x.d.n}</b> <span lang="ja">${csR(x.d.jp)}</span></p><p class="muted small" style="margin:0">${doneToday?"Next time: ":""}${esc(x.d.sub)} · about 20 min</p>
+    <div class="jpfoot"><button type="button" class="btn" data-act="csopen" data-k="${x.id}">${doneToday?"Look ahead":"Open today's lesson"}</button></div></section>`}
+V.course=()=>{csLoad();
+  if(S.cs.err)return `<section class="block card"><p>${esc(S.cs.err)}</p></section>`;
+  if(!S.cs.idx)return `<section class="block card"><p class="muted">Loading the course…</p></section>`;
+  const all=csDays();const cur=all.find(x=>x.id===S.cs.view)||csNext();if(!cur)return `<section class="block card"><p>No lessons yet.</p></section>`;
+  const {u,d,id}=cur;
+  const nav=S.cs.idx.units.map(x=>S.cs.units[x.id]).filter(Boolean).map(uu=>`<div class="cs-unit"><span class="eyebrow">Unité ${uu.n} · ${esc(uu.title)}</span><div class="chips">${uu.days.map(dd=>{const k=uu.id+"-"+dd.n;return `<button type="button" class="chip cs-day${csDone(k)?" done":""}" data-act="csgo" data-k="${k}" aria-pressed="${k===id}">J${dd.n}${csDone(k)?" 済":""}</button>`}).join("")}</div></div>`).join("");
+  const exList=a=>`<ul class="cs-ex">${a.map(([j,f])=>`<li>${csPlay(j)}<div><div class="cs-jp" lang="ja">${csR(j)}</div><div class="muted small">${f}</div></div></li>`).join("")}</ul>`;
+  const qa=S.cs.ans,qcm=d.qcm.map((q,i)=>{const k=id+"/q"+i,ch=qa[k];return `<div class="cs-q"><p class="cs-qq">${i+1}. ${csR(q.q)}</p><div class="cs-opts">${q.o.map((o,j)=>`<button type="button" class="cs-opt${ch==null?"":j===q.a?" ok":j===ch?" no":""}" data-act="csq" data-k="${k}" data-o="${j}" ${ch!=null?"disabled":""} lang="ja">${csR(o)}</button>`).join("")}</div>${ch!=null?`<p class="small muted">${csR(q.w)}</p>`:""}</div>`}).join("");
+  const sc=d.qcm.map((q,i)=>qa[id+"/q"+i]==null?null:qa[id+"/q"+i]===q.a).filter(v=>v!=null);
+  const fill=d.fill.map((f,i)=>{const k=id+"/f"+i,o=S.cs.fill[k]||{};return `<div class="cs-q"><p class="cs-qq">${csR(f.q)}</p><div class="cs-row"><input type="text" id="csf-${k.replace(/\W/g,"_")}" class="cs-in${o.ok===true?" ok":o.ok===false?" no":""}" lang="ja" autocomplete="off" value="${esc(o.v||"")}" aria-label="Your answer"><button type="button" class="btn sm" data-act="csfill" data-k="${k}" data-i="${i}">Check</button><button type="button" class="btn ghost sm" data-act="csshow" data-k="${k}">Voir</button></div>${o.ok||o.show?`<p class="cs-jp" lang="ja">${esc(f.a[0])}</p>`:""}</div>`}).join("");
+  const ln=d.listen?(()=>{const k=id+"/ln";if(!S.cs.ln[k])csNewNum(k);const o=S.cs.ln[k];return `<div class="cs-sec"><h3>Écoute · quel nombre entends-tu ?</h3><p class="muted small">Touche ▶, écris le nombre en chiffres, vérifie.</p><div class="cs-row"><button type="button" class="csplay" data-act="cssay" data-t="${esc(o.k)}" aria-label="Listen">▶</button><input type="text" inputmode="numeric" id="csln-${id}" class="cs-in${o.res===true?" ok":o.res===false?" no":""}" aria-label="Number heard"><button type="button" class="btn sm" data-act="cslnck" data-k="${k}">Check</button><button type="button" class="btn ghost sm" data-act="cslnnew" data-k="${k}">New</button></div>${o.res!=null?`<p class="cs-jp" lang="ja">${o.n.toLocaleString("fr-FR")} : ${o.k}</p>`:""}${o.t?`<p class="muted small">Score ${o.g} / ${o.t}</p>`:""}</div>`})():"";
+  const trad=d.trad.map(([fr,jp],i)=>{const k=id+"/t"+i;return `<div class="cs-q"><p class="cs-qq">${esc(fr)}</p>${S.cs.rev[k]?`<p class="cs-jp" lang="ja">${csR(jp)} ${csPlay(jp)}</p>`:`<button type="button" class="btn ghost sm" data-act="csrev" data-k="${k}">Voir une réponse</button>`}</div>`}).join("");
+  const draft=(csSt().draft||{})[id]||"";
+  const vocab=d.vocab.map(([j,f],i)=>{const k=id+"/v"+i;return `<div class="cs-card${S.cs.flip[k]?" on":""}"><button type="button" class="cs-flip" data-act="csflip" data-k="${k}" aria-label="Flip"></button><span class="cs-jp" lang="ja">${csR(j)}</span><span class="cs-fr small">${f}</span>${csPlay(j)}</div>`}).join("");
+  const i=all.findIndex(x=>x.id===id),nx=all[i+1];
+  return `<section class="block card cs-nav">${nav}</section>
+  <section class="block card cs-day-card">
+    <span class="eyebrow">Unité ${u.n} · Jour ${d.n} · environ 15 + 5 min</span><h2 lang="ja" class="cs-h">${csR(d.jp)} <span class="cs-sub">${esc(d.sub)}</span></h2>
+    <p>${esc(d.goal)}</p><div class="cs-saveur">${csR(d.saveur)}</div>
+    ${d.blocks.map(b=>`<div class="cs-sec"><h3>${csR(b.h)}</h3>${b.p?`<p>${csR(b.p)}</p>`:""}${b.table?`<div class="cs-table">${csR(b.table)}</div>`:""}${b.ex?exList(b.ex):""}${b.after||""}</div>`).join("")}
+  </section>
+  <section class="block card"><div class="head"><h2>Choisis la bonne réponse</h2>${sc.length?`<span class="mono muted">${sc.filter(Boolean).length} / ${sc.length}</span>`:""}</div>${qcm}</section>
+  <section class="block card"><h2>Écris la réponse</h2><p class="muted small">Avec le clavier japonais ; sans clavier, touche « Voir ».</p>${fill}${ln}</section>
+  <section class="block card"><h2>Du français au japonais</h2>${trad}</section>
+  <section class="block card"><h2>À toi d'écrire</h2><p>${csR(d.prod.p)}</p><textarea id="csp-${id}" class="cs-prod" lang="ja" data-act="csdraft" data-k="${id}" rows="6" aria-label="Your text">${esc(draft)}</textarea>
+    <div class="cs-row"><button type="button" class="btn" data-act="cscopy" data-k="${id}">Copy for Claude</button><button type="button" class="btn ghost" data-act="csmdl" data-k="${id}">${S.cs.mdl[id]?"Hide":"Voir un"} modèle</button></div>
+    ${S.cs.mdl[id]?`<p class="cs-saveur cs-jp" lang="ja">${csR(d.prod.m).replace(/\n/g,"<br>")}</p>`:""}<p class="muted small">Saved as you type. Paste it in the Learning Japanese project for corrections.</p></section>
+  <section class="block card"><div class="head"><h2>Vocabulaire · 5 min</h2><button type="button" class="linkbtn subtle" data-act="csall" data-k="${id}">Flip all</button></div><div class="cs-cards">${vocab}</div></section>
+  <section class="block card cs-end"><p>${csDone(id)?"<b>Stamped 済.</b> Redo the exercises whenever you like.":"Done? Stamp the day once your text is sent to Claude."}</p>
+    <button type="button" class="btn${csDone(id)?" ghost":""}" data-act="csdone" data-k="${id}">${csDone(id)?"Remove the stamp":"Stamp 済"}</button>
+    ${nx?`<button type="button" class="linkbtn" data-act="csgo" data-k="${nx.id}">Next: Unité ${nx.u.n} · Jour ${nx.d.n} →</button>`:`<span class="muted small">More units are on their way.</span>`}</section>`};
+let csDraftT=null;
+function csDraft(el){const k=el.dataset.k,v=el.value;clearTimeout(csDraftT);csDraftT=setTimeout(()=>editSettings(st=>{st.course={...(st.course||{})};st.course.draft={...(st.course.draft||{}),[k]:v}},{silent:true}),900)}
+function csAct(a,b){const k=b.dataset.k;
+  if(a==="cssay"){csSay(b.dataset.t);return}
+  if(a==="csopen"){S.cs.view=k;go("course");render(true);window.scrollTo({top:0});return}
+  if(a==="csgo"){S.cs.view=k;render(true);window.scrollTo({top:0});return}
+  if(a==="csq"){S.cs.ans[k]=+b.dataset.o;render(true);return}
+  if(a==="csfill"){const x=csDays().find(y=>k.startsWith(y.id+"/"));const f=x&&x.d.fill[+b.dataset.i];const inp=b.parentNode.querySelector("input");const v=inp?inp.value:"";
+    S.cs.fill[k]={...(S.cs.fill[k]||{}),v,ok:!!f&&f.a.some(a2=>csNorm(a2)===csNorm(v))};render(true);return}
+  if(a==="csshow"){const inp=b.parentNode.querySelector("input");S.cs.fill[k]={...(S.cs.fill[k]||{}),v:inp?inp.value:"",show:true};render(true);return}
+  if(a==="csrev"){S.cs.rev[k]=true;render(true);return}
+  if(a==="csflip"){S.cs.flip[k]=!S.cs.flip[k];render(true);return}
+  if(a==="csall"){const x=csDays().find(y=>y.id===k);if(x)x.d.vocab.forEach((_,i)=>S.cs.flip[k+"/v"+i]=true);render(true);return}
+  if(a==="csmdl"){S.cs.mdl[k]=!S.cs.mdl[k];render(true);return}
+  if(a==="cslnnew"){csNewNum(k);render(true);return}
+  if(a==="cslnck"){const o=S.cs.ln[k],inp=b.parentNode.querySelector("input"),v=+String(inp?inp.value:"").replace(/\D/g,"");const ok=v===o.n;S.cs.ln[k]={...o,res:ok,g:o.g+(ok?1:0),t:o.t+1};render(true);return}
+  if(a==="cscopy"){const x=csDays().find(y=>y.id===k);const ta=document.getElementById("csp-"+k);const txt=`Unité ${x.u.n}, jour ${x.d.n} (${csSP(x.d.jp)}), production :\n${ta?ta.value:""}`;
+    try{navigator.clipboard.writeText(txt).then(()=>toast("Copied. Paste it in a chat with Claude."),()=>{if(ta)ta.select();toast("Select the text and copy it.")})}catch(_){if(ta)ta.select()}return}
+  if(a==="csdone"){const on=csDone(k);editSettings(st=>{st.course={...(st.course||{})};const m={...(st.course.done||{})};if(on)delete m[k];else m[k]=today();st.course.done=m});if(!on)toast("Day stamped 済. よくできました! 🌿");return}
+}
 /* ---------- Japanese study: counts come from the server (WaniKani + Bunpro), refreshed every 30 minutes ---------- */
 const studyOn=()=>!!(S.study&&S.study.at&&(S.study.wk||S.study.bp));
 function studyAsk(){if(!window.__sdStudy||S.demo)return;const age=S.study&&S.study.at?Date.now()-Date.parse(S.study.at):1e12;if(age<10*60e3||Date.now()-(S.studyAsked||0)<5*60e3)return;S.studyAsked=Date.now();window.__sdStudy().catch(()=>{})}
@@ -3716,7 +3818,7 @@ V.journal=()=>{
 S.sub={};
 function go(id){const r=ROUTE[id]||["today"];S.tab=r[0];if(r[1])S.sub[r[0]]=r[1];try{localStorage.setItem("sd-tab",r[1]?r[1]:r[0])}catch(_){}}
 const curSub=t=>{const subs=SUBS[t];if(!subs)return null;const v=S.sub[t];return subs.some(x=>x[0]===v)?v:subs[0][0]};
-const PAGES={"lists:notes":()=>V.notes(),"lists:quotes":()=>V.quotes(),"vision:trips":()=>V.trips(),"vision:dates":()=>V.dates(),"lists:apps":()=>V.apps(),"vision:year":()=>V.vision(),"vision:long":()=>V.longterm(),"vision:bucket":()=>V.bucket(),"journal:dreams":()=>V.dreams(),"tasks:todo":()=>V.todo(),"tasks:projects":()=>V.projects(),"journal:days":()=>V.journal(),"journal:week":()=>recapCard()+hwPlanCard()+(backupNudge()?`<section class="block card">${backupNudge()}</section>`:"")+highlightsCard(),"journal:checkins":()=>V.habits(),"journal:cooking":()=>V.cooked(),"lists:lists":()=>V.lists(),"lists:wishlist":()=>V.wishlist(),"lists:backlog":()=>V.backlog(),"lists:spending":()=>V.purchases(),"learn:pointers":()=>V.learn(),"learn:japanese":()=>V.japanese(),"learn:reminders":()=>V.reminders()};
+const PAGES={"lists:notes":()=>V.notes(),"lists:quotes":()=>V.quotes(),"vision:trips":()=>V.trips(),"vision:dates":()=>V.dates(),"lists:apps":()=>V.apps(),"vision:year":()=>V.vision(),"vision:long":()=>V.longterm(),"vision:bucket":()=>V.bucket(),"journal:dreams":()=>V.dreams(),"tasks:todo":()=>V.todo(),"tasks:projects":()=>V.projects(),"journal:days":()=>V.journal(),"journal:week":()=>recapCard()+hwPlanCard()+(backupNudge()?`<section class="block card">${backupNudge()}</section>`:"")+highlightsCard(),"journal:checkins":()=>V.habits(),"journal:cooking":()=>V.cooked(),"lists:lists":()=>V.lists(),"lists:wishlist":()=>V.wishlist(),"lists:backlog":()=>V.backlog(),"lists:spending":()=>V.purchases(),"learn:pointers":()=>V.learn(),"learn:japanese":()=>V.japanese(),"learn:course":()=>V.course(),"learn:reminders":()=>V.reminders()};
 /* ---------- settings: the morning reminder lives in Claude as a scheduled task; Steady Days pauses/resumes it ---------- */
 const NUDGE_TASK="trig_01WNVxsADqavGjR9DpeSyvho";const CCR="Claude Code Remote";
 S.nudge={state:"idle",enabled:null,err:null};
@@ -3784,6 +3886,7 @@ document.addEventListener("click",e=>{
   if(tab){go(tab.dataset.tab||tab.dataset.go);render(true);window.scrollTo({top:0});return}
   const sb=e.target.closest("[data-sub]");if(sb){S.sub[S.tab]=sb.dataset.sub;try{localStorage.setItem("sd-tab",sb.dataset.sub==="lists"?"lists":sb.dataset.sub)}catch(_){}render(true);return}
   const b=e.target.closest("button[data-act]");if(!b)return;const a=b.dataset.act,id=b.dataset.id;
+  if(a.startsWith("cs")&&typeof csAct==="function"){csAct(a,b);return}
   if(a!=="delproj"&&S.confirmDel)S.confirmDel=null;
   if(a==="mood"){S.open.mood=true;const v=+b.dataset.v;editDay(vday(),d=>{d.mood=d.mood===v?null:v})}
   if(a==="nextrem"){S.remShift++;render(true)}
@@ -4170,6 +4273,7 @@ document.addEventListener("change",e=>{
 document.addEventListener("input",e=>{
   const b=e.target;if(!b.dataset)return;
   if(b.dataset.act==="tnlen"){tnLen();return}
+  if(b.dataset.act==="csdraft"){csDraft(b);return}
   if(b.dataset.act==="blq"){const q=gNorm(b.value);document.querySelectorAll("#bl-shelf li[data-q]").forEach(li=>{li.hidden=!!q&&!li.dataset.q.includes(q)});document.querySelectorAll("#bl-shelf h3").forEach(h=>{const ul=h.nextElementSibling;h.hidden=!!ul&&![...ul.children].some(li=>!li.hidden)});return}
   if(b.dataset.act==="note")editDay(vday(),d=>{d.note=b.value},{silent:true});
   if(b.dataset.act==="ex")editDay(vday(),d=>{d.body={...bodyOf(d),ex:b.value}},{silent:true});

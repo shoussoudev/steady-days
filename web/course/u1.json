@@ -1,0 +1,885 @@
+{
+ "id": "u1",
+ "n": 1,
+ "title": "Se présenter",
+ "jp": "第一課 · じこしょうかい",
+ "intro": "Trois jours express pour poser les bases : は, です, か, の, les nombres et l'âge. Chaque jour : 15 min de leçon, puis 5 min de vocabulaire.",
+ "next": "l'unité 2, « Ma famille et moi »",
+ "days": [
+  {
+   "n": 1,
+   "jp": "はじめまして",
+   "sub": "は, です, se présenter",
+   "goal": "Se présenter poliment, comprendre は et conjuguer です.",
+   "saveur": "<b>All Might</b> t'accueille sur le terrain d'entraînement de Yuei (livre Animés, ép. 3) : « un héros sait bien se présenter ». <b>Luffy</b> t'apprend は (ép. 1), <b>Morgan</b> se présente dans le texte 1 de Susume, et la règle 1 des 50 règles le rappelle : は se prononce « wa ».",
+   "blocks": [
+    {
+     "h": "1. は : le thème de la phrase",
+     "p": "は s'écrit « ha » mais se lit <b>wa</b> quand c'est une particule. Elle pose le <b>thème</b> : « en ce qui concerne… ». Ce n'est pas le verbe « être », piège classique des fans d'animés.",
+     "ex": [
+      [
+       "私はコルドンです。",
+       "Moi, c'est Cordon."
+      ],
+      [
+       "ルフィは海{賊|ぞく}です。",
+       "Luffy est pirate."
+      ],
+      [
+       "今日は休みです。",
+       "Aujourd'hui, c'est jour de repos."
+      ]
+     ]
+    },
+    {
+     "h": "2. です et ses quatre formes",
+     "p": "です termine une phrase nominale, en registre poli. Retiens la ligne « oral », c'est celle qu'on entend le plus.",
+     "table": "<table><thead><tr><th></th><th>Présent</th><th>Passé</th></tr></thead><tbody>\n<tr><td>Affirmatif</td><td class=\"jp\">です</td><td class=\"jp\">でした</td></tr>\n<tr><td>Négatif (oral)</td><td class=\"jp\">じゃないです</td><td class=\"jp\">じゃなかったです</td></tr>\n<tr><td>Négatif (écrit)</td><td class=\"jp\">ではありません</td><td class=\"jp\">ではありませんでした</td></tr></tbody></table>\n<p class=\"note\">Entre amis et dans les animés : だ au lieu de です (ルフィは海{賊|ぞく}だ。), ou rien du tout.</p>",
+     "ex": [
+      [
+       "学生でした。",
+       "J'étais étudiant."
+      ],
+      [
+       "日本人じゃないです。",
+       "Je ne suis pas japonais."
+      ],
+      [
+       "先生じゃなかったです。",
+       "Ce n'était pas le professeur."
+      ]
+     ]
+    },
+    {
+     "h": "3. Se présenter comme All Might",
+     "p": "L'ordre classique : salutation, nom, origine, et la formule de fin. と申します (« je me nomme ») est plus humble que です : on ne l'emploie que pour soi.",
+     "ex": [
+      [
+       "はじめまして。",
+       "Enchanté."
+      ],
+      [
+       "コルドンと申します。",
+       "Je m'appelle Cordon."
+      ],
+      [
+       "フランス人です。",
+       "Je suis français."
+      ],
+      [
+       "ロンドンに住んでいます。",
+       "J'habite à Londres."
+      ],
+      [
+       "どうぞよろしくお{願|ねが}いします。",
+       "Ravi de faire votre connaissance (litt. « je compte sur vous »)."
+      ]
+     ]
+    },
+    {
+     "h": "4. « Et toi ? » : X は？",
+     "p": "Pour renvoyer la question, il suffit du nom suivi de は, avec une intonation montante. Ça marche aussi pour demander une information : お名前は？",
+     "ex": [
+      [
+       "元気です！ナミは？",
+       "Je vais bien ! Et toi, Nami ?"
+      ],
+      [
+       "お名前は？",
+       "Votre nom ?"
+      ]
+     ]
+    },
+    {
+     "h": "5. Les suffixes, à la place de « vous »",
+     "p": "On évite あなた : on appelle les gens par leur nom + suffixe. Jamais de suffixe pour soi-même.",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>Suffixe</th><th>Pour qui</th></tr></thead><tbody>\n<tr><td class=\"jp\">さん</td><td>tout le monde, le choix sûr</td></tr>\n<tr><td class=\"jp\">君（くん）</td><td>garçons, même âge ou plus jeunes</td></tr>\n<tr><td class=\"jp\">ちゃん</td><td>enfants, proches, affectueux</td></tr>\n<tr><td class=\"jp\">先生</td><td>professeurs, médecins, experts</td></tr>\n<tr><td class=\"jp\">{様|さま}</td><td>clients, grand respect</td></tr></tbody></table></div>",
+     "ex": [
+      [
+       "山田さんは学生ですか。",
+       "Êtes-vous étudiant ? (en parlant à M. Yamada)"
+      ]
+     ]
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Dans 私は学生です, は se prononce :",
+     "o": [
+      "ha",
+      "wa",
+      "ba"
+     ],
+     "a": 1,
+     "w": "Particule de thème : on écrit は, on dit « wa »."
+    },
+    {
+     "q": "« Je ne suis pas japonais » (à l'oral, poli) :",
+     "o": [
+      "日本人ないです",
+      "日本人じゃないです",
+      "日本人じゃないでした"
+     ],
+     "a": 1,
+     "w": "Nom + じゃないです. ないです seul ne s'accroche pas à un nom."
+    },
+    {
+     "q": "Tu te présentes de la façon la plus polie :",
+     "o": [
+      "コルドンさんです。",
+      "コルドンと申します。",
+      "コルドン{様|さま}です。"
+     ],
+     "a": 1,
+     "w": "Jamais de suffixe pour soi. と申します est la forme humble."
+    },
+    {
+     "q": "Tu t'adresses à ton professeur, M. Tanaka :",
+     "o": [
+      "田中君",
+      "田中ちゃん",
+      "田中先生"
+     ],
+     "a": 2,
+     "w": "先生 pour un enseignant (ou un médecin)."
+    },
+    {
+     "q": "On te dit 「はじめまして、田中です。」 Tu réponds :",
+     "o": [
+      "さようなら。",
+      "はじめまして、コルドンです。どうぞよろしくお{願|ねが}いします。",
+      "大{丈夫|じょうぶ}です。"
+     ],
+     "a": 1,
+     "w": "On se présente à son tour et on termine par よろしくお願いします."
+    },
+    {
+     "q": "「元気です！ナミは？」 veut dire :",
+     "o": [
+      "Je vais bien ! Et toi, Nami ?",
+      "Nami est en forme.",
+      "Où est Nami ?"
+     ],
+     "a": 0,
+     "w": "X は ? avec intonation montante = « et X ? »."
+    }
+   ],
+   "fill": [
+    {
+     "q": "学生 → au passé",
+     "a": [
+      "学生でした"
+     ]
+    },
+    {
+     "q": "日本人 → au négatif (oral)",
+     "a": [
+      "日本人じゃないです",
+      "日本人ではありません",
+      "日本人じゃありません"
+     ]
+    },
+    {
+     "q": "先生 → au passé négatif (oral)",
+     "a": [
+      "先生じゃなかったです",
+      "先生ではありませんでした",
+      "先生じゃありませんでした"
+     ]
+    },
+    {
+     "q": "医者 → au présent poli",
+     "a": [
+      "医者です"
+     ]
+    },
+    {
+     "q": "私＿コルドンです。(la particule)",
+     "a": [
+      "は"
+     ]
+    }
+   ],
+   "trad": [
+    [
+     "M. Tanaka est médecin.",
+     "田中さんは医者です。"
+    ],
+    [
+     "Je suis français. Et vous, M. Yamada ?",
+     "フランス人です。山田さんは？"
+    ],
+    [
+     "Hier, c'était un jour de repos.",
+     "{昨日|きのう}は休みでした。"
+    ],
+    [
+     "Ce n'était pas un étudiant (oral).",
+     "学生じゃなかったです。"
+    ]
+   ],
+   "prod": {
+    "p": "Présente-toi comme à une première rencontre, en 4 ou 5 phrases : はじめまして, ton nom avec と申します, ta nationalité, ta ville (〜に住んでいます), よろしく.",
+    "m": "はじめまして。コルドンと申します。フランス人です。ロンドンに住んでいます。どうぞよろしくお{願|ねが}いします。"
+   },
+   "vocab": [
+    [
+     "はじめまして",
+     "enchanté"
+    ],
+    [
+     "おはようございます",
+     "bonjour (le matin)"
+    ],
+    [
+     "こんにちは",
+     "bonjour (la journée)"
+    ],
+    [
+     "こんばんは",
+     "bonsoir"
+    ],
+    [
+     "おやすみなさい",
+     "bonne nuit"
+    ],
+    [
+     "ありがとうございます",
+     "merci"
+    ],
+    [
+     "すみません",
+     "excusez-moi"
+    ],
+    [
+     "また明日",
+     "à demain"
+    ],
+    [
+     "名前",
+     "nom"
+    ],
+    [
+     "学生",
+     "étudiant·e"
+    ],
+    [
+     "先生",
+     "professeur"
+    ],
+    [
+     "会社{員|いん}",
+     "employé·e de bureau"
+    ],
+    [
+     "医者",
+     "médecin"
+    ],
+    [
+     "日本人",
+     "Japonais·e"
+    ],
+    [
+     "休み",
+     "repos, congé"
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "jp": "お名前は？",
+   "sub": "か, 何, の, pronoms",
+   "goal": "Poser des questions, choisir なん ou なに, relier deux noms avec の.",
+   "saveur": "Dans le texte 1 de Susume, <b>Morgan</b> termine par お名前は何ですか. Les 50 règles (règle 3) montrent le piège de の avec <b>M. Yamada</b> : 友達の山田さん et 山田さんの友達, ce n'est pas la même personne. Le livre Animés y consacre ses épisodes 6, 9, 13 et 25.",
+   "blocks": [
+    {
+     "h": "1. か : la question",
+     "p": "L'ordre des mots ne change pas : on ajoute か à la fin. À l'écrit soigné, pas de « ? ». Entre amis, on peut laisser tomber か et monter l'intonation.",
+     "ex": [
+      [
+       "学生ですか。",
+       "Êtes-vous étudiant ?"
+      ],
+      [
+       "はい、学生です。",
+       "Oui, je suis étudiant."
+      ],
+      [
+       "いいえ、学生じゃないです。",
+       "Non, je ne suis pas étudiant."
+      ],
+      [
+       "学生？",
+       "T'es étudiant ? (familier)"
+      ]
+     ]
+    },
+    {
+     "h": "2. Les mots interrogatifs",
+     "p": "何 (quoi), だれ (qui), どこ (où), どうして (pourquoi). <span class=\"warn\" style=\"display:block\">Un mot interrogatif ne prend jamais は : ❌ だれは… ❌ 何は…</span>",
+     "ex": [
+      [
+       "これは何ですか。",
+       "Qu'est-ce que c'est ?"
+      ],
+      [
+       "あの人はだれですか。",
+       "Qui est cette personne-là ?"
+      ],
+      [
+       "トイレはどこですか。",
+       "Où sont les toilettes ?"
+      ]
+     ]
+    },
+    {
+     "h": "3. 何 : なん ou なに ?",
+     "p": "<b>なん</b> devant です, devant un compteur (何{歳|さい}, 何人 « combien de personnes ») et devant les sons d, t, n. <b>なに</b> devant les autres mots : 何語 (quelle langue), 何人 (quelle nationalité).",
+     "ex": [
+      [
+       "[何人|なにじん]ですか。",
+       "De quelle nationalité êtes-vous ?"
+      ],
+      [
+       "[何人|なんにん]ですか。",
+       "Combien de personnes ?"
+      ],
+      [
+       "[何語|なにご]ですか。",
+       "C'est quelle langue ?"
+      ]
+     ]
+    },
+    {
+     "h": "4. の : relier deux noms",
+     "p": "Ce qui précise vient <b>avant</b>, à l'inverse du français. の donne la possession (mon, ton, son) et la qualité (japonais, de japonais…).",
+     "ex": [
+      [
+       "私の本",
+       "mon livre"
+      ],
+      [
+       "日本の車",
+       "une voiture japonaise"
+      ],
+      [
+       "日本語の先生",
+       "un professeur de japonais"
+      ],
+      [
+       "山田さんの友{達|だち}",
+       "l'ami de M. Yamada"
+      ],
+      [
+       "友{達|だち}の山田さん",
+       "mon ami, M. Yamada"
+      ]
+     ]
+    },
+    {
+     "h": "5. Les pronoms, avec modération",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>Mot</th><th>Usage</th></tr></thead><tbody>\n<tr><td class=\"jp\">私</td><td>je, neutre : le bon choix</td></tr>\n<tr><td class=\"jp\">{僕|ぼく}</td><td>je, masculin courant</td></tr>\n<tr><td class=\"jp\">{俺|おれ}</td><td>je, masculin familier (Luffy, Bakugo)</td></tr>\n<tr><td class=\"jp\">あなた</td><td>tu, à éviter : dis plutôt nom + さん</td></tr>\n<tr><td class=\"jp\">{彼|かれ}・{彼女|かのじょ}</td><td>il, elle (aussi « petit ami », « petite amie » !)</td></tr>\n<tr><td class=\"jp\">この人・その人・あの人</td><td>cette personne (près de moi, près de toi, là-bas) ; この方 est plus poli</td></tr>\n<tr><td class=\"jp\">私たち</td><td>nous</td></tr></tbody></table></div>",
+     "ex": [
+      [
+       "あの方は先生です。",
+       "Cette personne-là est le professeur."
+      ]
+     ]
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Dans 何{歳|さい}ですか, 何 se lit :",
+     "o": [
+      "なに",
+      "なん"
+     ],
+     "a": 1,
+     "w": "Devant un compteur ({歳|さい}) : なん."
+    },
+    {
+     "q": "« En quelle langue ? » 何語 se lit :",
+     "o": [
+      "なにご",
+      "なんご"
+     ],
+     "a": 0,
+     "w": "Devant 語 : なに."
+    },
+    {
+     "q": "« Mon ami, M. Yamada » :",
+     "o": [
+      "山田さんの友{達|だち}",
+      "友{達|だち}の山田さん"
+     ],
+     "a": 1,
+     "w": "Ce qui précise vient avant : « ami » précise « Yamada »."
+    },
+    {
+     "q": "« Une voiture japonaise » :",
+     "o": [
+      "車の日本",
+      "日本の車",
+      "日本車の"
+     ],
+     "a": 1,
+     "w": "日本 précise 車, donc il vient avant の."
+    },
+    {
+     "q": "Quelle phrase est fausse ?",
+     "o": [
+      "だれはあの人ですか。",
+      "あの人はだれですか。",
+      "これは何ですか。"
+     ],
+     "a": 0,
+     "w": "Jamais は après un mot interrogatif."
+    },
+    {
+     "q": "Pour demander poliment le nom de quelqu'un :",
+     "o": [
+      "あなたの名前は何？",
+      "お名前は？",
+      "名前、だれ？"
+     ],
+     "a": 1,
+     "w": "お + 名前, et pas de あなた."
+    }
+   ],
+   "fill": [
+    {
+     "q": "日本語＿先生 (un professeur de japonais)",
+     "a": [
+      "の"
+     ]
+    },
+    {
+     "q": "学生です＿。(transforme en question)",
+     "a": [
+      "か"
+     ]
+    },
+    {
+     "q": "あの人は＿ですか。(qui ?)",
+     "a": [
+      "だれ",
+      "誰"
+     ]
+    },
+    {
+     "q": "トイレは＿ですか。(où ?)",
+     "a": [
+      "どこ"
+     ]
+    },
+    {
+     "q": "これは何ですか。 Ici, 何 se lit… (en kana)",
+     "a": [
+      "なん"
+     ]
+    }
+   ],
+   "trad": [
+    [
+     "C'est mon livre.",
+     "これは私の本です。"
+    ],
+    [
+     "Est-ce le professeur de japonais ?",
+     "日本語の先生ですか。"
+    ],
+    [
+     "Ce n'est pas ma voiture (oral).",
+     "私の車じゃないです。"
+    ],
+    [
+     "Qui est cette personne-là ?",
+     "あの人はだれですか。（あの方はどなたですか。plus poli）"
+    ],
+    [
+     "Vous venez de quel pays ?",
+     "お国はどこですか。／出身はどこですか。"
+    ]
+   ],
+   "prod": {
+    "p": "Dans un train vers Kyoto, tu discutes avec un Japonais. Écris 4 ou 5 questions (son nom, son pays ou sa ville, son travail, un objet qu'il tient…), puis tes propres réponses.",
+    "m": "お名前は何ですか。— コルドンです。\nお国はどこですか。— フランスです。\nお仕事は何ですか。— 会社{員|いん}です。\nこれは何ですか。— 日本語の本です。"
+   },
+   "vocab": [
+    [
+     "国",
+     "pays"
+    ],
+    [
+     "出身",
+     "origine"
+    ],
+    [
+     "仕事",
+     "travail"
+    ],
+    [
+     "フランス語",
+     "le français"
+    ],
+    [
+     "{英|えい}語",
+     "l'anglais"
+    ],
+    [
+     "中国",
+     "Chine"
+    ],
+    [
+     "{韓|かん}国",
+     "Corée du Sud"
+    ],
+    [
+     "イギリス",
+     "Royaume-Uni"
+    ],
+    [
+     "アメリカ",
+     "États-Unis"
+    ],
+    [
+     "これ",
+     "ceci"
+    ],
+    [
+     "それ",
+     "cela (près de toi)"
+    ],
+    [
+     "あれ",
+     "cela (là-bas)"
+    ],
+    [
+     "本",
+     "livre"
+    ],
+    [
+     "車",
+     "voiture"
+    ],
+    [
+     "友{達|だち}",
+     "ami·e"
+    ],
+    [
+     "だれ",
+     "qui"
+    ],
+    [
+     "どこ",
+     "où"
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "jp": "何{歳|さい}ですか",
+   "sub": "nombres, âge, bilan",
+   "goal": "Compter jusqu'à 10 000, dire son âge et un prix, puis écrire ta présentation complète.",
+   "saveur": "L'épisode 8 du livre Animés t'apprend à compter, et Susume (p. 65-70) donne les nombres et le compteur {歳|さい} : <b>Morgan</b> a 十九{歳|さい}. Rappel de ton test de placement : おいくつですか demande l'<b>âge</b>, pas le prix.",
+   "blocks": [
+    {
+     "h": "1. De 0 à 10",
+     "p": "Préfère よん (4), なな (7) et きゅう (9) : し et く évoquent la mort et la souffrance. Zéro : ゼロ (ou れい).",
+     "table": "<div class=\"scroll\"><table><tbody>\n<tr><td class=\"jp\">一 いち</td><td class=\"jp\">二 に</td><td class=\"jp\">三 さん</td><td class=\"jp\">四 よん</td><td class=\"jp\">五 ご</td></tr>\n<tr><td class=\"jp\">六 ろく</td><td class=\"jp\">七 なな</td><td class=\"jp\">八 はち</td><td class=\"jp\">九 きゅう</td><td class=\"jp\">十 じゅう</td></tr></tbody></table></div>",
+     "ex": [
+      [
+       "いち、に、さん、よん、ご",
+       "1, 2, 3, 4, 5"
+      ],
+      [
+       "ろく、なな、はち、きゅう、じゅう",
+       "6, 7, 8, 9, 10"
+      ]
+     ]
+    },
+    {
+     "h": "2. Jusqu'à 99 : on assemble",
+     "p": "Dizaines × 10 + unités, comme des briques.",
+     "ex": [
+      [
+       "十一",
+       "11 : じゅういち"
+      ],
+      [
+       "二十",
+       "20 : にじゅう"
+      ],
+      [
+       "四十三",
+       "43 : よんじゅうさん"
+      ],
+      [
+       "九十九",
+       "99 : きゅうじゅうきゅう"
+      ]
+     ]
+    },
+    {
+     "h": "3. 百, 千, 万",
+     "p": "On compte par groupes de <b>quatre</b> chiffres : 10 000 = 一万 いちまん (et non « dix mille »). On dit 百 et 千 sans 一, mais 一万.",
+     "table": "<div class=\"scroll\"><table><thead><tr><th>Nombre</th><th>Lecture</th><th>Attention</th></tr></thead><tbody>\n<tr><td>100</td><td class=\"jp\">ひゃく</td><td></td></tr>\n<tr><td>300</td><td class=\"jp\">さんびゃく</td><td>b</td></tr>\n<tr><td>600</td><td class=\"jp\">ろっぴゃく</td><td>pp</td></tr>\n<tr><td>800</td><td class=\"jp\">はっぴゃく</td><td>pp</td></tr>\n<tr><td>1 000</td><td class=\"jp\">せん</td><td></td></tr>\n<tr><td>3 000</td><td class=\"jp\">さんぜん</td><td>z</td></tr>\n<tr><td>8 000</td><td class=\"jp\">はっせん</td><td>ss</td></tr>\n<tr><td>10 000</td><td class=\"jp\">いちまん</td><td>avec いち</td></tr></tbody></table></div>",
+     "ex": [
+      [
+       "千五百円",
+       "1 500 yens : せんごひゃくえん"
+      ],
+      [
+       "一万二千円",
+       "12 000 yens : いちまんにせんえん"
+      ],
+      [
+       "百万",
+       "un million : ひゃくまん"
+      ]
+     ]
+    },
+    {
+     "h": "4. L'âge : {歳|さい} (さい)",
+     "p": "Nombre + {歳|さい}. Quatre lectures spéciales : 1 an いっさい, 8 ans はっさい, 10 ans じゅっさい, et 20 ans <b>はたち</b>.",
+     "ex": [
+      [
+       "何{歳|さい}ですか。",
+       "Quel âge as-tu ? (neutre)"
+      ],
+      [
+       "おいくつですか。",
+       "Quel âge avez-vous ? (poli)"
+      ],
+      [
+       "{娘|むすめ}は八{歳|さい}です。",
+       "Ma fille a huit ans."
+      ],
+      [
+       "これはいくらですか。",
+       "Combien ça coûte ?"
+      ]
+     ],
+     "after": "<p class=\"warn\">おいくつですか = l'âge. いくらですか = le prix. C'était une de tes erreurs au test : à bien fixer.</p>"
+    },
+    {
+     "h": "5. Un numéro de téléphone",
+     "p": "Chiffre par chiffre, avec の entre les groupes.",
+     "ex": [
+      [
+       "電話番号は何番ですか。",
+       "Quel est votre numéro de téléphone ?"
+      ],
+      [
+       "ゼロきゅうゼロの、いちにさんよんの、ごろくななはちです。",
+       "C'est le 090-1234-5678."
+      ]
+     ]
+    }
+   ],
+   "qcm": [
+    {
+     "q": "300 se lit :",
+     "o": [
+      "さんひゃく",
+      "さんびゃく",
+      "さんぴゃく"
+     ],
+     "a": 1,
+     "w": "3 + 百 → さんびゃく."
+    },
+    {
+     "q": "« 8 ans » :",
+     "o": [
+      "はちさい",
+      "はっさい",
+      "やっさい"
+     ],
+     "a": 1,
+     "w": "はち + さい → はっさい."
+    },
+    {
+     "q": "La façon la plus courante de dire « 20 ans » :",
+     "o": [
+      "にじゅうさい",
+      "はたち",
+      "ふたつさい"
+     ],
+     "a": 1,
+     "w": "20 ans a son propre mot : はたち."
+    },
+    {
+     "q": "おいくつですか veut dire :",
+     "o": [
+      "Quel âge avez-vous ?",
+      "Combien ça coûte ?",
+      "Combien êtes-vous ?"
+     ],
+     "a": 0,
+     "w": "Forme polie de 何{歳|さい}ですか."
+    },
+    {
+     "q": "« Combien ça coûte ? » :",
+     "o": [
+      "おいくつですか。",
+      "何{歳|さい}ですか。",
+      "いくらですか。"
+     ],
+     "a": 2,
+     "w": "いくら = combien (prix)."
+    },
+    {
+     "q": "10 000 se lit :",
+     "o": [
+      "じゅうせん",
+      "いちまん",
+      "まん"
+     ],
+     "a": 1,
+     "w": "Groupes de quatre chiffres : 一万."
+    },
+    {
+     "q": "1 500 円 se lit :",
+     "o": [
+      "いっせんごひゃくえん",
+      "せんごひゃくえん",
+      "じゅうごひゃくえん"
+     ],
+     "a": 1,
+     "w": "千 seul, sans いち."
+    }
+   ],
+   "fill": [
+    {
+     "q": "46 (en kana)",
+     "a": [
+      "よんじゅうろく"
+     ]
+    },
+    {
+     "q": "19 (en kana)",
+     "a": [
+      "じゅうきゅう",
+      "じゅうく"
+     ]
+    },
+    {
+     "q": "600 (en kana)",
+     "a": [
+      "ろっぴゃく"
+     ]
+    },
+    {
+     "q": "3 000 (en kana)",
+     "a": [
+      "さんぜん"
+     ]
+    },
+    {
+     "q": "« 10 ans » (en kana)",
+     "a": [
+      "じゅっさい",
+      "じっさい"
+     ]
+    }
+   ],
+   "listen": true,
+   "trad": [
+    [
+     "J'ai 45 ans.",
+     "四十五{歳|さい}です。（よんじゅうごさい）"
+    ],
+    [
+     "Quel âge a votre fille ? (poli)",
+     "{娘|むすめ}さんはおいくつですか。"
+    ],
+    [
+     "Ma fille a huit ans.",
+     "{娘|むすめ}は八{歳|さい}です。（はっさい）"
+    ],
+    [
+     "Combien coûte ce livre ?",
+     "この本はいくらですか。"
+    ]
+   ],
+   "prod": {
+    "p": "Bilan de l'unité : écris ta présentation complète, de 6 à 8 phrases. Salutation, nom, nationalité, âge (si tu veux), ville, travail, une question à l'autre, よろしく.",
+    "m": "はじめまして。コルドンと申します。フランス人です。〇〇{歳|さい}です。ロンドンに住んでいます。仕事は〇〇です。日本語の学生です。お名前は？どうぞよろしくお{願|ねが}いします。"
+   },
+   "vocab": [
+    [
+     "一",
+     "un : いち"
+    ],
+    [
+     "二",
+     "deux : に"
+    ],
+    [
+     "三",
+     "trois : さん"
+    ],
+    [
+     "四",
+     "quatre : よん, し"
+    ],
+    [
+     "五",
+     "cinq : ご"
+    ],
+    [
+     "六",
+     "six : ろく"
+    ],
+    [
+     "七",
+     "sept : なな, しち"
+    ],
+    [
+     "八",
+     "huit : はち"
+    ],
+    [
+     "九",
+     "neuf : きゅう, く"
+    ],
+    [
+     "十",
+     "dix : じゅう"
+    ],
+    [
+     "百",
+     "cent : ひゃく"
+    ],
+    [
+     "千",
+     "mille : せん"
+    ],
+    [
+     "万",
+     "dix mille : まん"
+    ],
+    [
+     "円",
+     "yen : えん"
+    ],
+    [
+     "いくら",
+     "combien (prix)"
+    ],
+    [
+     "おいくつ",
+     "quel âge (poli)"
+    ],
+    [
+     "電話",
+     "téléphone"
+    ],
+    [
+     "番号",
+     "numéro"
+    ]
+   ]
+  }
+ ]
+}
