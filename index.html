@@ -6,8 +6,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<script src="shim.js?v=20261204001729"></script>
-<script type="module" src="boot.js?v=20261204001729"></script>
+<script src="shim.js?v=20261204002927"></script>
+<script type="module" src="boot.js?v=20261204002927"></script>
 <style>
 #sd-gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:var(--bg,#EEF1EA)}
 #sd-gate[hidden]{display:none}
@@ -550,6 +550,9 @@ body.has-undo .toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 .cs-prod{width:100%;font-size:1.05rem;line-height:1.7}
 .cs-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.cs-card{position:relative;border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center;min-height:100px;display:grid;justify-items:center;align-content:start;gap:2px}
 .cs-card .cs-fr{visibility:hidden;color:var(--muted)}.cs-card.on .cs-fr{visibility:visible}.cs-flip{position:absolute;inset:0;border:0;background:transparent;border-radius:12px;cursor:pointer}.cs-card .csplay{position:relative;z-index:1;width:32px;height:32px}
+.cs-bh{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}.cs-bh h3{flex:1 1 auto}
+.cs-flag{flex:none;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:4px 10px;font-size:.78rem;min-height:32px;cursor:pointer}.cs-flag.on{border-color:var(--danger);color:var(--danger);background:color-mix(in srgb,var(--danger) 8%,transparent)}
+.cs-flagged{border-left:3px solid var(--danger);padding-left:10px}.cs-note{width:100%;margin:4px 0 6px;font-size:.95rem;min-height:38px}.cs-flags ul{list-style:none;padding:0;margin:6px 0}.cs-flags li{padding:6px 0;border-top:1px dashed var(--line)}
 .cs-end{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.cs-end p{margin:0;flex:1 1 220px}
 </style>
 
@@ -3222,7 +3225,7 @@ function csNewNum(k){const P=[()=>1+Math.floor(Math.random()*99),()=>100+Math.fl
 function courseToday(){if(isPastView())return "";csLoad();const x=csNext();if(!x)return "";
   const doneToday=Object.values(csSt().done||{}).includes(today()),all=csDays(),n=all.filter(y=>csDone(y.id)).length;
   return `<section class="card cs-today"><div class="head"><span class="eyebrow">📘 Japanese course${doneToday?" · done today ✓":""}</span><span class="mono muted small">${n}/${all.length} days</span></div>
-    <p class="cs-t"><b>Unité ${x.u.n} · Jour ${x.d.n}</b> <span lang="ja">${csR(x.d.jp)}</span></p><p class="muted small" style="margin:0">${doneToday?"Next time: ":""}${esc(x.d.sub)} · about 20 min</p>
+    <p class="cs-t"><b>Unité ${x.u.n} · Jour ${x.d.n}</b> <span lang="ja">${csR(x.d.jp)}</span></p><p class="muted small" style="margin:0">${doneToday?"Next time: ":""}${esc(x.d.sub)} · about 20 min</p>${(n=>n?`<p class="muted small" style="margin:4px 0 0">⚑ ${n} point${n>1?"s":""} à revoir</p>`:"")(Object.keys(csFlags()).length)}
     <div class="jpfoot"><button type="button" class="btn" data-act="csopen" data-k="${x.id}">${doneToday?"Look ahead":"Open today's lesson"}</button></div></section>`}
 V.course=()=>{csLoad();
   if(S.cs.err)return `<section class="block card"><p>${esc(S.cs.err)}</p></section>`;
@@ -3239,11 +3242,14 @@ V.course=()=>{csLoad();
   const draft=(csSt().draft||{})[id]||"";
   const vocab=d.vocab.map(([j,f],i)=>{const k=id+"/v"+i;return `<div class="cs-card${S.cs.flip[k]?" on":""}"><button type="button" class="cs-flip" data-act="csflip" data-k="${k}" aria-label="Flip"></button><span class="cs-jp" lang="ja">${csR(j)}</span><span class="cs-fr small">${f}</span>${csPlay(j)}</div>`}).join("");
   const i=all.findIndex(x=>x.id===id),nx=all[i+1];
-  return `<section class="block card cs-nav">${nav}</section>
+  const fl=csFlagList();
+  const flagBox=fl.length?`<div class="cs-flags"><span class="eyebrow">⚑ Points à revoir · ${fl.length}</span><ul>${fl.map(([k,f])=>`<li><button type="button" class="linkbtn" data-act="csgo" data-k="${k.split("/")[0]}">U${f.u} · J${f.day}</button> ${esc(f.h)}${f.note?` <span class="muted small">— ${esc(f.note)}</span>`:""} <button type="button" class="linkbtn subtle" data-act="csflag" data-k="${k}">C'est bon</button></li>`).join("")}</ul><div class="cs-row"><button type="button" class="btn sm" data-act="csflagcopy">Copy for Claude</button></div></div>`
+    :`<p class="muted small" style="margin:0">⚑ Tap « Je bloque » on any grammar point that feels shaky: it lands here, ready to send to Claude.</p>`;
+  return `<section class="block card cs-nav">${nav}${flagBox}</section>
   <section class="block card cs-day-card">
     <span class="eyebrow">Unité ${u.n} · Jour ${d.n} · environ 15 + 5 min</span><h2 lang="ja" class="cs-h">${csR(d.jp)} <span class="cs-sub">${esc(d.sub)}</span></h2>
     <p>${esc(d.goal)}</p><div class="cs-saveur">${csR(d.saveur)}</div>
-    ${d.blocks.map(b=>`<div class="cs-sec"><h3>${csR(b.h)}</h3>${b.p?`<p>${csR(b.p)}</p>`:""}${b.table?`<div class="cs-table">${csR(b.table)}</div>`:""}${b.ex?exList(b.ex):""}${b.after||""}</div>`).join("")}
+    ${d.blocks.map((b,bi)=>{const fk=id+"/b"+bi,fl=csFlags()[fk];return `<div class="cs-sec${fl?" cs-flagged":""}"><div class="cs-bh"><h3>${csR(b.h)}</h3>${csFlagBtn(fk,!!fl)}</div>${fl?`<input type="text" class="cs-in cs-note" data-act="csflagnote" data-k="${fk}" value="${esc(fl.note||"")}" placeholder="Qu'est-ce qui bloque ? (facultatif)" aria-label="What is hard here (optional)">`:""}${b.p?`<p>${csR(b.p)}</p>`:""}${b.table?`<div class="cs-table">${csR(b.table)}</div>`:""}${b.ex?exList(b.ex):""}${b.after||""}</div>`}).join("")}
   </section>
   <section class="block card"><div class="head"><h2>Choisis la bonne réponse</h2>${sc.length?`<span class="mono muted">${sc.filter(Boolean).length} / ${sc.length}</span>`:""}</div>${qcm}</section>
   <section class="block card"><h2>Écris la réponse</h2><p class="muted small">Avec le clavier japonais ; sans clavier, touche « Voir ».</p>${fill}${ln}</section>
@@ -3255,6 +3261,14 @@ V.course=()=>{csLoad();
   <section class="block card cs-end"><p>${csDone(id)?"<b>Stamped 済.</b> Redo the exercises whenever you like.":"Done? Stamp the day once your text is sent to Claude."}</p>
     <button type="button" class="btn${csDone(id)?" ghost":""}" data-act="csdone" data-k="${id}">${csDone(id)?"Remove the stamp":"Stamp 済"}</button>
     ${nx?`<button type="button" class="linkbtn" data-act="csgo" data-k="${nx.id}">Next: Unité ${nx.u.n} · Jour ${nx.d.n} →</button>`:`<span class="muted small">More units are on their way.</span>`}</section>`};
+/* flags: grammar points the learner finds hard. Kept in settings.course.flags (syncs across devices) and sent to Claude with "Copy for Claude". */
+const csFlags=()=>csSt().flags||{};
+const csPlain=s=>String(s||"").replace(/\{([^|}]+)\|[^}]+\}/g,"$1").replace(/\[([^|\]]+)\|[^\]]+\]/g,"$1").replace(/<[^>]+>/g,"");
+const csFlagList=()=>Object.entries(csFlags()).sort((a,b)=>(a[1].u-b[1].u)||(a[1].day-b[1].day)||(a[0]<b[0]?-1:1));
+const csFlagBtn=(k,on)=>`<button type="button" class="cs-flag${on?" on":""}" data-act="csflag" data-k="${k}" aria-pressed="${on}">⚑ ${on?"À revoir":"Je bloque"}</button>`;
+const csFlagText=L=>"Points de grammaire où je bloque :\n"+L.map(([k,f])=>`- Unité ${f.u}, jour ${f.day} : ${f.h}${f.note?` (${f.note})`:""}`).join("\n");
+let csNoteT=null;
+function csFlagNote(el){const k=el.dataset.k,v=el.value;clearTimeout(csNoteT);csNoteT=setTimeout(()=>editSettings(st=>{st.course={...(st.course||{})};const m={...(st.course.flags||{})};if(m[k])m[k]={...m[k],note:v};st.course.flags=m},{silent:true}),900)}
 let csDraftT=null;
 function csDraft(el){const k=el.dataset.k,v=el.value;clearTimeout(csDraftT);csDraftT=setTimeout(()=>editSettings(st=>{st.course={...(st.course||{})};st.course.draft={...(st.course.draft||{}),[k]:v}},{silent:true}),900)}
 function csAct(a,b){const k=b.dataset.k;
@@ -3271,8 +3285,12 @@ function csAct(a,b){const k=b.dataset.k;
   if(a==="csmdl"){S.cs.mdl[k]=!S.cs.mdl[k];render(true);return}
   if(a==="cslnnew"){csNewNum(k);render(true);return}
   if(a==="cslnck"){const o=S.cs.ln[k],inp=b.parentNode.querySelector("input"),v=+String(inp?inp.value:"").replace(/\D/g,"");const ok=v===o.n;S.cs.ln[k]={...o,res:ok,g:o.g+(ok?1:0),t:o.t+1};render(true);return}
-  if(a==="cscopy"){const x=csDays().find(y=>y.id===k);const ta=document.getElementById("csp-"+k);const txt=`Unité ${x.u.n}, jour ${x.d.n} (${csSP(x.d.jp)}), production :\n${ta?ta.value:""}`;
+  if(a==="cscopy"){const x=csDays().find(y=>y.id===k);const ta=document.getElementById("csp-"+k);const dfl=csFlagList().filter(([kk])=>kk.startsWith(k+"/"));const txt=`Unité ${x.u.n}, jour ${x.d.n} (${csSP(x.d.jp)}), production :\n${ta?ta.value:""}`+(dfl.length?"\n\n"+csFlagText(dfl):"");
     try{navigator.clipboard.writeText(txt).then(()=>toast("Copied. Paste it in a chat with Claude."),()=>{if(ta)ta.select();toast("Select the text and copy it.")})}catch(_){if(ta)ta.select()}return}
+  if(a==="csflag"){const on=!!csFlags()[k],day=k.split("/")[0],bi=+k.split("/b")[1],x=csDays().find(y=>y.id===day);
+    editSettings(st=>{st.course={...(st.course||{})};const m={...(st.course.flags||{})};if(on)delete m[k];else m[k]={u:x?x.u.n:0,day:x?x.d.n:0,h:x&&x.d.blocks[bi]?csPlain(x.d.blocks[bi].h):k,at:today()};st.course.flags=m});
+    if(!on)toast("Flagged ⚑ It's listed at the top of the course.");return}
+  if(a==="csflagcopy"){const txt=csFlagText(csFlagList());try{navigator.clipboard.writeText(txt).then(()=>toast("Copied. Paste it in a chat with Claude."),()=>toast("Couldn't copy here."))}catch(_){toast("Couldn't copy here.")}return}
   if(a==="csdone"){const on=csDone(k);editSettings(st=>{st.course={...(st.course||{})};const m={...(st.course.done||{})};if(on)delete m[k];else m[k]=today();st.course.done=m});if(!on)toast("Day stamped 済. よくできました! 🌿");return}
 }
 /* ---------- Japanese study: counts come from the server (WaniKani + Bunpro), refreshed every 30 minutes ---------- */
@@ -4301,6 +4319,7 @@ document.addEventListener("input",e=>{
   const b=e.target;if(!b.dataset)return;
   if(b.dataset.act==="tnlen"){tnLen();return}
   if(b.dataset.act==="csdraft"){csDraft(b);return}
+  if(b.dataset.act==="csflagnote"){csFlagNote(b);return}
   if(b.dataset.act==="blq"){const q=gNorm(b.value);document.querySelectorAll("#bl-shelf li[data-q]").forEach(li=>{li.hidden=!!q&&!li.dataset.q.includes(q)});document.querySelectorAll("#bl-shelf h3").forEach(h=>{const ul=h.nextElementSibling;h.hidden=!!ul&&![...ul.children].some(li=>!li.hidden)});return}
   if(b.dataset.act==="note")editDay(vday(),d=>{d.note=b.value},{silent:true});
   if(b.dataset.act==="ex")editDay(vday(),d=>{d.body={...bodyOf(d),ex:b.value}},{silent:true});
