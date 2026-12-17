@@ -6,8 +6,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<script src="shim.js?v=20261204004210"></script>
-<script type="module" src="boot.js?v=20261204004210"></script>
+<script src="shim.js?v=20261217053712"></script>
+<script type="module" src="boot.js?v=20261217053712"></script>
 <style>
 #sd-gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:var(--bg,#EEF1EA)}
 #sd-gate[hidden]{display:none}
@@ -1820,7 +1820,7 @@ function todayTasks(){
         <ul class="list">${openMaybe.map(row).join("")}${doneMaybe.map(x=>`<li class="trow donerow"><span class="check donechk" aria-hidden="true"></span><div class="tmain"><span>${esc(plainTitle(x.title))}</span></div></li>`).join("")}</ul></div>`:""}
       ${S.tt.state==="error"?ttErrBox(S.tt.err):S.tt.todayErr?ttErrBox(S.tt.todayErr):S.tt.state==="loading"&&!ts.length?`<p class="empty">Loading today's tasks…</p>`:
         !ts.length&&!top.length&&!deckItems().length&&!rtList().length?`<p class="empty">Nothing on today. Enjoy the space, or pick one thing that matters.</p>`:""}
-      <form class="addrow" data-form="tttoday"><input type="text" id="tttoday-new" placeholder="${{top:"Add to your Top 3",maybe:"Add as a maybe for today",rt:"New routine, e.g. Stretch 10 min"}[S.addSec]||"Add a task for today"}" autocomplete="off"><button class="btn">Add</button></form>
+      <form class="addrow" data-form="tttoday"><input type="text" id="tttoday-new" placeholder="${{top:"Add to your Top 3",maybe:"Add as a maybe for today",rt:"New routine, e.g. Stretch 10 min"}[S.addSec]||"Add a task for today"} (; for several)" autocomplete="off"><button class="btn">Add</button></form>
       <div class="chips addsec" role="group" aria-label="Add to"><span class="muted small">Add to</span>${[["","Ready"],["top","★ Top 3"],["maybe","◆ Maybe"],["rt","↻ Routine"]].map(([k,l])=>`<button type="button" class="chip" data-act="addsec" data-s="${k}" aria-pressed="${(S.addSec||"")===k}">${l}</button>`).join("")}</div>
       ${S.addSec==="rt"?"":(()=>{const tr=trackable();if(!tr.length)return `<div class="addproj"><button type="button" class="linkbtn subtle tiny" data-go="todo" title="Add or change routines">↻ Routines</button></div>`;const cur=tr.find(x=>x.id===S.addProj);
         /* the project picker stays out of the way: one small link under the box */
@@ -4423,18 +4423,28 @@ document.addEventListener("submit",e=>{
   }
   if(f==="ttadd"){const list=form.dataset.list;const inp=form.querySelector("input[type=text]");const t=(inp.value||"").trim();if(!t)return;inp.value="";addTask(list,t)}
   if(f==="tmadd"){const t=v("tmadd-new");if(!t)return;clear("tmadd-new");addTomorrowTask(t)}
-  if(f==="tttoday"){const t=v("tttoday-new");if(!t)return;clear("tttoday-new");const pj=S.addProj&&trackable().some(x=>x.id===S.addProj)?S.addProj:"";S.addProj=null;S.addProjOpen=false;
-    const sec=S.addSec||"";S.addSec="";
-    if(sec==="rt"){editSettings(st=>{st.routines=[...(st.routines||[]),{id:uid(),title:t,days:[],auto:RT_GUESS(t)}]});toast(`New routine “${t}”, every day. Change its days in Tasks → To-do`);return}
+  if(f==="tttoday"){const raw=v("tttoday-new");if(!raw)return;clear("tttoday-new");const pj=S.addProj&&trackable().some(x=>x.id===S.addProj)?S.addProj:"";S.addProj=null;S.addProjOpen=false;
+    /* the "Add to" choice stays until you change it; ";" adds several at once */
+    const sec=S.addSec||"";const list=raw.split(";").map(x=>x.trim()).filter(Boolean);if(!list.length)return;
+    setTimeout(()=>{const i=document.getElementById("tttoday-new");if(i)i.focus()},0);
+    if(sec==="rt"){editSettings(st=>{st.routines=[...(st.routines||[]),...list.map(t=>({id:uid(),title:t,days:[],auto:RT_GUESS(t)}))]});
+      toast(list.length>1?`${list.length} new routines, every day. Change their days in Tasks → To-do`:`New routine “${list[0]}”, every day. Change its days in Tasks → To-do`);return}
+    const tr=pj&&trackable().find(x=>x.id===pj);let overflow=0;
     /* the chosen section: ★ Top 3 (or maybe if it's full), ◆ maybe, or nothing (Ready when you are) */
-    const place=r=>{const nid=r&&(r.id||(r.result&&r.result.id));if(!nid||!sec)return;const cur=getDay(today()).top3||[];
-      const toTop=sec==="top"&&cur.length<topMax(today());if(sec==="top"&&!toTop)toast("Top 3 is full, so it went into Maybe today");
+    const place=(r,t)=>{const nid=r&&(r.id||(r.result&&r.result.id));if(!nid||!sec)return;const cur=getDay(today()).top3||[];
+      const toTop=sec==="top"&&cur.length<topMax(today());if(sec==="top"&&!toTop)overflow++;
       editDay(today(),d=>{if(toTop)d.top3=[...(d.top3||[]),{id:nid,title:t}];else d.maybe=[...(d.maybe||[]),{id:nid,title:t}]})};
-    const tr=pj&&trackable().find(x=>x.id===pj);
-    if(tr&&tr.tt){const bd=projBoard();if(!pMeta(pj).kind)editSettings(st=>{st.projMeta=st.projMeta||{};st.projMeta[pj]={...(st.projMeta[pj]||{}),kind:"end"}},{silent:true});
-      call("create_task",{task:{title:t,projectId:bd.listId,parentId:pj,columnId:tr.tt.columnId||undefined,isAllDay:true,dueDate:dueTodayISO(),startDate:dueTodayISO(),timeZone:TZ},client_timezone:TZ})
-        .then(r=>{place(r);toast(`Added to Today as a step of ${tr.name}`);ttLoadToday().then(()=>render(true));ttLoadList(bd.listId)}).catch(e=>toast(ttErrToast(e)))}
-    else{addTask("inbox",t,{dueToday:true}).then(r=>{place(r);if(tr){const nid=r&&(r.id||(r.result&&r.result.id));if(nid)editSettings(st=>{st.taskProj=st.taskProj||{};st.taskProj[nid]=pj},{silent:true})}})}}
+    const addOne=async t=>{
+      if(tr&&tr.tt){const bd=projBoard();if(!pMeta(pj).kind)editSettings(st=>{st.projMeta=st.projMeta||{};st.projMeta[pj]={...(st.projMeta[pj]||{}),kind:"end"}},{silent:true});
+        const r=await call("create_task",{task:{title:t,projectId:bd.listId,parentId:pj,columnId:tr.tt.columnId||undefined,isAllDay:true,dueDate:dueTodayISO(),startDate:dueTodayISO(),timeZone:TZ},client_timezone:TZ});place(r,t);return}
+      const r=await addTask("inbox",t,{dueToday:true});place(r,t);
+      if(tr){const nid=r&&(r.id||(r.result&&r.result.id));if(nid)editSettings(st=>{st.taskProj=st.taskProj||{};st.taskProj[nid]=pj},{silent:true})}};
+    (async()=>{let n=0;for(const t of list){try{await addOne(t);n++}catch(e){toast(ttErrToast(e));break}}
+      if(tr&&tr.tt){ttLoadToday().then(()=>render(true));ttLoadList(projBoard().listId)}
+      const where={top:"Top 3",maybe:"Maybe today"}[sec];
+      if(overflow)toast(`Top 3 is full, so ${overflow>1?overflow+" went":"it went"} into Maybe today`);
+      else if(n>1||tr)toast(`Added ${n>1?n+" tasks":"it"}${tr?` as ${n>1?"steps":"a step"} of ${tr.name}`:""}${where?` to ${where}`:""}`)})();
+    return}
   if(f==="buy"){
     const it=findWish(form.dataset.id);if(!it)return;const early=wState(it)==="cooling";const why=v("wb-why");
     if(early&&!why){toast("Add a line on why now first");const el=document.getElementById("wb-why");if(el)el.focus();return}
