@@ -1,6 +1,7 @@
 # Steady Days — what's next
 
 ## Done recently
+- Head Games (beta, off by default): story openings to play out with your eyes closed. Settings → Head Games, then Lists → Head Games.
 - Japanese course: Claude's daily lessons (Learn → Course, plus a Today card that ticks the Japanese routine). Lessons live in `web/course/*.json`; `tools/course_pages.py` builds the stand-alone lesson pages from the same files.
 - Your tree, quietly drawn (header) and Rings as the yearly story (tap the tree).
 - Longer Japanese readings with 3 questions in Japanese.
@@ -19,6 +20,7 @@
 - "Share my week" — a calm summary to send to someone.
 
 ## Sessions planned
+- **Head Games: keep, change or remove** — around mid-January 2027, after two or three weeks of use. If it stays, consider an optional Today block.
 - **Review v1** — after a week or two of use: what's redundant, too heavy or unused. Bring the file from Settings → Usage → Download for review.
 - **Design for sharing with friends** — personal vs core modules, accounts, language setting, choosing modules, who pays for Claude features, how the tree fits in.
 

@@ -6,8 +6,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<script src="shim.js?v=20261217053712"></script>
-<script type="module" src="boot.js?v=20261217053712"></script>
+<script src="shim.js?v=20261223131658"></script>
+<script type="module" src="boot.js?v=20261223131658"></script>
 <style>
 #sd-gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:var(--bg,#EEF1EA)}
 #sd-gate[hidden]{display:none}
@@ -176,6 +176,10 @@ button.hwd{font:inherit;font-size:.76rem;color:inherit;background:none;cursor:po
 .btn.sm{min-height:34px}.linkbtn{min-height:30px}
 .qtext{font-family:var(--f-serif,Georgia,serif);font-size:1.05rem;line-height:1.45;margin:4px 0;white-space:pre-line}blockquote.qtext{border-left:3px solid var(--line);padding-left:12px}
 .qitem{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left}.qlist .qtext{font-size:.98rem;margin:0}.qform{display:flex;flex-direction:column;gap:8px;margin-top:6px}.qform textarea{width:100%;font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;resize:vertical}
+.hgcard{display:grid;gap:12px}.hgsetup{font-family:var(--f-serif,Georgia,serif);font-size:1.1rem;line-height:1.55;margin:0}.hgask{margin:0;font-weight:600}.hgleft{margin:0;display:grid;gap:4px;border-left:3px solid var(--accent);padding-left:12px}
+.hgtime{display:grid;gap:6px}.hgtime .seg button{flex:1;padding:9px 4px;min-height:40px}.hglist .hgstory{flex-wrap:wrap}.hgmore{flex-basis:100%;display:grid;gap:10px;padding-bottom:6px}.hgnotes{list-style:none;margin:0;padding:0;display:grid;gap:6px}.hgnotes .mono{white-space:nowrap}
+.hgdark{position:fixed;inset:0;z-index:80;background:#050706;color:#6F7D74;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 30vh) 28px calc(env(safe-area-inset-bottom,0px) + 40px)}
+.hgline{margin:0;max-width:22em;text-align:center;font-family:var(--f-serif,Georgia,serif);font-size:1.2rem;line-height:1.5}.hgbtns{display:flex;gap:14px}.hgbtns button{font:inherit;color:#6F7D74;background:none;border:1px solid #26302A;border-radius:14px;min-height:56px;min-width:124px;padding:0 20px;cursor:pointer}.hgbtns button:focus-visible{outline:2px solid #6F7D74;outline-offset:3px}
 .qrow{display:flex;gap:8px}.qrow input{flex:1;min-width:0}.qempty{padding:0 4px}
 .wease{display:flex;gap:8px;align-items:center;margin-top:2px}
 .hwstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:6px 0}.hwd{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 0;border-radius:10px;border:1px solid var(--line);font-size:.72rem}
@@ -577,9 +581,9 @@ body.has-undo .toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 const STANDALONE=!!window.__sdStandalone;
 const TABS=[["today","Today"],["tasks","Tasks"],["journal","Journal"],["vision","Plan"],["lists","Lists"],["learn","Learn"]];
 /* each merged tab has a small switch at the top */
-const SUBS={tasks:[["todo","To-do"],["projects","Projects"]],journal:[["days","Days"],["week","Week"],["checkins","Check-ins"],["cooking","Cooking"],["dreams","Dreams"]],vision:[["year","This year"],["long","Long term"],["bucket","Bucket list"],["trips","Trips"],["dates","Dates"]],lists:[["lists","Lists"],["notes","Notes"],["quotes","Quotes"],["wishlist","Wishlist"],["backlog","Shelf"],["apps","Apps"],["spending","Spending"]],learn:[["pointers","Pointers"],["japanese","Japanese"],["course","Course"],["reminders","Reminders"]]};
+const SUBS={tasks:[["todo","To-do"],["projects","Projects"]],journal:[["days","Days"],["week","Week"],["checkins","Check-ins"],["cooking","Cooking"],["dreams","Dreams"]],vision:[["year","This year"],["long","Long term"],["bucket","Bucket list"],["trips","Trips"],["dates","Dates"]],lists:[["lists","Lists"],["notes","Notes"],["quotes","Quotes"],["wishlist","Wishlist"],["backlog","Shelf"],["apps","Apps"],["spending","Spending"],["headgames","Head Games"]],learn:[["pointers","Pointers"],["japanese","Japanese"],["course","Course"],["reminders","Reminders"]]};
 /* old tab names still work (saved tab, links, buttons) */
-const ROUTE={notes:["lists","notes"],quotes:["lists","quotes"],trips:["vision","trips"],dates:["vision","dates"],apps:["lists","apps"],vision:["vision"],bucket:["vision","bucket"],dreams:["journal","dreams"],today:["today"],tasks:["tasks"],journal:["journal"],lists:["lists"],learn:["learn"],todo:["tasks","todo"],projects:["tasks","projects"],habits:["journal","checkins"],cooked:["journal","cooking"],purchases:["lists","spending"],wishlist:["lists","wishlist"],backlog:["lists","backlog"],reminders:["learn","reminders"],days:["journal","days"],week:["journal","week"],spending:["lists","spending"],pointers:["learn","pointers"],japanese:["learn","japanese"],course:["learn","course"],checkins:["journal","checkins"],cooking:["journal","cooking"]};
+const ROUTE={headgames:["lists","headgames"],notes:["lists","notes"],quotes:["lists","quotes"],trips:["vision","trips"],dates:["vision","dates"],apps:["lists","apps"],vision:["vision"],bucket:["vision","bucket"],dreams:["journal","dreams"],today:["today"],tasks:["tasks"],journal:["journal"],lists:["lists"],learn:["learn"],todo:["tasks","todo"],projects:["tasks","projects"],habits:["journal","checkins"],cooked:["journal","cooking"],purchases:["lists","spending"],wishlist:["lists","wishlist"],backlog:["lists","backlog"],reminders:["learn","reminders"],days:["journal","days"],week:["journal","week"],spending:["lists","spending"],pointers:["learn","pointers"],japanese:["learn","japanese"],course:["learn","course"],checkins:["journal","checkins"],cooking:["journal","cooking"]};
 /* Pointers are paraphrased in plain words; source names the passage they draw on */
 const THEMES=[["tao","Taoism"],["stoic","Stoicism"],["focus","Focus"],["waste","Waste less"]];
 const POINTERS={
@@ -1572,9 +1576,9 @@ function render(force){
   /* the forest banner and big greeting belong to Today; other tabs get a slim header */
   document.body.classList.toggle("slim",S.tab!=="today");
   $("#view").innerHTML=pageHtml()+(S.settingsOpen?`<div class="modal" role="dialog" aria-modal="true" aria-label="Settings"><button type="button" class="modal-bg" data-act="settings" aria-label="Close settings" tabindex="-1"></button><div class="modal-in">${settingsPanel()}</div></div>`:"")
-    +mViewer()+mReviewSheet()+treeSheet()+recapSheet()+useSheet()
+    +hgEyes()+mViewer()+mReviewSheet()+treeSheet()+recapSheet()+useSheet()
     +(S.grocOpen?`<div class="modal" role="dialog" aria-modal="true" aria-label="Groceries"><button type="button" class="modal-bg" data-act="groc" aria-label="Close groceries" tabindex="-1"></button><div class="modal-in">${grocPanel()}</div></div>`:"");
-  document.body.classList.toggle("modal-open",!!(S.useOpen||S.settingsOpen||S.grocOpen||S.mView||S.mReview||S.treeOpen||S.recapYear||S.nOpen&&S.tab==="lists"||S.vOpen&&S.tab==="vision"&&curSub("vision")==="year"||S.bOpen&&S.tab==="vision"&&curSub("vision")==="bucket"||S.pOpen&&S.tab==="vision"&&curSub("vision")==="long"||S.ye||S.pastView));
+  document.body.classList.toggle("modal-open",!!(S.hgEyes||S.useOpen||S.settingsOpen||S.grocOpen||S.mView||S.mReview||S.treeOpen||S.recapYear||S.nOpen&&S.tab==="lists"||S.vOpen&&S.tab==="vision"&&curSub("vision")==="year"||S.bOpen&&S.tab==="vision"&&curSub("vision")==="bucket"||S.pOpen&&S.tab==="vision"&&curSub("vision")==="long"||S.ye||S.pastView));
   const g=document.getElementById("gear");if(g)g.setAttribute("aria-expanded",String(!!S.settingsOpen));
   {const gc=document.getElementById("gcount"),n=gItems().filter(x=>!x.done).length;if(gc){gc.hidden=!n;gc.textContent=n}}
   document.querySelectorAll("#view .modal, #view .modal-in").forEach((m,i)=>{if(keepScroll[i])m.scrollTop=keepScroll[i]});
@@ -2336,7 +2340,7 @@ V.cooked=()=>{
 const ageDays=t=>t&&t.created?dayNum(today())-dayNum(key(new Date(t.created))):null;
 const norm=x=>String(x||"").replace(/\[([^\]]*)\]\([^)]*\)/g,"$1").trim().toLowerCase();
 const plainTitle=t=>String(t||"").replace(/\[([^\]]*)\]\([^)]*\)/g,"$1").trim();
-S.study={};S.jpdeep={items:[]};S.media={items:[]};S.dates={items:[]};S.apps={items:[]};S.quotes={items:[]};S.wish={items:[],imported:false};S.backlog={items:[]};S.vision={items:[]};S.visionimg={items:[]};S.bucket={items:[]};S.dreams={items:[]};S.longterm={items:[]};S.groceries={items:[]};S.trips={items:[]};S.notes={items:[]};
+S.study={};S.jpdeep={items:[]};S.media={items:[]};S.dates={items:[]};S.apps={items:[]};S.quotes={items:[]};S.headgames={items:[]};S.wish={items:[],imported:false};S.backlog={items:[]};S.vision={items:[]};S.visionimg={items:[]};S.bucket={items:[]};S.dreams={items:[]};S.longterm={items:[]};S.groceries={items:[]};S.trips={items:[]};S.notes={items:[]};
 S.docReady={};S.docQ={};
 function editDoc(id,fn,{silent=false}={}){
   if(S.live&&!S.docReady[id]){const d=JSON.parse(JSON.stringify(S[id]));fn(d);S[id]=d;(S.docQ[id]=S.docQ[id]||[]).push(fn);if(!silent)render(true);return}
@@ -2687,7 +2691,7 @@ async function exportData(){
   const tt=!STANDALONE&&S.tt&&S.tt.projects&&S.tt.projects.length?{projects:S.tt.projects.map(p=>({id:p.id,name:p.name})),lists:Object.fromEntries(Object.entries(S.tt.lists||{}).map(([k,L])=>[k,(L.tasks||[]).map(t=>({id:t.id,title:t.title,content:t.content,due:t.due,priority:t.priority,parentId:t.parentId,created:t.created}))]))}:null;
   const out={app:"Steady Days",format:1,exportedAt:new Date().toISOString(),timezone:TZ,
     settings:byId.settings?strip(byId.settings):S.settings,wishlist:byId.wish?strip(byId.wish):S.wish,backlog:byId.backlog?strip(byId.backlog):S.backlog,
-    days:days.map(d=>{const {id,...r}=d;return r}),tasks:tasksDump,vision:byId.vision?strip(byId.vision):(S.vision.items.length?S.vision:null),visionimg:byId.visionimg?strip(byId.visionimg):null,notes:byId.notes?strip(byId.notes):(nItems().length?S.notes:null),groceries:byId.groceries?strip(byId.groceries):(gItems().length?S.groceries:null),quotes:byId.quotes?strip(byId.quotes):(qItems().length?S.quotes:null),trips:byId.trips?strip(byId.trips):(trItems().length?S.trips:null),longterm:byId.longterm?strip(byId.longterm):(pItems().length?S.longterm:null),archives:Object.fromEntries(docs.filter(d=>d.kind==="varchive").map(d=>[d.id,strip(d)])),bucket:byId.bucket?strip(byId.bucket):(bItems().length?S.bucket:null),dreams:byId.dreams?strip(byId.dreams):((S.dreams.items||[]).length?S.dreams:null),ticktickSnapshot:tt};
+    days:days.map(d=>{const {id,...r}=d;return r}),tasks:tasksDump,vision:byId.vision?strip(byId.vision):(S.vision.items.length?S.vision:null),visionimg:byId.visionimg?strip(byId.visionimg):null,notes:byId.notes?strip(byId.notes):(nItems().length?S.notes:null),groceries:byId.groceries?strip(byId.groceries):(gItems().length?S.groceries:null),quotes:byId.quotes?strip(byId.quotes):(qItems().length?S.quotes:null),headgames:byId.headgames?strip(byId.headgames):(hgItems().length?S.headgames:null),trips:byId.trips?strip(byId.trips):(trItems().length?S.trips:null),longterm:byId.longterm?strip(byId.longterm):(pItems().length?S.longterm:null),archives:Object.fromEntries(docs.filter(d=>d.kind==="varchive").map(d=>[d.id,strip(d)])),bucket:byId.bucket?strip(byId.bucket):(bItems().length?S.bucket:null),dreams:byId.dreams?strip(byId.dreams):((S.dreams.items||[]).length?S.dreams:null),ticktickSnapshot:tt};
   try{await DL.save({filename:`steady-days-${today()}.json`,data:new Blob([JSON.stringify(out,null,2)],{type:"application/json"})});toast("Saved. Keep it somewhere safe.");editSettings(st=>{st.lastBackup=today()},{silent:true})}
   catch(e){if(e&&e.code==="declined")return;toast(e&&e.code==="rate_limited"?"A save is already open":"Couldn't save the file here.")}
 }
@@ -2740,6 +2744,7 @@ async function runImport(){
   if(j.backlog)steps.push(["backlog",()=>col.doc("backlog").set({...j.backlog,kind:"backlog"})]);
   if(j.notes)steps.push(["notes",()=>col.doc("notes").set({...j.notes,kind:"notes"})]);
   if(j.quotes)steps.push(["quotes",()=>col.doc("quotes").set({...j.quotes,kind:"quotes"})]);
+  if(j.headgames)steps.push(["head games",()=>col.doc("headgames").set({...j.headgames,kind:"headgames"})]);
   if(j.groceries)steps.push(["groceries",()=>col.doc("groceries").set({...j.groceries,kind:"groceries"})]);
   if(j.trips)steps.push(["trips",()=>col.doc("trips").set({...j.trips,kind:"trips"})]);
   if(j.longterm)steps.push(["long-term vision",()=>col.doc("longterm").set({...j.longterm,kind:"longterm"})]);
@@ -3525,7 +3530,7 @@ function useSheet(){if(!S.useOpen)return "";const D=S.useData||{};const days=30,
   const rows=(D.rows||[]).filter(r=>r.date>=from);
   const sum=cat=>{const o={};rows.forEach(r=>Object.entries(r[cat]||{}).forEach(([k,v])=>{o[k]=(o[k]||0)+(+v||0)}));return Object.entries(o).sort((a,b)=>b[1]-a[1])};
   const views=sum("view"),acts=sum("act"),forms=sum("form"),opens=sum("open"),server=sum("server");const secs=rows.reduce((a,r)=>a+(+r.secs||0),0);
-  const allViews=TABS.flatMap(([t])=>SUBS[t]?SUBS[t].map(([s])=>t+":"+s):[t]);const unseen=allViews.filter(v=>!views.some(([k])=>k===v));
+  const allViews=TABS.flatMap(([t])=>SUBS[t]?subsOf(t).map(([s])=>t+":"+s):[t]);const unseen=allViews.filter(v=>!views.some(([k])=>k===v));
   const max=L=>Math.max(1,...L.map(x=>x[1]));
   const bars=(L,name)=>`<ul class="ulist">${L.slice(0,25).map(([k,v])=>`<li><span class="grow">${esc(name?name(k):k)}</span><span class="ubar"><span style="width:${Math.round(v/max(L)*100)}%"></span></span><span class="mono small">${v}</span></li>`).join("")||`<li class="muted small">Nothing yet.</li>`}</ul>`;
   const vname=k=>{const [t,sb]=k.split(":");const tn=(TABS.find(x=>x[0]===t)||[t,t])[1];const sn=sb&&SUBS[t]?(SUBS[t].find(x=>x[0]===sb)||[sb,sb])[1]:"";return sn?`${tn} → ${sn}`:tn};
@@ -3737,6 +3742,75 @@ function noteSheet(n){
     <div class="wfoot"><button type="button" class="linkbtn subtle" data-act="ndel" data-id="${n.id}">${S.nDel===n.id?"Tap again to delete":"Delete"}</button><span class="muted small">Saved as you type · ${fmtDay(n.updated||today(),{day:"numeric",month:"short"})}</span><button type="button" class="btn ghost sm" data-act="nclose">Done</button></div>
   </div></div>`;
 }
+/* ---------- Head Games (beta): stories you play with your eyes closed ---------- */
+/* original scenarios written for Steady Days: [id, emoji, title, setup, first question] */
+const HG=[
+["lamp","🗼","The Borrowed Code","You are the night keeper of a lighthouse. At three in the morning a ship signals you in a code only your late grandfather knew.","What do you signal back?"],
+["floor","🛗","Floor Thirteen and a Half","The lift in your building stops between floors. The doors open onto a carpeted corridor that smells of rain, and someone has left a key with your name on it.","Which door do you try first?"],
+["market","🏮","The Market of Lost Things","Once a year, everything anyone has ever lost is laid out on stalls by the river. You have three coins and until sunrise.","What do you go looking for, and what finds you instead?"],
+["map","🗺️","The Map That Draws Itself","You buy an old, blank map. Each morning one new line appears on it, and today it has drawn your street, your house, and a path leading out of your back wall.","What do you pack?"],
+["library","📚","The Last Librarian","The whale-sized library ship you look after has drifted off course, and the books have begun rearranging themselves into a message.","What does the first shelf say?"],
+["garden","🌱","Seeds From Nowhere","A packet of unlabelled seeds arrives in the post. You plant one. By evening it has grown a small wooden door.","Do you knock, or do you wait to see who opens it?"],
+["train","🚂","The Slow Night Train","You wake on a train with a ticket in your pocket. The destination is handwritten: a place you made up as a child.","Who is sitting opposite you?"],
+["island","🏝️","The Island That Moves","You are the first person to set foot on an island that is on a different chart every year. There is a fire already lit on the beach.","Whose fire is it?"],
+["clock","🕰️","The Clockmaker's Favour","The old clockmaker asks you to mind the shop for one hour. She doesn't mention that in here, an hour is as long as you like.","Which clock do you wind?"],
+["heist","🎭","The Kindest Heist","You lead a crew of thieves who only break in to put things back. Tonight's job is a crown, and the palace has doubled its guards.","Who is on your crew, and what is each one good at?"],
+["star","🛰️","Station Nine","You are the only person awake on a quiet space station. A gentle knock comes from the outside of the hull.","What do you say over the radio?"],
+["inn","🏔️","The Inn Above the Clouds","You run a mountain inn. Tonight the snow is deep, there is one room left, and three very different travellers are at the door.","How do you decide?"],
+["animal","🦊","One Day of Speaking","For a single day you understand every animal in your neighbourhood. By breakfast you learn that they have been waiting years to tell someone something.","Who tells you first?"],
+["painter","🎨","The Unfinished Painting","You restore old paintings. In tonight's one, a figure in the background has moved closer to the window since yesterday.","What do you paint for them?"],
+["city","🌊","The City Under the Lake","In a dry summer the lake sinks low enough to show the rooftops of a town. One chimney is smoking.","How do you get down there?"],
+["chef","🍲","Soup for a Giant","You are the village cook. A polite giant has sat down at the edge of the fields and asked, very quietly, whether there might be dinner.","What do you make, and in what?"],
+["detective","🔎","The Case of the Missing Tuesday","Everyone in town remembers Monday and Wednesday. You are the detective hired to find out where Tuesday went.","Who do you question first?"],
+["desert","🐪","The Singing Dunes","You guide travellers across a desert that hums at night. This evening the dunes are singing a tune you know.","Do you follow the sound or keep to the route?"],
+["letter","✉️","Post for the Future","You deliver letters across time. Today's bag has one addressed to you, in your own handwriting, marked “not yet”.","Where do you hide it, and how long do you last?"],
+["forest","🌲","The Forest's Apprentice","The oldest tree in the forest is retiring and has chosen you to look after things. Your first visitor is already waiting, and is rather upset.","What has gone wrong?"]];
+const HG_TWISTS=["Someone you trust has been keeping a small secret from you.","The weather changes, suddenly and strangely.","You find an object that shouldn't exist here.","A child asks you a question you can't answer.","The way back is no longer where you left it.","Someone arrives who already knows your name.","The thing you were afraid of turns out to need help.","You have to give something up to go further. What is it?","Everything goes silent. Then, one sound.","You discover you have been here before.","A locked thing opens by itself.","Your best plan fails. What is the silly plan?","Someone offers you a bargain that sounds too fair.","You notice a detail that everyone else has missed.","An old friend turns up on the other side.","The light goes out. What can you smell, hear and feel?","What you were looking for was with you all along, but changed.","Somebody laughs, and it changes the mood completely.","You have only a few minutes left here. What matters most?","A door, a boat and a ladder. You may use one."];
+const hgItems=()=>S.headgames.items||[];
+const hgOwn=()=>hgItems().filter(x=>x.type==="own"),hgStories=()=>hgItems().filter(x=>x.type!=="own");
+const hgPool=()=>[...HG.map(([id,emoji,title,setup,ask])=>({id,emoji,title,setup,ask})),...hgOwn().map(x=>({id:x.id,emoji:"✍️",title:x.title,setup:x.setup,ask:"",own:true}))];
+const HG_MINS=[0,5,10,15];
+const hgMins=()=>{if(S.hgMins==null){let v=0;try{v=+localStorage.getItem("sd-hgmins")||0}catch(_){}S.hgMins=HG_MINS.includes(v)?v:0}return S.hgMins};
+/* a different order each day; "Another" walks through it, so nothing repeats until you've seen them all */
+function hgOrder(){const r=seeded(dayNum(today())*17+5);return hgPool().map(x=>[r(),x]).sort((a,b)=>a[0]-b[0]).map(z=>z[1])}
+function hgScene(){const st=S.hgStory&&hgStories().find(x=>x.id===S.hgStory);if(st)return {...st,story:true};
+  const L=hgOrder();return L.find(x=>x.id===S.hgPick)||L[0]}
+const hgLast=x=>{const n=(x.notes||[]).filter(y=>y.text);return n.length?n[n.length-1]:null};
+function hgTwist(){let t;do{t=HG_TWISTS[Math.floor(Math.random()*HG_TWISTS.length)]}while(t===S.hgTwist);S.hgTwist=t}
+function hgChime(){try{const C=window.__hgAC;if(!C)return;[[392,0],[523.25,.7]].forEach(([hz,at])=>{const o=C.createOscillator(),g=C.createGain(),t=C.currentTime+at;o.type="sine";o.frequency.value=hz;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.15);g.gain.exponentialRampToValueAtTime(.0001,t+2.4);o.connect(g);g.connect(C.destination);o.start(t);o.stop(t+2.5)})}catch(_){}}
+function hgStart(){const x=hgScene(),m=hgMins();
+  if(m)try{const C=window.AudioContext||window.webkitAudioContext;if(C){window.__hgAC=window.__hgAC||new C();window.__hgAC.resume&&window.__hgAC.resume()}}catch(_){}
+  S.hgTwist=null;S.hgEyes={scene:x,endAt:m?Date.now()+m*60000:0,rang:false};keepAwake(true);render(true);const b=document.querySelector("#view .hgdark [data-act=hgback]");if(b)b.focus()}
+function hgStop(){if(!S.hgEyes)return;S.hgAfter=S.hgEyes.scene;S.hgEyes=null;S.hgTwist=null;keepAwake(false);render(true);window.scrollTo(0,0)}
+setInterval(()=>{const E=S.hgEyes;if(!E||!E.endAt||E.rang||Date.now()<E.endAt)return;E.rang=true;hgChime();render(true)},1000);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&S.hgEyes)keepAwake(true)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.hgEyes)hgStop()});
+function hgEyes(){const E=S.hgEyes;if(!E)return "";
+  return `<div class="hgdark" role="dialog" aria-modal="true" aria-label="Eyes closed"><p class="hgline" aria-live="polite">${E.rang?"That's your time. Stay as long as you like.":S.hgTwist?esc(S.hgTwist):"Close your eyes."}</p>
+    <div class="hgbtns"><button type="button" data-act="hgtwist">Twist</button><button type="button" data-act="hgback">I'm back</button></div></div>`}
+function betaRow(){const on=betaOn("headgames");
+  return `<div class="setrow"><div><b>Head Games</b> <span class="pill soft">Beta</span><div class="muted small">Short story openings to play out in your imagination, eyes closed. ${on?"You'll find it under Lists.":"Adds a section under Lists."} Turning it off keeps your stories.</div></div>
+    <button type="button" class="switch" role="switch" aria-checked="${on}" aria-label="Head Games (beta)" data-act="betaswitch" data-k="headgames"><span></span></button></div>`}
+V.headgames=()=>{const x=hgScene(),A=S.hgAfter,last=x.story&&hgLast(x),stories=hgStories().slice().sort((a,b)=>(a.done?1:0)-(b.done?1:0)||((a.last||"")<(b.last||"")?1:-1)),m=hgMins();
+  const after=A?`<section class="block card hgafter"><div class="head"><h2>Welcome back</h2></div><form class="qform" data-form="hgsave"><label for="hg-note" class="small">Where did you leave off in “${esc(A.title)}”?</label>
+      <textarea id="hg-note" rows="3" placeholder="One line is plenty (optional)"></textarea>
+      <div class="btnrow"><button class="btn">${A.story?"Save":"Keep this story"}</button><button type="button" class="linkbtn subtle" data-act="hgskip">${A.story?"Nothing to add":"Don't keep it"}</button></div></form></section>`:"";
+  const card=A?"":`<section class="block card hgcard"><div class="head"><span class="eyebrow">${x.story?"Continue your story":x.own?"One of yours":"Story opening"}</span><span class="pill soft">Beta</span></div>
+    <h2><span aria-hidden="true">${x.emoji||"✍️"}</span> ${esc(x.title)}</h2><p class="hgsetup">${esc(x.setup)}</p>${last?`<p class="hgleft"><span class="eyebrow">Where you left off</span>${esc(last.text)}</p>`:x.ask?`<p class="hgask">${esc(x.ask)}</p>`:""}
+    <div class="hgtime"><span class="muted small" id="hgtl">Gentle chime after</span><div class="seg" role="group" aria-labelledby="hgtl">${HG_MINS.map(n=>`<button type="button" data-act="hgmins" data-n="${n}" aria-pressed="${m===n}">${n?n+" min":"No timer"}</button>`).join("")}</div></div>
+    <div class="btnrow"><button type="button" class="btn" data-act="hgstart">Close your eyes</button><button type="button" class="btn ghost" data-act="hgnext">${x.story?"New story":"Another"}</button></div>
+    <p class="muted small" style="margin:0">Read it, decide who you are, then let it play. The screen goes dark; tap Twist if you get stuck.</p></section>`;
+  const li=y=>{const n=(y.notes||[]).filter(z=>z.text),open=S.hgOpen===y.id,l=n[n.length-1];
+    return `<li class="hgstory"><button type="button" class="etext grow qitem" data-act="hgopen" data-id="${y.id}" aria-expanded="${open}"><b>${y.emoji||"✍️"} ${esc(y.title)}${y.done?" · finished":""}</b>${!open&&l?`<span class="muted small">${esc(l.text)}</span>`:""}<span class="muted small">${fmtDay(y.last||y.started,{day:"numeric",month:"short"})}</span></button>
+      ${open?`<div class="hgmore">${n.length?`<ul class="hgnotes">${n.map(z=>`<li><span class="mono muted small">${fmtDay(z.date,{day:"numeric",month:"short"})}</span> ${esc(z.text)}</li>`).join("")}</ul>`:`<p class="muted small" style="margin:0">No notes yet.</p>`}
+      <div class="btnrow">${y.done?"":`<button type="button" class="btn sm" data-act="hgcont" data-id="${y.id}">Continue</button>`}<button type="button" class="btn ghost sm" data-act="hgdone" data-id="${y.id}">${y.done?"Reopen":"Mark finished"}</button><button type="button" class="linkbtn subtle danger" data-act="hgdel" data-id="${y.id}">${S.hgDel===y.id?"Tap again to delete":"Delete"}</button></div></div>`:""}</li>`};
+  const own=hgOwn();
+  return `${recentBox(u=>u.kind==="doc"&&u.doc==="headgames")}${after}${card}
+  ${stories.length?`<section class="block card"><div class="head"><h2>Your stories</h2><span class="mono muted">${stories.length}</span></div><ul class="list hglist">${stories.map(li).join("")}</ul></section>`:""}
+  <section class="block card"><div class="head"><h2>Your own openings</h2>${S.hgAdd?"":`<button type="button" class="linkbtn" data-act="hgadd">+ Write one</button>`}</div>
+    ${S.hgAdd?`<form class="qform" data-form="hgown"><input type="text" id="hg-title" maxlength="80" placeholder="Title" aria-label="Title"><textarea id="hg-setup" rows="4" placeholder="Who are you, where are you, and what has just happened?" aria-label="Opening"></textarea><div class="btnrow"><button class="btn">Save</button><button type="button" class="linkbtn subtle" data-act="hgadd">Cancel</button></div></form>`:""}
+    ${own.length?`<ul class="list">${own.map(y=>`<li><button type="button" class="etext grow" data-act="hgplay" data-id="${y.id}">✍️ ${esc(y.title)}</button><button type="button" class="linkbtn subtle danger" data-act="hgdel" data-id="${y.id}">${S.hgDel===y.id?"Tap again":"Delete"}</button></li>`).join("")}</ul>`:S.hgAdd?"":`<p class="muted small" style="margin:0">Openings you write join the shuffle.</p>`}</section>`};
 V.quotes=()=>{const all=qItems(),f=S.qFilter||"all",q=(S.qQuery||"").toLowerCase();
   const list=all.filter(x=>(f==="all"||(f==="fav"?x.fav:(x.kind||"book")===f))&&(!q||[x.text,x.by,x.from].join(" ").toLowerCase().includes(q))).slice().reverse();
   const kinds=Object.keys(QK).filter(k=>all.some(x=>(x.kind||"book")===k));
@@ -3862,8 +3936,12 @@ V.journal=()=>{
 /* ---------- page routing ---------- */
 S.sub={};
 function go(id){const r=ROUTE[id]||["today"];S.tab=r[0];if(r[1])S.sub[r[0]]=r[1];try{localStorage.setItem("sd-tab",r[1]?r[1]:r[0])}catch(_){}}
-const curSub=t=>{const subs=SUBS[t];if(!subs)return null;const v=S.sub[t];return subs.some(x=>x[0]===v)?v:subs[0][0]};
-const PAGES={"lists:notes":()=>V.notes(),"lists:quotes":()=>V.quotes(),"vision:trips":()=>V.trips(),"vision:dates":()=>V.dates(),"lists:apps":()=>V.apps(),"vision:year":()=>V.vision(),"vision:long":()=>V.longterm(),"vision:bucket":()=>V.bucket(),"journal:dreams":()=>V.dreams(),"tasks:todo":()=>V.todo(),"tasks:projects":()=>V.projects(),"journal:days":()=>V.journal(),"journal:week":()=>recapCard()+hwPlanCard()+(backupNudge()?`<section class="block card">${backupNudge()}</section>`:"")+highlightsCard(),"journal:checkins":()=>V.habits(),"journal:cooking":()=>V.cooked(),"lists:lists":()=>V.lists(),"lists:wishlist":()=>V.wishlist(),"lists:backlog":()=>V.backlog(),"lists:spending":()=>V.purchases(),"learn:pointers":()=>V.learn(),"learn:japanese":()=>V.japanese(),"learn:course":()=>V.course(),"learn:reminders":()=>V.reminders()};
+/* features on trial: off until switched on in Settings (settings.beta) */
+const BETA_SUBS={headgames:1};
+const betaOn=k=>!!(S.settings.beta&&S.settings.beta[k]);
+const subsOf=t=>SUBS[t]&&SUBS[t].filter(([k])=>!BETA_SUBS[k]||betaOn(k));
+const curSub=t=>{const subs=subsOf(t);if(!subs)return null;const v=S.sub[t];return subs.some(x=>x[0]===v)?v:subs[0][0]};
+const PAGES={"lists:headgames":()=>V.headgames(),"lists:notes":()=>V.notes(),"lists:quotes":()=>V.quotes(),"vision:trips":()=>V.trips(),"vision:dates":()=>V.dates(),"lists:apps":()=>V.apps(),"vision:year":()=>V.vision(),"vision:long":()=>V.longterm(),"vision:bucket":()=>V.bucket(),"journal:dreams":()=>V.dreams(),"tasks:todo":()=>V.todo(),"tasks:projects":()=>V.projects(),"journal:days":()=>V.journal(),"journal:week":()=>recapCard()+hwPlanCard()+(backupNudge()?`<section class="block card">${backupNudge()}</section>`:"")+highlightsCard(),"journal:checkins":()=>V.habits(),"journal:cooking":()=>V.cooked(),"lists:lists":()=>V.lists(),"lists:wishlist":()=>V.wishlist(),"lists:backlog":()=>V.backlog(),"lists:spending":()=>V.purchases(),"learn:pointers":()=>V.learn(),"learn:japanese":()=>V.japanese(),"learn:course":()=>V.course(),"learn:reminders":()=>V.reminders()};
 /* ---------- settings: the morning reminder lives in Claude as a scheduled task; Steady Days pauses/resumes it ---------- */
 const NUDGE_TASK="trig_01WNVxsADqavGjR9DpeSyvho";const CCR="Claude Code Remote";
 S.nudge={state:"idle",enabled:null,err:null};
@@ -3902,13 +3980,13 @@ function settingsPanel(){
   const data=DL?`<div class="setrow"><div><b>Your data</b><div class="muted small">Download everything you've saved (journal, check-ins, lists, settings) as one file. ${STANDALONE?"Keep a copy somewhere safe now and then.":"Useful as a backup and for moving to the app later."}</div></div><button type="button" class="btn ghost sm" data-act="export">Download</button></div>`:"";
   const demo=`<div class="setrow"><div><b>Demo mode</b><div class="muted small">${S.demo?"You're looking at invented entries. Your own data is untouched.":"Show invented entries instead of yours, to show Steady Days to friends. Nothing you do in demo mode is saved."}</div></div><button type="button" class="btn ${S.demo?"":"ghost "}sm" data-act="${S.demo?"demoexit":"demostart"}">${S.demo?(S.demoConfirm?"Tap again to exit":"Exit demo"):"Start demo"}</button></div>`;
   const arr=S.arrangeOpen?arrangePanel():`<div class="setrow"><div><b>Arrange Today</b><div class="muted small">Change the order of Today's blocks, or hide some.</div></div><button type="button" class="btn ghost sm" data-act="arrange">Arrange</button></div>`;
-  if(S.demo)return `<section class="block card settings"><div class="head"><h2>Settings</h2><button type="button" class="linkbtn" data-act="settings">Close</button></div>${arr}${demo}</section>`;
-  return `<section class="block card settings"><div class="head"><h2>Settings</h2><button type="button" class="linkbtn" data-act="settings">Close</button></div>${arr}${body}${data}${demo}</section>`;
+  if(S.demo)return `<section class="block card settings"><div class="head"><h2>Settings</h2><button type="button" class="linkbtn" data-act="settings">Close</button></div>${arr}${betaRow()}${demo}</section>`;
+  return `<section class="block card settings"><div class="head"><h2>Settings</h2><button type="button" class="linkbtn" data-act="settings">Close</button></div>${arr}${betaRow()}${body}${data}${demo}</section>`;
 }
 function pageHtml(){
   if(!SUBS[S.tab])return (V[S.tab]||V.today)();
   const sub=curSub(S.tab);
-  return `<div class="subnav" role="tablist" aria-label="Sections">${SUBS[S.tab].map(([k,l])=>`<button type="button" role="tab" data-sub="${k}" aria-selected="${sub===k}">${l}</button>`).join("")}</div>`+PAGES[S.tab+":"+sub]();
+  return `<div class="subnav" role="tablist" aria-label="Sections">${subsOf(S.tab).map(([k,l])=>`<button type="button" role="tab" data-sub="${k}" aria-selected="${sub===k}">${l}</button>`).join("")}</div>`+PAGES[S.tab+":"+sub]();
 }
 
 /* ---------- Reminders ---------- */
@@ -4155,6 +4233,19 @@ document.addEventListener("click",e=>{
   if(a==="addprojopen"){S.addProjOpen=true;render(true);return}
   if(a==="addproj"){S.addProj=b.dataset.p||null;S.addProjOpen=false;render(true);const i=document.getElementById("tttoday-new");if(i)i.focus();return}
   if(a==="runtips"){S.runTips=!S.runTips;render(true);return}
+  if(a==="betaswitch"){const k=b.dataset.k,on=!betaOn(k);editSettings(st=>{st.beta={...(st.beta||{}),[k]:on}});toast(on?"Head Games is on. It's under Lists":"Head Games is off. Your stories are kept");return}
+  if(a==="hgstart"){hgStart();return}
+  if(a==="hgback"){hgStop();return}
+  if(a==="hgtwist"){hgTwist();if(S.hgEyes&&S.hgEyes.rang){S.hgEyes.rang=false;S.hgEyes.endAt=0}render(true);return}
+  if(a==="hgskip"){S.hgAfter=null;S.dropDraft={"hg-note":1};render(true);return}
+  if(a==="hgmins"){S.hgMins=+b.dataset.n;try{localStorage.setItem("sd-hgmins",S.hgMins)}catch(_){}render(true);return}
+  if(a==="hgnext"){const L=hgOrder(),cur=hgScene(),i=L.findIndex(x=>x.id===cur.id);S.hgStory=null;S.hgPick=L[(i+1)%L.length].id;render(true);return}
+  if(a==="hgopen"){S.hgOpen=S.hgOpen===id?null:id;S.hgDel=null;render(true);return}
+  if(a==="hgcont"||a==="hgplay"){S.hgAfter=null;if(a==="hgcont")S.hgStory=id;else{S.hgStory=null;S.hgPick=id}S.hgOpen=null;render(true);window.scrollTo(0,0);return}
+  if(a==="hgdone"){editDoc("headgames",d=>{const x=d.items.find(y=>y.id===id);if(x)x.done=!x.done});if(S.hgStory===id){S.hgStory=null;render(true)}return}
+  if(a==="hgadd"){S.hgAdd=!S.hgAdd;S.dropDraft={"hg-title":1,"hg-setup":1};render(true);if(S.hgAdd){const t=document.getElementById("hg-title");if(t)t.focus()}return}
+  if(a==="hgdel"){if(S.hgDel!==id){S.hgDel=id;render(true);return}const i=hgItems().findIndex(x=>x.id===id);if(i<0)return;const it=hgItems()[i];S.hgDel=null;S.hgOpen=null;if(S.hgStory===id)S.hgStory=null;
+    editDoc("headgames",d=>{const k=d.items.findIndex(x=>x.id===id);if(k>=0)d.items.splice(k,1)});pushUndo({kind:"doc",doc:"headgames",item:it,index:i,label:it.type==="own"?"Deleted an opening":"Deleted a story"});toast("Deleted");return}
   if(a==="qquick"){S.qQuick=!S.qQuick;render(true);if(S.qQuick)setTimeout(()=>{const t=document.getElementById("qa-text");if(t)t.focus()},0);return}
   if(a==="qnext"){S.qShift=(S.qShift||0)+1;render(true);return}
   if(a==="qfav"){editDoc("quotes",d=>{const x=(d.items||[]).find(y=>y.id===id);if(x)x.fav=!x.fav});return}
@@ -4477,6 +4568,13 @@ document.addEventListener("submit",e=>{
   if(f==="bladd"){const t=v("bl-new"),ty=v("bl-type")||"book";if(!t)return;clear("bl-new");editDoc("backlog",d=>{d.items.unshift({id:uid(),type:ty,title:t,status:"someday",added:today()})});toast("Added to your backlog")}
   if(f==="remind"){const tid=form.dataset.id,pid=form.dataset.pid,val=v("rem-at");if(!val)return;const at=new Date(val);if(isNaN(at)){toast("Pick a date and time");return}S.remOpen=null;if(S.backNote){S.tNoteOpen=S.backNote;S.backNote=null}
     call("update_task",{task_id:tid,task:{id:tid,projectId:pid,remindAt:at.toISOString()},client_timezone:TZ}).then(()=>{toast(`Reminder set for ${at.toLocaleString("en-GB",{weekday:"short",hour:"2-digit",minute:"2-digit"})}`);ttLoadAll()}).catch(e=>toast(ttErrToast(e)));return}
+  if(f==="hgsave"){const A=S.hgAfter;if(!A)return;const text=((document.getElementById("hg-note")||{}).value||"").trim(),T=today();const note=text?[{date:T,text}]:[];
+    S.hgAfter=null;S.dropDraft={"hg-note":1};
+    if(A.story)editDoc("headgames",d=>{const x=d.items.find(y=>y.id===A.id);if(x){x.notes=[...(x.notes||[]),...note];x.last=T}});
+    else{const nid=uid();editDoc("headgames",d=>{d.items=[...(d.items||[]),{id:nid,type:"story",from:A.id,emoji:A.emoji||"",title:A.title,setup:A.setup,ask:A.ask||"",notes:note,started:T,last:T}]})}
+    toast("Saved. Pick it up any night");return}
+  if(f==="hgown"){const g=x=>((document.getElementById(x)||{}).value||"").trim();const title=g("hg-title"),setup=g("hg-setup");if(!title||!setup){toast("Add a title and an opening");return}
+    const nid=uid();S.hgAdd=false;S.hgStory=null;S.hgPick=nid;S.dropDraft={"hg-title":1,"hg-setup":1};editDoc("headgames",d=>{d.items=[...(d.items||[]),{id:nid,type:"own",title,setup,added:today()}]});toast("Saved. It's ready to play");window.scrollTo(0,0);return}
   if(f==="qadd"||f==="qedit"){const P=f==="qadd"?"qa":"qe";const g=x=>(document.getElementById(P+"-"+x)||{}).value||"";
     let text=g("text").trim(),from=g("from").trim(),by=g("by").trim();if(!text){toast("Add the line first");return}
     if(!from&&!by){const r=qParse(text);text=r.text;from=r.from;by=r.by}else text=qParse(text).text||text;
@@ -4651,7 +4749,7 @@ async function connectDb(){
       S.settingsReady=true;render();
     },()=>{S.settingsReady=true;render()});
     col.doc("study").onSnapshot(snap=>{S.study=snap.exists?snap.data():{};render()},()=>{});
-    ["wish","backlog","vision","visionimg","bucket","dreams","longterm","groceries","trips","notes","jpdeep","media","dates","apps","quotes"].forEach(id=>col.doc(id).onSnapshot(snap=>{
+    ["wish","backlog","vision","visionimg","bucket","dreams","longterm","groceries","trips","notes","jpdeep","media","dates","apps","quotes","headgames"].forEach(id=>col.doc(id).onSnapshot(snap=>{
       /* an empty answer from the local cache isn't trusted: it may just not have synced yet */
       if(!S.docReady[id]&&snap.fromCache&&!snap.exists)return;
       if(!pending[id]&&!inflight[id]&&!debounced[id]){const d=snap.exists?snap.data():null;S[id]={...(S.docReady[id]?S[id]:{}),...(d||{}),items:(d&&d.items)||[]};
