@@ -81,14 +81,21 @@ export function parseBunproDue(j) {
 }
 
 export async function fetchBunpro(token, fetchImpl = fetch) {
-  /* the site sends "Token token=…"; accept the whole header, just the value, or a Bearer token */
+  /* Preferred: the long-lived token from bunpro.jp → Settings → API, with Bunpro's API-token flag (it doesn't expire every 2 weeks).
+     Still accepted: the website's own token ("Token token=…"), which does expire. */
   const t = String(token).trim().replace(/^Bearer\s+/i, "");
-  const tries = /^Token\s/i.test(t) ? [t] : /^token=/i.test(t) ? [`Token ${t}`] : [`Token token=${t}`, `Bearer ${t}`];
+  const base = "https://api.bunpro.jp/api/frontend/user/due";
+  const flag = base + "?dangerously_authenticate_using_api_token=true";
+  const v = t.replace(/^Token\s+token=/i, "").replace(/^token=/i, "");
+  const tries = /^Token\s|^token=/i.test(t)
+    ? [[base, /^Token\s/i.test(t) ? t : `Token ${t}`], [flag, `Bearer ${v}`]]
+    : [[flag, `Bearer ${v}`], [flag, `Token token=${v}`], [base, `Token token=${v}`], [base, `Bearer ${v}`]];
   let r;
-  for (const auth of tries) {
-    r = await fetchImpl("https://api.bunpro.jp/api/frontend/user/due", {headers: {Authorization: auth, accept: "application/json"}});
+  for (const [url, auth] of tries) {
+    r = await fetchImpl(url, {headers: {Authorization: auth, accept: "application/json"}});
     if (r.status !== 401 && r.status !== 403) break;
   }
+  if (r.status === 429) throw Object.assign(new Error("Bunpro asked us to slow down"), {code: "unavailable"});
   if (r.status === 401 || r.status === 403) throw Object.assign(new Error("Bunpro refused the token"), {code: "bad-token"});
   if (!r.ok) throw Object.assign(new Error(`Bunpro ${r.status}`), {code: "unavailable"});
   const j = await r.json();
