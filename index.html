@@ -6,8 +6,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<script src="shim.js?v=20261224181707"></script>
-<script type="module" src="boot.js?v=20261224181707"></script>
+<script src="shim.js?v=20261224182800"></script>
+<script type="module" src="boot.js?v=20261224182800"></script>
 <style>
 #sd-gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:var(--bg,#EEF1EA)}
 #sd-gate[hidden]{display:none}
@@ -3304,18 +3304,18 @@ function studyAsk(){if(!window.__sdStudy||S.demo)return;const age=S.study&&S.stu
 function studyToday(){if(isPastView())return "";studyAsk();if(!studyOn())return `<section class="card study"><div class="head"><span class="eyebrow">🈴 Japanese</span></div>${jpToday()}</section>`;const {wk,bp}=S.study;
   const hm=t=>new Date(t).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
   const wkTxt=!wk?"":wk.vacation?"WaniKani on vacation":wk.reviews||wk.lessons?`<b>${wk.reviews}</b> review${wk.reviews===1?"":"s"}${wk.lessons?` · ${wk.lessons} lesson${wk.lessons===1?"":"s"}`:""}`:`All done${wk.next&&Date.parse(wk.next)>Date.now()?` · next ${hm(wk.next)}`:""}`;
-  const bpTxt=!bp?"":bp.reviews?`<b>${bp.reviews}</b> review${bp.reviews===1?"":"s"}`:"All done";
+  const bpTxt=!bp?"":bp.vacation?"Bunpro on holiday":bp.reviews?`<b>${bp.reviews}</b> review${bp.reviews===1?"":"s"}`:"All done";
   /* work noticed today: WaniKani counts it exactly, Bunpro from the queue going down */
   const fresh=S.study.day===today();const wkDone=fresh&&wk&&+wk.doneToday||0,bpDone=fresh&&bp&&+bp.doneToday||0;
   const tick=n=>n?`<span class="sttick" title="Reviews done today">✓ ${n} done today</span>`:"";
   if((wkDone||bpDone)&&dayReady(today()))setTimeout(()=>{const d=getDay(today()),st=d.study||{};if((st.wk||0)!==wkDone||(st.bp||0)!==bpDone)editDay(today(),x=>{x.study={wk:wkDone,bp:bpDone}},{silent:true})},0);
-  const clear=(!wk||wk.vacation||!(wk.reviews||wk.lessons))&&(!bp||!bp.reviews);const worked=wkDone||bpDone;
+  const clear=(!wk||wk.vacation||!(wk.reviews||wk.lessons))&&(!bp||bp.vacation||!bp.reviews);const worked=wkDone||bpDone;
   return `<section class="card study${clear?" clear":""}"><div class="head"><span class="eyebrow">🈴 Japanese${clear?" · caught up 🌿":worked?" · studied today ✓":""}</span><span class="topmeta">${wk&&wk.level?`<span class="mono muted small">Level ${wk.level}</span>`:""}<button type="button" class="linkbtn subtle tiny" data-act="studyrefresh" ${S.studyBusy?"disabled":""} title="Check again now">${S.studyBusy?"Checking…":`updated ${hm(S.study.at)} ↻`}</button></span></div>
     ${wk?`<div class="strow"><span class="fl">WaniKani</span><span class="fv">${wkTxt}${tick(wkDone)}</span></div><div class="chips stlinks">${[["dashboard","Home"],["subjects/extra_study?queue_type=recent_lessons","Recent lessons"],wk.mistakes?["subjects/extra_study?queue_type=recent_mistakes",`Recent mistakes · ${wk.mistakes}`]:null,["subjects/review",`Reviews${wk.reviews?` · ${wk.reviews}`:""}`]].filter(Boolean).map(([u,n])=>`<a class="chip" href="https://www.wanikani.com/${u}" target="_blank" rel="noopener">${n}</a>`).join("")}</div>`:""}
     ${bp?`<div class="strow"><span class="fl">Bunpro</span><span class="fv">${bpTxt}${tick(bpDone)}</span></div><div class="chips stlinks">${[["dashboard","Home"],["reviews?only_review=grammar",`Grammar review${bp.grammar?` · ${bp.grammar}`:""}`],["reviews?only_review=vocab",`Vocabulary review${bp.vocab?` · ${bp.vocab}`:""}`]].map(([u,n])=>`<a class="chip" href="https://bunpro.jp/${u}" target="_blank" rel="noopener">${n}</a>`).join("")}</div>`:""}${jpToday()}</section>`}
 const STUDY_ERR={"no-token":"not connected","bad-token":"token not accepted — add a fresh one","unavailable":"didn't answer last time"};
 function studyRow(){if(!window.__sdStudy)return "";const E=(S.study&&S.study.errors)||{};const one=(n,k,ok)=>`${n}: ${E[k]?(STUDY_ERR[E[k]]||E[k])+(E[k+"Msg"]&&E[k]!=="no-token"?` (${esc(E[k+"Msg"])})`:""):ok?"connected":"not connected"}`;
-  return `<div class="setrow"><div><b>Japanese study</b><div class="muted small">${one("WaniKani","wk",S.study.wk)} · ${one("Bunpro","bp",S.study.bp)}${S.study.at?` · updated ${new Date(S.study.at).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})}`:""}</div>
+  return `<div class="setrow"><div><b>Japanese study</b><div class="muted small">${one("WaniKani","wk",S.study.wk)}${S.study.wk&&S.study.wk.vacation?" (on vacation)":""} · ${one("Bunpro","bp",S.study.bp)}${S.study.bp&&S.study.bp.vacation?" (on holiday)":S.study.bp&&S.study.bp.userShape?" (holiday mode not visible yet)":""}${S.study.at?` · updated ${new Date(S.study.at).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})}`:""}</div>
     <div class="muted small">Counts refresh every 30 minutes and show on Today. Tokens live in GitHub secrets (WANIKANI_TOKEN, BUNPRO_TOKEN). For Bunpro, use the token from bunpro.jp → Settings → API: it doesn't expire.</div></div><button type="button" class="btn ghost sm" data-act="studyrefresh" ${S.studyBusy?"disabled":""}>${S.studyBusy?"Checking…":"Refresh"}</button></div>`}
 /* ---------- Photos on tasks and notes: shrunk in the browser, stored privately, tracked so the cost stays visible ---------- */
 const MEDIA_CAP=1024*1024*1024;            /* 1 GB: uploads stop here */

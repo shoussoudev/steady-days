@@ -65,7 +65,7 @@ function studyLine(st) {
   if (!st || !st.at || Date.now() - Date.parse(st.at) > 6 * 3600e3) return "";
   const bits = [];
   if (st.wk && !st.wk.vacation && (st.wk.reviews || st.wk.lessons)) bits.push(`WaniKani ${st.wk.reviews || 0} reviews${st.wk.lessons ? `, ${st.wk.lessons} lessons` : ""}`);
-  if (st.bp && st.bp.reviews) bits.push(`Bunpro ${st.bp.reviews}`);
+  if (st.bp && !st.bp.vacation && st.bp.reviews) bits.push(`Bunpro ${st.bp.reviews}`);
   return bits.length ? "🈴 " + bits.join(" · ") : "";
 }
 /* birthdays and dates: a line on the day and a week ahead */

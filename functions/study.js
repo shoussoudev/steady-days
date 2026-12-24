@@ -80,6 +80,24 @@ export function parseBunproDue(j) {
   return out;
 }
 
+/* finds a holiday / vacation flag anywhere in the first two levels; null if Bunpro doesn't say */
+export function bunproHoliday(j) {
+  const seen = [];
+  const look = (o, depth) => {
+    if (!o || typeof o !== "object" || depth > 2) return;
+    for (const [k, v] of Object.entries(o)) {
+      if (/vacation|holiday/i.test(k)) {
+        if (typeof v === "boolean") seen.push(v);
+        else if (v == null || v === "") seen.push(false);
+        else if (typeof v === "string" || typeof v === "number") seen.push(!/^(false|0|off|none)$/i.test(String(v)));
+        else if (typeof v === "object") { const on = v.active ?? v.enabled ?? v.on ?? v.is_active; if (typeof on === "boolean") seen.push(on); else look(v, depth + 1); }
+      } else if (v && typeof v === "object" && !Array.isArray(v)) look(v, depth + 1);
+    }
+  };
+  look(j, 0);
+  return seen.length ? seen.some(Boolean) : null;
+}
+
 export async function fetchBunpro(token, fetchImpl = fetch) {
   /* Preferred: the long-lived token from bunpro.jp → Settings → API, with Bunpro's API-token flag (it doesn't expire every 2 weeks).
      Still accepted: the website's own token ("Token token=…"), which does expire. */
@@ -90,9 +108,10 @@ export async function fetchBunpro(token, fetchImpl = fetch) {
   const tries = /^Token\s|^token=/i.test(t)
     ? [[base, /^Token\s/i.test(t) ? t : `Token ${t}`], [flag, `Bearer ${v}`]]
     : [[flag, `Bearer ${v}`], [flag, `Token token=${v}`], [base, `Token token=${v}`], [base, `Bearer ${v}`]];
-  let r;
-  for (const [url, auth] of tries) {
-    r = await fetchImpl(url, {headers: {Authorization: auth, accept: "application/json"}});
+  let r, used = tries[0];
+  for (const tr of tries) {
+    used = tr;
+    r = await fetchImpl(tr[0], {headers: {Authorization: tr[1], accept: "application/json"}});
     if (r.status !== 401 && r.status !== 403) break;
   }
   if (r.status === 429) throw Object.assign(new Error("Bunpro asked us to slow down"), {code: "unavailable"});
@@ -100,5 +119,20 @@ export async function fetchBunpro(token, fetchImpl = fetch) {
   if (!r.ok) throw Object.assign(new Error(`Bunpro ${r.status}`), {code: "unavailable"});
   const j = await r.json();
   const d = j && j.data && typeof j.data === "object" ? j.data : j;
-  return {...parseBunproDue(j), shape: d && typeof d === "object" ? Object.keys(d).slice(0, 12) : []};
+  const out = {...parseBunproDue(j), shape: d && typeof d === "object" ? Object.keys(d).slice(0, 12) : []};
+  /* holiday mode lives on the user, not on the due counts: ask once, and never fail the counts over it */
+  let hol = bunproHoliday(j);
+  if (hol == null) for (const path of ["/user", "/user/me", "/users/me"]) {
+    try {
+      const u = used[0].replace("/user/due", path);
+      const ru = await fetchImpl(u, {headers: {Authorization: used[1], accept: "application/json"}});
+      if (!ru.ok) continue;
+      const ju = await ru.json();
+      hol = bunproHoliday(ju);
+      if (hol == null) out.userShape = Object.keys((ju && ju.data && typeof ju.data === "object" ? ju.data : ju) || {}).slice(0, 30);
+      break;
+    } catch (_) { /* ignore */ }
+  }
+  if (hol != null) out.vacation = hol;
+  return out;
 }
