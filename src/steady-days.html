@@ -153,6 +153,7 @@ button.hwd{font:inherit;font-size:.76rem;color:inherit;background:none;cursor:po
 .hgtime{display:grid;gap:6px}.hgtime .seg button{flex:1;padding:9px 4px;min-height:40px}.hglist .hgstory{flex-wrap:wrap}.hgmore{flex-basis:100%;display:grid;gap:10px;padding-bottom:6px}.hgnotes{list-style:none;margin:0;padding:0;display:grid;gap:6px}.hgnotes .mono{white-space:nowrap}
 .hgdark{position:fixed;inset:0;z-index:80;background:#050706;color:#6F7D74;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 30vh) 28px calc(env(safe-area-inset-bottom,0px) + 40px)}
 .hgline{margin:0;max-width:22em;text-align:center;font-family:var(--f-serif,Georgia,serif);font-size:1.2rem;line-height:1.5}.hgbtns{display:flex;gap:14px}.hgbtns button{font:inherit;color:#6F7D74;background:none;border:1px solid #26302A;border-radius:14px;min-height:56px;min-width:124px;padding:0 20px;cursor:pointer}.hgbtns button:focus-visible{outline:2px solid #6F7D74;outline-offset:3px}
+.stholiday{margin-top:6px;align-items:center}
 .qrow{display:flex;gap:8px}.qrow input{flex:1;min-width:0}.qempty{padding:0 4px}
 .wease{display:flex;gap:8px;align-items:center;margin-top:2px}
 .hwstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:6px 0}.hwd{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 0;border-radius:10px;border:1px solid var(--line);font-size:.72rem}
@@ -3274,7 +3275,13 @@ function csAct(a,b){const k=b.dataset.k;
 /* ---------- Japanese study: counts come from the server (WaniKani + Bunpro), refreshed every 30 minutes ---------- */
 const studyOn=()=>!!(S.study&&S.study.at&&(S.study.wk||S.study.bp));
 function studyAsk(){if(!window.__sdStudy||S.demo)return;const age=S.study&&S.study.at?Date.now()-Date.parse(S.study.at):1e12;if(age<10*60e3||Date.now()-(S.studyAsked||0)<5*60e3)return;S.studyAsked=Date.now();window.__sdStudy().catch(()=>{})}
-function studyToday(){if(isPastView())return "";studyAsk();if(!studyOn())return `<section class="card study"><div class="head"><span class="eyebrow">🈴 Japanese</span></div>${jpToday()}</section>`;const {wk,bp}=S.study;
+function studyToday(){if(isPastView())return "";studyAsk();if(!studyOn())return `<section class="card study"><div class="head"><span class="eyebrow">🈴 Japanese</span></div>${jpToday()}</section>`;
+  /* "on holiday": what the service reports, or your own switch in Settings */
+  /* holiday mode freezes the queue: if new reviews turn up, the holiday is over, so the switch turns itself off */
+  {const H0=S.settings.studyHoliday||{},B=S.settings.studyHolBase||{};const back=["wk","bp"].filter(k=>H0[k]&&S.study[k]&&!S.study[k].vacation&&(+S.study[k].reviews||0)>(+B[k]||0));
+    if(back.length&&!S.holClearing){S.holClearing=true;setTimeout(()=>{editSettings(st=>{const h={...(st.studyHoliday||{})};back.forEach(k=>delete h[k]);st.studyHoliday=h});S.holClearing=false;
+      toast(`${back.map(k=>k==="wk"?"WaniKani":"Bunpro").join(" and ")} ${back.length>1?"have":"has"} new reviews, so holiday mode is off`)},0)}}
+  const H=S.settings.studyHoliday||{};const wk=S.study.wk&&{...S.study.wk,vacation:S.study.wk.vacation||!!H.wk},bp=S.study.bp&&{...S.study.bp,vacation:S.study.bp.vacation||!!H.bp};
   const hm=t=>new Date(t).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
   const wkTxt=!wk?"":wk.vacation?"WaniKani on vacation":wk.reviews||wk.lessons?`<b>${wk.reviews}</b> review${wk.reviews===1?"":"s"}${wk.lessons?` · ${wk.lessons} lesson${wk.lessons===1?"":"s"}`:""}`:`All done${wk.next&&Date.parse(wk.next)>Date.now()?` · next ${hm(wk.next)}`:""}`;
   const bpTxt=!bp?"":bp.vacation?"Bunpro on holiday":bp.reviews?`<b>${bp.reviews}</b> review${bp.reviews===1?"":"s"}`:"All done";
@@ -3288,7 +3295,8 @@ function studyToday(){if(isPastView())return "";studyAsk();if(!studyOn())return 
     ${bp?`<div class="strow"><span class="fl">Bunpro</span><span class="fv">${bpTxt}${tick(bpDone)}</span></div><div class="chips stlinks">${[["dashboard","Home"],["reviews?only_review=grammar",`Grammar review${bp.grammar?` · ${bp.grammar}`:""}`],["reviews?only_review=vocab",`Vocabulary review${bp.vocab?` · ${bp.vocab}`:""}`]].map(([u,n])=>`<a class="chip" href="https://bunpro.jp/${u}" target="_blank" rel="noopener">${n}</a>`).join("")}</div>`:""}${jpToday()}</section>`}
 const STUDY_ERR={"no-token":"not connected","bad-token":"token not accepted — add a fresh one","unavailable":"didn't answer last time"};
 function studyRow(){if(!window.__sdStudy)return "";const E=(S.study&&S.study.errors)||{};const one=(n,k,ok)=>`${n}: ${E[k]?(STUDY_ERR[E[k]]||E[k])+(E[k+"Msg"]&&E[k]!=="no-token"?` (${esc(E[k+"Msg"])})`:""):ok?"connected":"not connected"}`;
-  return `<div class="setrow"><div><b>Japanese study</b><div class="muted small">${one("WaniKani","wk",S.study.wk)}${S.study.wk&&S.study.wk.vacation?" (on vacation)":""} · ${one("Bunpro","bp",S.study.bp)}${S.study.bp&&S.study.bp.vacation?" (on holiday)":S.study.bp&&S.study.bp.userShape?" (holiday mode not visible yet)":""}${S.study.at?` · updated ${new Date(S.study.at).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})}`:""}</div>
+  return `<div class="setrow"><div><b>Japanese study</b><div class="muted small">${one("WaniKani","wk",S.study.wk)}${S.study.wk&&S.study.wk.vacation?" (on vacation)":""} · ${one("Bunpro","bp",S.study.bp)}${S.study.bp&&S.study.bp.vacation?" (on holiday)":""}${S.study.at?` · updated ${new Date(S.study.at).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})}`:""}</div>
+    <div class="chips stholiday"><span class="muted small">On holiday:</span><span class="muted small">(turns off by itself when new reviews appear)</span>${[["wk","WaniKani"],["bp","Bunpro"]].map(([k,n])=>`<button type="button" class="chip" data-act="studyhol" data-k="${k}" aria-pressed="${!!(S.settings.studyHoliday||{})[k]}">🏖 ${n}</button>`).join("")}</div>
     <div class="muted small">Counts refresh every 30 minutes and show on Today. Tokens live in GitHub secrets (WANIKANI_TOKEN, BUNPRO_TOKEN). For Bunpro, use the token from bunpro.jp → Settings → API: it doesn't expire.</div></div><button type="button" class="btn ghost sm" data-act="studyrefresh" ${S.studyBusy?"disabled":""}>${S.studyBusy?"Checking…":"Refresh"}</button></div>`}
 /* ---------- Photos on tasks and notes: shrunk in the browser, stored privately, tracked so the cost stays visible ---------- */
 const MEDIA_CAP=1024*1024*1024;            /* 1 GB: uploads stop here */
@@ -4219,6 +4227,9 @@ document.addEventListener("click",e=>{
   if(a==="hgadd"){S.hgAdd=!S.hgAdd;S.dropDraft={"hg-title":1,"hg-setup":1};render(true);if(S.hgAdd){const t=document.getElementById("hg-title");if(t)t.focus()}return}
   if(a==="hgdel"){if(S.hgDel!==id){S.hgDel=id;render(true);return}const i=hgItems().findIndex(x=>x.id===id);if(i<0)return;const it=hgItems()[i];S.hgDel=null;S.hgOpen=null;if(S.hgStory===id)S.hgStory=null;
     editDoc("headgames",d=>{const k=d.items.findIndex(x=>x.id===id);if(k>=0)d.items.splice(k,1)});pushUndo({kind:"doc",doc:"headgames",item:it,index:i,label:it.type==="own"?"Deleted an opening":"Deleted a story"});toast("Deleted");return}
+  if(a==="studyhol"){const k=b.dataset.k,n=k==="wk"?"WaniKani":"Bunpro";const on=!(S.settings.studyHoliday||{})[k];
+    const cur=S.study&&S.study[k]?+S.study[k].reviews||0:0;
+    editSettings(st=>{st.studyHoliday={...(st.studyHoliday||{}),[k]:on};st.studyHolBase={...(st.studyHolBase||{}),[k]:cur}});toast(on?`${n} on holiday: left out of your counts and the morning reminder`:`${n} back on`);return}
   if(a==="qquick"){S.qQuick=!S.qQuick;render(true);if(S.qQuick)setTimeout(()=>{const t=document.getElementById("qa-text");if(t)t.focus()},0);return}
   if(a==="qnext"){S.qShift=(S.qShift||0)+1;render(true);return}
   if(a==="qfav"){editDoc("quotes",d=>{const x=(d.items||[]).find(y=>y.id===id);if(x)x.fav=!x.fav});return}

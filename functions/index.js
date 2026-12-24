@@ -125,7 +125,11 @@ export const tick = onSchedule({schedule: "every 5 minutes", region: REGION, tim
       if (st.nudgeOn !== false && inWindow && srv.lastNudge !== now.date) {
         const rem = await db.doc(`users/${uid}/docs/reminder__next`).get();
         const sd = await db.doc(`users/${uid}/docs/study`).get();
-        await sendTo(uid, tokens, {...nudgeMessage(rem.exists ? rem.data() : null, now.date, sd.exists ? sd.data() : null, dl), tag: "nudge"});
+        /* your own "on holiday" switches in the app win over what the services report */
+        const study = sd.exists ? {...sd.data()} : null, hol = st.studyHoliday || {};
+        const base = st.studyHolBase || {};
+        if (study) for (const k of ["wk", "bp"]) if (hol[k] && study[k] && (+study[k].reviews || 0) <= (+base[k] || 0)) study[k] = {...study[k], vacation: true};
+        await sendTo(uid, tokens, {...nudgeMessage(rem.exists ? rem.data() : null, now.date, study, dl), tag: "nudge"});
         patch.lastNudge = now.date; patch.lastDates = now.date;
         await logServer(uid, {nudge_sent: 1});
       } else if (st.nudgeOn === false && inWindow && dl.length && srv.lastDates !== now.date) {
