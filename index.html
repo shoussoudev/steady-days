@@ -6,8 +6,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<script src="shim.js?v=20261224184122"></script>
-<script type="module" src="boot.js?v=20261224184122"></script>
+<script src="shim.js?v=20261226131550"></script>
+<script type="module" src="boot.js?v=20261226131550"></script>
 <style>
 #sd-gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:var(--bg,#EEF1EA)}
 #sd-gate[hidden]{display:none}
@@ -181,6 +181,10 @@ button.hwd{font:inherit;font-size:.76rem;color:inherit;background:none;cursor:po
 .hgdark{position:fixed;inset:0;z-index:80;background:#050706;color:#6F7D74;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 30vh) 28px calc(env(safe-area-inset-bottom,0px) + 40px)}
 .hgline{margin:0;max-width:22em;text-align:center;font-family:var(--f-serif,Georgia,serif);font-size:1.2rem;line-height:1.5}.hgbtns{display:flex;gap:14px}.hgbtns button{font:inherit;color:#6F7D74;background:none;border:1px solid #26302A;border-radius:14px;min-height:56px;min-width:124px;padding:0 20px;cursor:pointer}.hgbtns button:focus-visible{outline:2px solid #6F7D74;outline-offset:3px}
 .stholiday{margin-top:6px;align-items:center}
+.micwrap{position:relative;flex:1;min-width:0;display:flex}.micwrap textarea{flex:1;width:100%;padding-right:46px}.micbtn{position:absolute;right:6px;top:6px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card,#fff);font-size:1rem;cursor:pointer;z-index:1}
+.micbtn[aria-pressed="true"]{background:#d0623f;color:#fff;border-color:#d0623f;animation:micp 1.4s ease-in-out infinite}@keyframes micp{50%{box-shadow:0 0 0 6px rgba(208,98,63,.18)}}textarea.micon{border-color:#d0623f}
+.rjournal{align-items:flex-start}.rjournal textarea{font:inherit;padding:8px 46px 8px 10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;resize:vertical}.jwords{white-space:pre-line}
+.treeimg{display:flex;flex-direction:column;align-items:center;gap:8px}.treeimg img{width:min(320px,90%);border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.12)}
 .qrow{display:flex;gap:8px}.qrow input{flex:1;min-width:0}.qempty{padding:0 4px}
 .wease{display:flex;gap:8px;align-items:center;margin-top:2px}
 .hwstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:6px 0}.hwd{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 0;border-radius:10px;border:1px solid var(--line);font-size:.72rem}
@@ -1706,8 +1710,29 @@ function ateCard(){
     ${mealPlanBits()}
   </section>`;
 }
+/* ---------- Voice: speak into a journal field (the phone's own speech recognition; nothing is recorded or sent by the app) ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const voiceOk=()=>!!SR&&STANDALONE;
+const micBtn=id=>voiceOk()?`<button type="button" class="micbtn" data-act="mic" data-t="${id}" aria-pressed="${S.micFor===id}" aria-label="${S.micFor===id?"Stop dictating":"Speak instead of typing"}" title="${S.micFor===id?"Listening… tap to stop":"Speak instead of typing"}">${S.micFor===id?"■":"🎙"}</button>`:"";
+function micStop(){const m=S.mic;S.mic=null;S.micFor=null;try{m&&m.stop()}catch(_){}document.querySelectorAll(".micbtn").forEach(b=>{b.setAttribute("aria-pressed","false");b.textContent="🎙"});document.querySelectorAll(".micon").forEach(e=>e.classList.remove("micon"))}
+function micStart(id){if(!SR){toast("Speaking isn't available in this browser. Your keyboard's 🎤 key works too");return}
+  micStop();const el=document.getElementById(id);if(!el)return;
+  const r=new SR();r.lang=(S.settings.voiceLang||navigator.language||"en-GB");r.interimResults=true;r.continuous=true;
+  const base=el.value.replace(/\s+$/,"");let committed=base;
+  /* the page may redraw while you talk: always write into the field as it is now */
+  const cur=()=>document.getElementById(id)||el;
+  const push=v=>{const el=cur();el.value=v;el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}))};
+  r.onresult=e=>{let fin="",tmp="";for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=t;else tmp+=t}
+    /* each pause ends a sentence: speech recognition rarely adds full stops itself */
+    if(fin){const t=fin.trim();if(!t)return;if(committed&&committed!==base&&!/[.!?,;:\n]\s*$/.test(committed))committed+=".";
+      const sep=committed&&!/[\s\n]$/.test(committed)?" ":"";const cap=!committed||/[.!?\n]\s*$/.test(committed);committed+=sep+(cap?t.charAt(0).toUpperCase()+t.slice(1):t);push(committed)}
+    else cur().value=committed+(tmp?(committed?" ":"")+tmp:"")};
+  r.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed")toast("The microphone is blocked. Allow it for this site in your browser settings");else if(e.error!=="no-speech"&&e.error!=="aborted")toast("Couldn't hear that: "+e.error)};
+  r.onend=()=>{if(S.mic===r){if(committed&&committed!==base&&!/[.!?]\s*$/.test(committed))committed+=".";push(committed);micStop()}};
+  try{r.start()}catch(e){toast("Couldn't start the microphone");return}
+  S.mic=r;S.micFor=id;const b=document.querySelector(`.micbtn[data-t="${id}"]`);if(b){b.setAttribute("aria-pressed","true");b.textContent="■"}el.classList.add("micon");el.focus()}
 function reflectCard(d,past){
-  if(!past&&dayFold("reflect")){const g=(d.gratitude||[]).filter(x=>x&&x.trim()).length,done=g||d.proud||d.next||d.better;return foldRow("reflect","Reflect",done?"Started ✓":"Tonight: grateful, proud, next time","","Open")}
+  if(!past&&dayFold("reflect")){const g=(d.gratitude||[]).filter(x=>x&&x.trim()).length,done=g||d.proud||d.next||d.better||String(d.journal||"").trim();return foldRow("reflect","Reflect",done?"Started ✓":"Tonight: grateful, proud, next time","","Open")}
   const g=d.gratitude||["","",""];const last=g.reduce((m,x,i)=>x&&x.trim()?i:m,-1);
   const shown=Math.min(3,Math.max(1,last+1,S.gratShow||1));
   return `<section class="block card reflect">
@@ -1715,6 +1740,7 @@ function reflectCard(d,past){
     ${shown<3?`<div class="rrow"><span></span><button type="button" class="linkbtn" data-act="gratmore">+ another</button></div>`:""}
     <label class="rrow"><span>Proud of</span><input type="text" id="proud" data-act="proud" placeholder="Something I did, big or small" value="${esc(d.proud||"")}" autocomplete="off"></label>
     <label class="rrow"><span>Next time</span><input type="text" id="better" data-act="better" placeholder="One thing I'd do differently" value="${esc(d.better||"")}" autocomplete="off"></label>
+    <div class="rrow rjournal"><span>In my words</span><div class="micwrap"><textarea id="journal-text" data-act="journal" rows="${Math.min(10,Math.max(3,String(d.journal||"").split("\n").length+1))}" placeholder="${voiceOk()?"Write, or tap 🎙 and talk about your day":"Anything about today, as much or as little as you like"}">${esc(d.journal||"")}</textarea>${micBtn("journal-text")}</div></div>
     ${therapyBlock(d)}
   </section>`;
 }
@@ -1723,7 +1749,7 @@ function therapyBlock(d){
   if(!isOpen("therapy"))return `<div class="rrow"><span></span><button type="button" class="linkbtn" data-act="unfold" data-k="therapy">${t?"Therapy session ✓ · show notes":"+ Therapy session"}</button></div>`;
   return `<div class="therapy">
     <div class="head"><span class="small"><b>Therapy session</b></span><button type="button" class="linkbtn" data-act="fold" data-k="therapy">Hide</button></div>
-    <textarea id="therapy-notes" data-act="tnotes" rows="4" placeholder="Notes from your session. Only you can see these.">${esc((t&&t.notes)||"")}</textarea>
+    <div class="micwrap"><textarea id="therapy-notes" data-act="tnotes" rows="4" placeholder="Notes from your session. Only you can see these.">${esc((t&&t.notes)||"")}</textarea>${micBtn("therapy-notes")}</div>
     ${t?`<div><button type="button" class="linkbtn subtle" data-act="therapyrm">${S.confirmTher?"Tap again to remove this session":"Remove session"}</button></div>`:""}
   </div>`;
 }
@@ -3032,7 +3058,7 @@ V.bucket=()=>{
 
 /* ---------- Dream journal: night dreams, noted before they fade ---------- */
 const D_TAGS=["vivid","recurring","lucid","nightmare","funny"];
-function dreamForm(){return `<form class="dform" data-form="dream"><textarea id="dream-text" rows="3" placeholder="What did you dream? Even a fragment helps."></textarea>
+function dreamForm(){return `<form class="dform" data-form="dream"><div class="micwrap">${micBtn("dream-text")}<textarea id="dream-text" rows="3" placeholder="What did you dream? Even a fragment helps."></textarea></div>
   <div class="addrow"><input type="date" id="dream-date" value="${today()}" aria-label="Night of"><button class="btn">Save dream</button></div>
   <div class="chips">${D_TAGS.map(t=>`<label class="chip tagchip"><input type="checkbox" name="dtag" value="${t}"> ${t}</label>`).join("")}</div></form>`}
 function dreamToday(){
@@ -3382,7 +3408,7 @@ function mediaToday(){if(isPastView()||!window.__sdMedia||!mItems().length)retur
   return `<section class="card foldrow"><span class="fl">📷 Monthly photo check</span><span class="fv">${mItems().length} photos · ${fmtMB(mBytes())} · ${mCost(mBytes())}${loose.length?` · ${loose.length} on finished things`:""}</span>
     <span class="btnrow"><button type="button" class="btn ghost sm" data-act="mreview">Review</button><button type="button" class="linkbtn subtle" data-act="mchecked">All good</button></span></section>`}
 /* ---------- Your tree: drawn from your own days. It grows, follows the seasons, and never wilts ---------- */
-const showedUp=d=>!!d&&!!(d.mood||String(d.note||"").trim()||(d.gratitude||[]).some(x=>String(x||"").trim())||Object.values(d.habits||{}).some(Boolean)
+const showedUp=d=>!!d&&!!(d.mood||String(d.note||"").trim()||String(d.journal||"").trim()||(d.gratitude||[]).some(x=>String(x||"").trim())||Object.values(d.habits||{}).some(Boolean)
   ||(d.body&&(!isRest(d.body.ex)||d.body.water!=null||d.body.fruit!=null))||(d.ate||[]).length||(d.meals||[]).length||(d.progress||[]).length||(d.workout&&d.workout.done)||(d.weight&&+d.weight.kg>0)||(d.top3||[]).some(x=>x&&(x.done||x.text))||(d.study&&(d.study.wk||d.study.bp)));
 function treeSeed(){const s=String(S.uid||"")+"|"+(S.settings.startDay||START_DAY);let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
 function rng(seed){let a=seed||1;return ()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -3446,11 +3472,32 @@ function ringsSVG(R){let rad=6;const cs=[];R.forEach((y,i)=>{const w=3+Math.roun
   const s=rad+4;return `<svg class="rings" style="width:${Math.min(220,Math.round(s*2*2.2))}px" viewBox="${100-s} ${100-s} ${s*2} ${s*2}" role="img" aria-label="${R.length} growth ring${R.length===1?"":"s"}"><circle cx="100" cy="100" r="${rad}" fill="#e3c9a3"/>${cs.join("")}<circle cx="100" cy="100" r="5" fill="#9c7650"/></svg>`}
 window.__sdTree={stats:()=>treeStats(),svg:(st,big)=>treeSVG(st,big)};
 function treeHeader(){const el=document.getElementById("mytree");if(!el)return;try{el.innerHTML=treeSVG(treeStats(),false)}catch(_){}}
+/* ---------- My tree as a picture: drawn on a canvas so it can be saved or shared ---------- */
+async function treeImage(){const st=treeStats();const svgEl=document.querySelector(".treebig svg");if(!svgEl){toast("Open your tree first");return}
+  const cs=getComputedStyle(document.documentElement);const acc=cs.getPropertyValue("--accent").trim()||"#3a6b4f";
+  const xml=new XMLSerializer().serializeToString(svgEl).replace(/var\(--accent\)/g,acc).replace(/<svg /,'<svg xmlns="http://www.w3.org/2000/svg" width="900" height="660" ');
+  const img=new Image();const url=URL.createObjectURL(new Blob([xml],{type:"image/svg+xml"}));
+  try{await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=url})}catch(_){toast("Couldn't draw the tree");return}finally{setTimeout(()=>URL.revokeObjectURL(url),1000)}
+  const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
+  const BG={spring:["#f4f8ee","#e3efd8"],summer:["#eef6ea","#d6ead0"],autumn:["#fbf2e6","#f0dcc2"],winter:["#f1f5f7","#dde7ec"]}[st.season]||["#f4f6f1","#e4ece0"];
+  const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,BG[0]);gr.addColorStop(1,BG[1]);g.fillStyle=gr;g.fillRect(0,0,W,H);
+  const serif='Georgia, "Times New Roman", serif',sans='-apple-system, "Segoe UI", Roboto, sans-serif';
+  g.fillStyle="#2f3b33";g.textAlign="center";g.font=`600 64px ${serif}`;g.fillText("My tree",W/2,150);
+  g.fillStyle="#5d6b62";g.font=`32px ${sans}`;g.fillText(new Date().toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"})+" · "+{spring:"spring",summer:"summer",autumn:"autumn",winter:"winter"}[st.season],W/2,205);
+  g.drawImage(img,(W-900)/2,260,900,660);
+  const rows=[["Height",`${st.age} day${st.age===1?"":"s"} in the forest`],["Leaves",`showed up ${st.shown60} of the last ${st.win} days`],["Roots",`steady habits on ${st.habitDays} of the last ${st.hw} days`],[st.season==="autumn"?"Fruit":"Blossoms",st.blooms?`${st.blooms} lived this year`:"still to come"]];
+  g.textAlign="left";rows.forEach(([k,v],i)=>{const y=1010+i*62;g.fillStyle="#7a877e";g.font=`600 24px ${sans}`;g.fillText(k.toUpperCase(),150,y);g.fillStyle="#2f3b33";g.font=`32px ${sans}`;g.fillText(v,360,y)});
+  g.textAlign="center";g.fillStyle="#8b978f";g.font=`26px ${sans}`;g.fillText("Steady Days 🌿",W/2,H-60);
+  c.toBlob(b=>{if(!b){toast("Couldn't make the picture");return}if(S.treeImg)URL.revokeObjectURL(S.treeImg.url);S.treeImg={url:URL.createObjectURL(b),blob:b};render(true)},"image/png")}
+async function treeShare(){const t=S.treeImg;if(!t)return;const name=`my-tree-${today()}.png`;
+  try{const f=new File([t.blob],name,{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"My tree"});return}}catch(e){if(e&&e.name==="AbortError")return}
+  const a=document.createElement("a");a.href=t.url;a.download=name;document.body.appendChild(a);a.click();a.remove();toast("Saved as "+name)}
 function treeSheet(){if(!S.treeOpen)return "";const st=treeStats(),R=ringYears();
   const line=(k,v)=>`<li><span class="eyebrow">${k}</span><span>${v}</span></li>`;
   return `<div class="modal" role="dialog" aria-modal="true" aria-label="Your tree"><button type="button" class="modal-bg" data-act="tree" aria-label="Close" tabindex="-1"></button><div class="modal-in"><section class="block card treesheet">
     <div class="head"><h2>Your tree</h2><button type="button" class="btn sm" data-act="tree">Done</button></div>
     <div class="treebig">${treeSVG(st,true)}</div>
+    ${S.treeImg?`<div class="treeimg"><img src="${S.treeImg.url}" alt="Your tree as a picture"><p class="muted small" style="margin:0">${STANDALONE?"":"Press and hold the picture to save it. "}</p><div class="btnrow">${STANDALONE?`<button type="button" class="btn" data-act="treeshare">${navigator.share?"Share or save":"Save picture"}</button>`:""}<button type="button" class="linkbtn subtle" data-act="treeimgclose">Close</button></div></div>`:`<div style="text-align:center"><button type="button" class="btn ghost sm" data-act="treeimg">📷 Save as a picture</button></div>`}
     <p class="muted small" style="margin:0;text-align:center">${{spring:"Spring: new leaves and blossoms.",summer:"Summer: full and green.",autumn:"Autumn: leaves turning, fruit for what you lived.",winter:"Winter: resting. Buds wait for spring."}[st.season]}</p>
     <ul class="treelegend">
       ${line("Height",`${st.age} day${st.age===1?"":"s"} in the forest`)}
@@ -3872,6 +3919,7 @@ function weekMoments(days){
     (d.gratitude||[]).forEach((g,i)=>{if(g&&g.trim())out.push({k,kind:"Grateful",text:g.trim()})});
     if(d.proud&&d.proud.trim())out.push({k,kind:"Proud",text:d.proud.trim()});
     if(d.note&&d.note.trim())out.push({k,kind:"Note",text:d.note.trim()});
+    if(d.journal&&d.journal.trim())out.push({k,kind:"In my words",text:d.journal.trim()});
   });
   return out;
 }
@@ -3929,7 +3977,7 @@ function recapPromptCard(){
 V.journal=()=>{
   const days=[...Array(14)].map((_,i)=>addDays(today(),i-13));
   const moodColor=v=>v?`var(${MOODS[v-1][2]})`:"var(--line)";
-  const entries=sortedDays().filter(d=>d.therapy||d.proud||d.better||d.mood||d.note||d.gratitude.some(Boolean)||(d.progress||[]).length||!isRest(bodyOf(d).ex)||(d.ate||[]).length);
+  const entries=sortedDays().filter(d=>d.therapy||d.proud||d.better||d.mood||d.note||String(d.journal||"").trim()||d.gratitude.some(Boolean)||(d.progress||[]).length||!isRest(bodyOf(d).ex)||(d.ate||[]).length);
   return `<section class="block card">
     <div class="head"><h2>Mood, last 14 days</h2><span class="eyebrow">Daily feeling</span></div>
     <div class="moodstrip">${days.map(k=>{const m=getDay(k).mood;return `<div title="${fmtDay(k)}: ${m?MOODS[m-1][1]:"no entry"}" style="height:${m?m*20:6}%;background:${moodColor(m)}"></div>`}).join("")}</div>
@@ -3937,7 +3985,7 @@ V.journal=()=>{
   </section>
   <section class="block card">
     <div class="head"><h2>Daily log</h2><span class="mono muted">${entries.length} days</span></div>
-    ${entries.length?entries.map(d=>`<div class="day"><div class="d"><i style="background:${moodColor(d.mood)}"></i>${fmtDay(d.date,{weekday:"long",day:"numeric",month:"long"})}${d.mood?" · "+MOODS[d.mood-1][1]:""}</div>${d.note?`<div>${esc(d.note)}</div>`:""}${d.gratitude.some(Boolean)?`<ul>${d.gratitude.filter(Boolean).map(g=>`<li>${esc(g)}</li>`).join("")}</ul>`:""}${d.proud?`<div>🌟 ${esc(d.proud)}</div>`:""}${d.better?`<div class="muted">Next time: ${esc(d.better)}</div>`:""}${d.therapy?`<div class="muted small">Therapy session</div>`:""}<div class="muted small">Exercise: ${esc(exLabel(bodyOf(d).ex))}</div>${(d.ate||[]).length?`<div class="muted small">Ate: ${d.ate.map(e=>esc(e.text)).join(", ")}</div>`:""}${(d.progress||[]).length?`<div class="muted small">Worked on: ${d.progress.map(e=>esc(projLabel(e.pid)||e.pname||"a project")).filter((v,i,a)=>a.indexOf(v)===i).join(", ")}</div>`:""}</div>`).join(""):`<p class="empty">Each day you log a feeling, three good things or project progress, it collects here.</p>`}
+    ${entries.length?entries.map(d=>`<div class="day"><div class="d"><i style="background:${moodColor(d.mood)}"></i>${fmtDay(d.date,{weekday:"long",day:"numeric",month:"long"})}${d.mood?" · "+MOODS[d.mood-1][1]:""}</div>${d.note?`<div>${esc(d.note)}</div>`:""}${String(d.journal||"").trim()?`<div class="jwords">${esc(d.journal.trim())}</div>`:""}${d.gratitude.some(Boolean)?`<ul>${d.gratitude.filter(Boolean).map(g=>`<li>${esc(g)}</li>`).join("")}</ul>`:""}${d.proud?`<div>🌟 ${esc(d.proud)}</div>`:""}${d.better?`<div class="muted">Next time: ${esc(d.better)}</div>`:""}${d.therapy?`<div class="muted small">Therapy session</div>`:""}<div class="muted small">Exercise: ${esc(exLabel(bodyOf(d).ex))}</div>${(d.ate||[]).length?`<div class="muted small">Ate: ${d.ate.map(e=>esc(e.text)).join(", ")}</div>`:""}${(d.progress||[]).length?`<div class="muted small">Worked on: ${d.progress.map(e=>esc(projLabel(e.pid)||e.pname||"a project")).filter((v,i,a)=>a.indexOf(v)===i).join(", ")}</div>`:""}</div>`).join(""):`<p class="empty">Each day you log a feeling, three good things or project progress, it collects here.</p>`}
   </section>`;
 };
 
@@ -4254,6 +4302,10 @@ document.addEventListener("click",e=>{
   if(a==="hgadd"){S.hgAdd=!S.hgAdd;S.dropDraft={"hg-title":1,"hg-setup":1};render(true);if(S.hgAdd){const t=document.getElementById("hg-title");if(t)t.focus()}return}
   if(a==="hgdel"){if(S.hgDel!==id){S.hgDel=id;render(true);return}const i=hgItems().findIndex(x=>x.id===id);if(i<0)return;const it=hgItems()[i];S.hgDel=null;S.hgOpen=null;if(S.hgStory===id)S.hgStory=null;
     editDoc("headgames",d=>{const k=d.items.findIndex(x=>x.id===id);if(k>=0)d.items.splice(k,1)});pushUndo({kind:"doc",doc:"headgames",item:it,index:i,label:it.type==="own"?"Deleted an opening":"Deleted a story"});toast("Deleted");return}
+  if(a==="mic"){const t=b.dataset.t;if(S.micFor===t)micStop();else micStart(t);return}
+  if(a==="treeimg"){treeImage();return}
+  if(a==="treeimgclose"){S.treeImg=null;render(true);return}
+  if(a==="treeshare"){treeShare();return}
   if(a==="studyhol"){const k=b.dataset.k,n=k==="wk"?"WaniKani":"Bunpro";const on=!(S.settings.studyHoliday||{})[k];
     const cur=S.study&&S.study[k]?+S.study[k].reviews||0:0;
     editSettings(st=>{st.studyHoliday={...(st.studyHoliday||{}),[k]:on};st.studyHolBase={...(st.studyHolBase||{}),[k]:cur}});toast(on?`${n} on holiday: left out of your counts and the morning reminder`:`${n} back on`);return}
@@ -4451,6 +4503,7 @@ document.addEventListener("input",e=>{
   if(b.dataset.act==="pnote"){const t=b.dataset.t,val=b.value;editSettings(st=>{st.pnotes=st.pnotes||{};if(val.trim())st.pnotes[t]={t:val,at:today()};else delete st.pnotes[t]},{silent:true})}
   if(b.dataset.act==="tnotes"){const val=b.value;editDay(vday(),d=>{if(val.trim()||d.therapy)d.therapy={...(d.therapy||{}),attended:true,notes:val}},{silent:true})}
   if(b.dataset.act==="proud")editDay(vday(),d=>{d.proud=b.value},{silent:true});
+  if(b.dataset.act==="journal")editDay(vday(),d=>{d.journal=b.value},{silent:true});
   if(b.dataset.act==="better")editDay(vday(),d=>{d.better=b.value},{silent:true});
   if(b.dataset.act==="grat")editDay(vday(),d=>{d.gratitude[+b.dataset.i]=b.value},{silent:true});
 });
