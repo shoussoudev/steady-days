@@ -6,8 +6,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<script src="shim.js?v=20261231133908"></script>
-<script type="module" src="boot.js?v=20261231133908"></script>
+<script src="shim.js?v=20261231141456"></script>
+<script type="module" src="boot.js?v=20261231141456"></script>
 <style>
 #sd-gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:var(--bg,#EEF1EA)}
 #sd-gate[hidden]{display:none}
@@ -186,7 +186,12 @@ button.hwd{font:inherit;font-size:.76rem;color:inherit;background:none;cursor:po
 .rjournal{align-items:flex-start}.rjournal textarea{font:inherit;padding:8px 46px 8px 10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;resize:vertical}.jwords{white-space:pre-line}
 .treeimg{display:flex;flex-direction:column;align-items:center;gap:8px}.treeimg img{width:min(320px,90%);border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.12)}
 .plday{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}.plday:first-child{border-top:0;margin-top:0;padding-top:0}.plday.past summary{cursor:pointer;list-style:none;opacity:.6}.plpast{padding-left:10px;border-left:2px solid var(--line);margin-top:6px}.plpast .plday:first-child{border-top:0;margin-top:0;padding-top:0}.plday.past summary::-webkit-details-marker{display:none}.plday.past summary::before{content:"▸";margin-right:2px;opacity:.7}.plday.past[open] summary::before{content:"▾"}.plhead{display:flex;gap:8px;align-items:baseline}
-.pladd input{flex:1;min-width:0}.pltime{width:52px;flex:none;border:0;background:none;color:var(--muted);text-align:left;padding:4px 0;cursor:pointer;font:inherit}
+.plday .plhead{align-items:center}.pllbl{flex:none;min-width:84px}.pladd{display:flex;flex:1;min-width:0;gap:4px;align-items:center}
+.pladd input{flex:1;min-width:0;padding:5px 10px!important;min-height:0!important;height:32px;font-size:14px;background:transparent!important;border:1px solid transparent!important;border-radius:8px}
+.pladd input:hover,.pladd input:focus{border-color:var(--line)!important;background:var(--soft,rgba(127,127,127,.08))!important}
+.pladdbtn{flex:none;width:30px;height:30px;border-radius:8px;border:0;background:none;color:var(--muted);font-size:16px;cursor:pointer;opacity:0;transition:opacity .15s}.pladd:focus-within .pladdbtn,.pladd input:not(:placeholder-shown)+.pladdbtn{opacity:1}
+.plday .list{margin-top:2px}.plday .list li{padding:4px 0;min-height:0}.pltime.notime{opacity:.35}.plday{padding-top:4px!important;margin-top:4px!important}
+.pltime{width:52px;flex:none;border:0;background:none;color:var(--muted);text-align:left;padding:4px 0;cursor:pointer;font:inherit}
 .pledit{flex-wrap:wrap;gap:6px}.pledit select,.pledit input{min-width:0;width:auto!important;flex:1 1 28%}.plfoot{display:flex;flex-direction:column;gap:10px;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
 .pltools{display:flex;flex-direction:column;gap:6px}.pldraft{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:10px;background:var(--soft,rgba(127,127,127,.08))}
 .qrow{display:flex;gap:8px}.qrow input{flex:1;min-width:0}.qempty{padding:0 4px}
@@ -3767,17 +3772,16 @@ Reply with JSON only: an array of {"day": number (1-based), "time": "HH:MM" or "
     S.trDraft={id:t.id,state:rows.length?"ready":"error",rows,err:rows.length?"":"Claude didn't suggest anything. Try again, or add a few words about what you like."}}
   catch(e){S.trDraft={id:t.id,state:"error",err:PRETTY_ERR[e&&e.code]||"Something went wrong. Try again in a moment."}}
   render(true)}
-function tripPlanHtml(t,days){const plan=t.plan||[];const dayLbl=(k,i)=>`Day ${i+1} · ${fmtDay(k,{weekday:"short",day:"numeric",month:"short"})}`;
+function tripPlanHtml(t,days){const plan=t.plan||[];const dayLbl=(k,i)=>fmtDay(k,{weekday:"short",day:"numeric",month:"short"});
   const row=x=>S.trPlEdit===x.id?`<li class="pledit"><select data-act="trplday" data-trip="${t.id}" data-id="${x.id}" aria-label="Day"><option value="">Any day</option>${days.map((k,i)=>`<option value="${k}" ${x.day===k?"selected":""}>${dayLbl(k,i)}</option>`).join("")}</select><input type="time" value="${esc(x.time||"")}" data-act="trpltime" data-trip="${t.id}" data-id="${x.id}" aria-label="Time"><select data-act="trplkind" data-trip="${t.id}" data-id="${x.id}" aria-label="Kind">${[["place","📍 Place"],["booking","🎫 Booking"],["note","Note"]].map(([v,l])=>`<option value="${v}" ${x.kind===v?"selected":""}>${l}</option>`).join("")}</select><button type="button" class="btn sm" data-act="trpledit" data-id="">Done</button></li>`
-    :`<li><button type="button" class="pltime mono small" data-act="trpledit" data-id="${x.id}" title="Change the day, time or kind">${x.time?esc(x.time):"··"}</button><span class="grow">${{booking:"🎫 ",place:"📍 ",note:""}[x.kind]||""}${inl("trplan",x.id,t.id,x.text,"")}</span><button type="button" class="x" data-act="trplandel" data-trip="${t.id}" data-id="${x.id}" aria-label="Remove">×</button></li>`;
+    :`<li><button type="button" class="pltime mono small${x.time?"":" notime"}" data-act="trpledit" data-id="${x.id}" title="Change the day, time or kind" aria-label="${x.time?"Change time":"Set a time or move"}">${x.time?esc(x.time):"＋"}</button><span class="grow">${{booking:"🎫 ",place:"📍 ",note:""}[x.kind]||""}${inl("trplan",x.id,t.id,x.text,"")}</span><button type="button" class="x" data-act="trplandel" data-trip="${t.id}" data-id="${x.id}" aria-label="Remove">×</button></li>`;
   const block=(k,label)=>{const L=plan.filter(x=>(x.day||"")===k).sort(plSort);const fid="pla-"+(k||"any");
-    const body=`${L.length?`<ul class="list">${L.map(row).join("")}</ul>`:""}
-      <form class="addrow pladd" data-form="trplanday" data-id="${t.id}" data-day="${k}"><input type="text" id="${fid}" placeholder="${L.length?"Add more":"e.g. 10:00 Old town walk; lunch at the market; sunset"}" autocomplete="off" aria-label="Add to ${label}"><button class="btn ghost sm">Add</button></form>`;
-    const head=`<b class="small">${label}</b>${L.length?`<span class="muted small">${L.length}</span>`:""}`;
-    /* days already behind you fold away; open one if you need to look back (stays open until you close it) */
-    return `<div class="plday"><div class="plhead">${head}</div>${body}</div>`};
+    /* one line per day: the date, then a slim add box (Enter adds; ";" adds several) */
+    const add=`<form class="pladd" data-form="trplanday" data-id="${t.id}" data-day="${k}"><input type="text" id="${fid}" placeholder="${L.length?"Add…":k?"Add plans…":"Add ideas…"}" title="Several at once with ; — put a time first, e.g. 10:00 walk; lunch" autocomplete="off" aria-label="Add to ${label}"><button class="pladdbtn" aria-label="Add">＋</button></form>`;
+    const head=`<b class="small pllbl">${label}</b>`,body=L.length?`<ul class="list">${L.map(row).join("")}</ul>`:"";
+    return `<div class="plday"><div class="plhead">${head}${add}</div>${body}</div>`};
   const D=S.trDraft&&S.trDraft.id===t.id?S.trDraft:null;
-  const draft=!SAMPLE?"":D&&D.state==="loading"?`<p class="muted small">Claude is drafting your days…</p>`:D&&D.state==="ready"?`<div class="pldraft"><b class="small">Claude's suggestions</b><ul class="list">${D.rows.map((r,i)=>`<li><input type="checkbox" class="check" data-act="trdraftrow" data-i="${i}" ${r.on?"checked":""} aria-label="Keep"><span class="mono muted small" style="width:96px;flex:none">${r.day?`Day ${days.indexOf(r.day)+1}`:"Any day"}${r.time?" "+r.time:""}</span><span class="grow">${{booking:"🎫 ",place:"📍 ",note:""}[r.kind]||""}${esc(r.text)}</span></li>`).join("")}</ul><div class="btnrow"><button type="button" class="btn" data-act="trdraftadd" data-id="${t.id}">Add ${D.rows.filter(r=>r.on).length}</button><button type="button" class="linkbtn subtle" data-act="trdraftcancel">Cancel</button></div></div>`
+  const draft=!SAMPLE?"":D&&D.state==="loading"?`<p class="muted small">Claude is drafting your days…</p>`:D&&D.state==="ready"?`<div class="pldraft"><b class="small">Claude's suggestions</b><ul class="list">${D.rows.map((r,i)=>`<li><input type="checkbox" class="check" data-act="trdraftrow" data-i="${i}" ${r.on?"checked":""} aria-label="Keep"><span class="mono muted small" style="width:96px;flex:none">${r.day?fmtDay(r.day,{weekday:"short",day:"numeric"}):"Any day"}${r.time?" "+r.time:""}</span><span class="grow">${{booking:"🎫 ",place:"📍 ",note:""}[r.kind]||""}${esc(r.text)}</span></li>`).join("")}</ul><div class="btnrow"><button type="button" class="btn" data-act="trdraftadd" data-id="${t.id}">Add ${D.rows.filter(r=>r.on).length}</button><button type="button" class="linkbtn subtle" data-act="trdraftcancel">Cancel</button></div></div>`
     :`<div class="pltools">${D&&D.state==="error"?`<p class="small" style="margin:0">${esc(D.err)}</p>`:""}<input type="text" id="trdraft-wish" data-act="trdraftwish" value="${esc(S.trDraftWish||"")}" placeholder="What you're into (optional): food, beaches, slow mornings…" aria-label="What you'd like"><button type="button" class="btn ghost sm" data-act="trdraft" data-id="${t.id}">✨ Draft my days with Claude</button></div>`;
   const paste=S.trPaste===t.id?`<form class="gimport" data-form="trplanpaste" data-id="${t.id}"><label class="small muted" for="trpaste">Paste or write the whole plan. Start each day with “Day 1”, a weekday or a date; put a time first if there is one.</label>
       <textarea id="trpaste" rows="7" placeholder="Day 1&#10;14:00 Check in at the hotel · ref 7KQ2&#10;Dinner by the harbour&#10;Day 2: 9am boat trip; beach; 20:00 dinner at Nikos"></textarea><div class="btnrow"><button class="btn">Add to the plan</button><button type="button" class="linkbtn subtle" data-act="trpaste" data-id="${t.id}">Cancel</button></div></form>`
