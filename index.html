@@ -6,8 +6,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<script src="shim.js?v=20261231133301"></script>
-<script type="module" src="boot.js?v=20261231133301"></script>
+<script src="shim.js?v=20261231133908"></script>
+<script type="module" src="boot.js?v=20261231133908"></script>
 <style>
 #sd-gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:var(--bg,#EEF1EA)}
 #sd-gate[hidden]{display:none}
@@ -185,7 +185,7 @@ button.hwd{font:inherit;font-size:.76rem;color:inherit;background:none;cursor:po
 .micbtn[aria-pressed="true"]{background:#d0623f;color:#fff;border-color:#d0623f;animation:micp 1.4s ease-in-out infinite}@keyframes micp{50%{box-shadow:0 0 0 6px rgba(208,98,63,.18)}}textarea.micon{border-color:#d0623f}
 .rjournal{align-items:flex-start}.rjournal textarea{font:inherit;padding:8px 46px 8px 10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;resize:vertical}.jwords{white-space:pre-line}
 .treeimg{display:flex;flex-direction:column;align-items:center;gap:8px}.treeimg img{width:min(320px,90%);border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.12)}
-.plday{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}.plday:first-child{border-top:0;margin-top:0;padding-top:0}.plday.past summary{cursor:pointer;list-style:none;opacity:.6}.plday.past summary::-webkit-details-marker{display:none}.plday.past summary::before{content:"▸";margin-right:2px;opacity:.7}.plday.past[open] summary::before{content:"▾"}.plhead{display:flex;gap:8px;align-items:baseline}
+.plday{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}.plday:first-child{border-top:0;margin-top:0;padding-top:0}.plday.past summary{cursor:pointer;list-style:none;opacity:.6}.plpast{padding-left:10px;border-left:2px solid var(--line);margin-top:6px}.plpast .plday:first-child{border-top:0;margin-top:0;padding-top:0}.plday.past summary::-webkit-details-marker{display:none}.plday.past summary::before{content:"▸";margin-right:2px;opacity:.7}.plday.past[open] summary::before{content:"▾"}.plhead{display:flex;gap:8px;align-items:baseline}
 .pladd input{flex:1;min-width:0}.pltime{width:52px;flex:none;border:0;background:none;color:var(--muted);text-align:left;padding:4px 0;cursor:pointer;font:inherit}
 .pledit{flex-wrap:wrap;gap:6px}.pledit select,.pledit input{min-width:0;width:auto!important;flex:1 1 28%}.plfoot{display:flex;flex-direction:column;gap:10px;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
 .pltools{display:flex;flex-direction:column;gap:6px}.pldraft{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:10px;background:var(--soft,rgba(127,127,127,.08))}
@@ -3775,7 +3775,6 @@ function tripPlanHtml(t,days){const plan=t.plan||[];const dayLbl=(k,i)=>`Day ${i
       <form class="addrow pladd" data-form="trplanday" data-id="${t.id}" data-day="${k}"><input type="text" id="${fid}" placeholder="${L.length?"Add more":"e.g. 10:00 Old town walk; lunch at the market; sunset"}" autocomplete="off" aria-label="Add to ${label}"><button class="btn ghost sm">Add</button></form>`;
     const head=`<b class="small">${label}</b>${L.length?`<span class="muted small">${L.length}</span>`:""}`;
     /* days already behind you fold away; open one if you need to look back (stays open until you close it) */
-    if(k&&k<today()){const ok="pld-"+t.id+k;return `<details class="plday past" data-fold="${ok}" ${S.plOpen&&S.plOpen[ok]?"open":""}><summary class="plhead">${head}<span class="muted tiny">done</span></summary>${body}</details>`}
     return `<div class="plday"><div class="plhead">${head}</div>${body}</div>`};
   const D=S.trDraft&&S.trDraft.id===t.id?S.trDraft:null;
   const draft=!SAMPLE?"":D&&D.state==="loading"?`<p class="muted small">Claude is drafting your days…</p>`:D&&D.state==="ready"?`<div class="pldraft"><b class="small">Claude's suggestions</b><ul class="list">${D.rows.map((r,i)=>`<li><input type="checkbox" class="check" data-act="trdraftrow" data-i="${i}" ${r.on?"checked":""} aria-label="Keep"><span class="mono muted small" style="width:96px;flex:none">${r.day?`Day ${days.indexOf(r.day)+1}`:"Any day"}${r.time?" "+r.time:""}</span><span class="grow">${{booking:"🎫 ",place:"📍 ",note:""}[r.kind]||""}${esc(r.text)}</span></li>`).join("")}</ul><div class="btnrow"><button type="button" class="btn" data-act="trdraftadd" data-id="${t.id}">Add ${D.rows.filter(r=>r.on).length}</button><button type="button" class="linkbtn subtle" data-act="trdraftcancel">Cancel</button></div></div>`
@@ -3783,7 +3782,10 @@ function tripPlanHtml(t,days){const plan=t.plan||[];const dayLbl=(k,i)=>`Day ${i
   const paste=S.trPaste===t.id?`<form class="gimport" data-form="trplanpaste" data-id="${t.id}"><label class="small muted" for="trpaste">Paste or write the whole plan. Start each day with “Day 1”, a weekday or a date; put a time first if there is one.</label>
       <textarea id="trpaste" rows="7" placeholder="Day 1&#10;14:00 Check in at the hotel · ref 7KQ2&#10;Dinner by the harbour&#10;Day 2: 9am boat trip; beach; 20:00 dinner at Nikos"></textarea><div class="btnrow"><button class="btn">Add to the plan</button><button type="button" class="linkbtn subtle" data-act="trpaste" data-id="${t.id}">Cancel</button></div></form>`
     :`<button type="button" class="linkbtn subtle tiny" data-act="trpaste" data-id="${t.id}">📋 Paste a whole plan</button>`;
-  return `${days.length?days.map((k,i)=>block(k,dayLbl(k,i))).join("")+block("",days.length?"Any day / ideas":"Ideas"):`<p class="muted small" style="margin:0">Add dates above to plan day by day.</p>${block("","Ideas")}`}
+  /* days already behind you are grouped in one fold; open it to look back (stays open until you close it) */
+  const tk=today(),past=days.filter(k=>k<tk),ok="pld-"+t.id,np=plan.filter(x=>x.day&&x.day<tk).length;
+  const pastHtml=past.length?`<details class="plday past" data-fold="${ok}" ${S.plOpen&&S.plOpen[ok]?"open":""}><summary class="plhead"><b class="small">Past days</b><span class="muted small">${past.length} day${past.length>1?"s":""}${np?` · ${np} plan${np>1?"s":""}`:""}</span></summary><div class="plpast">${past.map(k=>block(k,dayLbl(k,days.indexOf(k)))).join("")}</div></details>`:"";
+  return `${days.length?pastHtml+days.filter(k=>k>=tk).map(k=>block(k,dayLbl(k,days.indexOf(k)))).join("")+block("",days.length?"Any day / ideas":"Ideas"):`<p class="muted small" style="margin:0">Add dates above to plan day by day.</p>${block("","Ideas")}`}
     <div class="plfoot">${paste}${draft}</div>`}
 function tripPage(t){
   const st=trStatus(t),days=t.start&&t.end&&nights(t)<=60?[...Array(nights(t)+1)].map((_,i)=>addDays(t.start,i)):[];
