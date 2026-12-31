@@ -6,8 +6,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<script src="shim.js?v=20261226131550"></script>
-<script type="module" src="boot.js?v=20261226131550"></script>
+<script src="shim.js?v=20261231133039"></script>
+<script type="module" src="boot.js?v=20261231133039"></script>
 <style>
 #sd-gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:var(--bg,#EEF1EA)}
 #sd-gate[hidden]{display:none}
@@ -185,6 +185,10 @@ button.hwd{font:inherit;font-size:.76rem;color:inherit;background:none;cursor:po
 .micbtn[aria-pressed="true"]{background:#d0623f;color:#fff;border-color:#d0623f;animation:micp 1.4s ease-in-out infinite}@keyframes micp{50%{box-shadow:0 0 0 6px rgba(208,98,63,.18)}}textarea.micon{border-color:#d0623f}
 .rjournal{align-items:flex-start}.rjournal textarea{font:inherit;padding:8px 46px 8px 10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;resize:vertical}.jwords{white-space:pre-line}
 .treeimg{display:flex;flex-direction:column;align-items:center;gap:8px}.treeimg img{width:min(320px,90%);border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.plday{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}.plday:first-child{border-top:0;margin-top:0;padding-top:0}.plhead{display:flex;gap:8px;align-items:baseline}
+.pladd input{flex:1;min-width:0}.pltime{width:52px;flex:none;border:0;background:none;color:var(--muted);text-align:left;padding:4px 0;cursor:pointer;font:inherit}
+.pledit{flex-wrap:wrap;gap:6px}.pledit select,.pledit input{min-width:0;width:auto!important;flex:1 1 28%}.plfoot{display:flex;flex-direction:column;gap:10px;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.pltools{display:flex;flex-direction:column;gap:6px}.pldraft{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:10px;background:var(--soft,rgba(127,127,127,.08))}
 .qrow{display:flex;gap:8px}.qrow input{flex:1;min-width:0}.qempty{padding:0 4px}
 .wease{display:flex;gap:8px;align-items:center;margin-top:2px}
 .hwstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:6px 0}.hwd{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 0;border-radius:10px;border:1px solid var(--line);font-size:.72rem}
@@ -3732,6 +3736,51 @@ function tripToday(){if(isPastView())return "";const T=today();
   const d=dayNum(soon.start)-dayNum(T),left=(soon.todos||[]).filter(x=>!trTodoDone(x)).length;
   return `<button type="button" class="card foldrow" data-act="tropen" data-id="${soon.id}" data-go2="1"><span class="fl">${esc(soon.emoji||"🧳")} ${esc(soon.title)}</span><span class="fv">${isVisit(soon)?"arrive":""} in ${d} day${d===1?"":"s"}${left?` · ${left} to-do${left>1?"s":""}`:""}${(soon.pack||[]).length?` · ${packPct(soon)}% ${isVisit(soon)?"ready":"packed"}`:""}</span><span class="fa">Open</span></button>`}
 function trSource(){const id=ttOn()&&ttMap().travel;const L=id&&S.tt.lists[id];if(!L||L.err||S.trips.imported)return null;return L}
+/* ---------- Trip plan, day by day: type a whole day at once, paste a full plan, or let Claude draft one ---------- */
+const PL_KIND=t=>/\b(flight|train|bus|coach|ferry|ref|booking|booked|reservation|confirmation|check[- ]?in|check[- ]?out|hotel|airbnb|hostel|ticket|tickets|pick[- ]?up)\b|✈|🎫/i.test(t)?"booking":/^note\s*[:\-]/i.test(t)?"note":"place";
+function plItem(raw){let t=String(raw||"").replace(/^\s*(?:[-*•·▪◦–]|\d+[.)]\s)\s*/,"").trim();if(!t)return null;let time="";
+  const m=/^(\d{1,2})(?:[:hH.](\d{2})\s*(am|pm)?|\s*(am|pm))\s*[-–—:,]?\s*(.+)$/i.exec(t);
+  if(m){let h=+m[1];const mi=m[2]?+m[2]:0,ap=(m[3]||m[4]||"").toLowerCase();if(ap==="pm"&&h<12)h+=12;if(ap==="am"&&h===12)h=0;if(h<24&&mi<60){time=String(h).padStart(2,"0")+":"+String(mi).padStart(2,"0");t=m[5].trim()}}
+const tx=t.replace(/^note\s*[:\-]\s*/i,"");return {text:tx.charAt(0).toUpperCase()+tx.slice(1),time,kind:PL_KIND(t)}}
+const WD=["sun","mon","tue","wed","thu","fri","sat"];
+/* "Day 2: …", "Saturday", "Sat 3 Jan", "3 Jan" start a day; the lines under it (or after the colon, split by ;) are its plans */
+function planParse(text,days){const out=[];let cur="";const mon="jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec";
+  String(text||"").split(/\r?\n/).forEach(line=>{let L=line.trim();if(!L)return;let rest=null;
+    let m=/^(?:day|jour|d[ií]a|tag)\s*(\d{1,2})\b\s*[:.\-–—)]?\s*(.*)$/i.exec(L);
+    if(m){const i=+m[1]-1;cur=days[i]||"";rest=m[2]}
+    else if((m=new RegExp(`^(mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun)(?:day|nesday|urday|sday)?\\.?\\s*(\\d{1,2})?(?:\\s*(?:${mon})[a-z]*)?\\.?\\s*(?:[:\\-–—]\\s*(.*)|$)`,"i").exec(L))){
+      const wd=WD.indexOf(m[1].slice(0,3).toLowerCase()),dn=m[2]?+m[2]:0;cur=days.find(k=>(dn?+k.slice(8)===dn:true)&&new Date(k+"T12:00:00").getDay()===wd)||days.find(k=>new Date(k+"T12:00:00").getDay()===wd)||"";rest=m[3]||""}
+    else if((m=new RegExp(`^(\\d{1,2})\\s*(?:${mon})[a-z]*\\.?\\s*(?:[:\\-–—]\\s*(.*)|$)`,"i").exec(L))){cur=days.find(k=>+k.slice(8)===+m[1])||"";rest=m[2]||""}
+    else if(/^(?:any day|ideas?|anytime|whenever)\s*[:\-–—]?\s*(.*)$/i.test(L)){cur="";rest=L.replace(/^(?:any day|ideas?|anytime|whenever)\s*[:\-–—]?\s*/i,"")}
+    else rest=L;
+    String(rest||"").split(";").forEach(x=>{const it=plItem(x);if(it)out.push({...it,day:cur})})});
+  return out}
+const plSort=(a,b)=>(a.time||"99").localeCompare(b.time||"99");
+async function planDraft(t,days){if(!SAMPLE)return;S.trDraft={id:t.id,state:"loading"};render(true);
+  const have=(t.plan||[]).map(x=>`${x.day?days.indexOf(x.day)+1:"any"}: ${x.time||""} ${x.text}`).join("\n");
+  const prompt=`You plan a relaxed, realistic ${isVisit(t)?"stay with visitors at home":"trip"}: ${t.title}${t.place?` in ${t.place}`:""}, ${days.length} day${days.length===1?"":"s"}${days.length?` (${days.map((k,i)=>`day ${i+1} = ${fmtDay(k,{weekday:"long",day:"numeric",month:"long"})}`).join(", ")})`:""}.
+${(S.trDraftWish||"").trim()?`What they'd like: ${S.trDraftWish.trim()}\n`:""}${have?`Already planned (keep these, don't repeat them):\n${have}\n`:""}
+Suggest 2 to 4 things per day: real, specific places or activities, a meal spot now and then, sensible order, travel time in mind, and lighter first and last days. Keep each under 60 characters.
+Reply with JSON only: an array of {"day": number (1-based), "time": "HH:MM" or "", "text": string, "kind": "place" | "booking" | "note"}.`;
+  try{const out=await SAMPLE.json(prompt,{modelTier:"default"});
+    const rows=(Array.isArray(out)?out:[]).filter(x=>x&&x.text).map(x=>({on:true,day:days[(+x.day||0)-1]||"",time:/^\d{2}:\d{2}$/.test(x.time||"")?x.time:"",text:String(x.text).slice(0,120),kind:["place","booking","note"].includes(x.kind)?x.kind:"place"}));
+    S.trDraft={id:t.id,state:rows.length?"ready":"error",rows,err:rows.length?"":"Claude didn't suggest anything. Try again, or add a few words about what you like."}}
+  catch(e){S.trDraft={id:t.id,state:"error",err:PRETTY_ERR[e&&e.code]||"Something went wrong. Try again in a moment."}}
+  render(true)}
+function tripPlanHtml(t,days){const plan=t.plan||[];const dayLbl=(k,i)=>`Day ${i+1} · ${fmtDay(k,{weekday:"short",day:"numeric",month:"short"})}`;
+  const row=x=>S.trPlEdit===x.id?`<li class="pledit"><select data-act="trplday" data-trip="${t.id}" data-id="${x.id}" aria-label="Day"><option value="">Any day</option>${days.map((k,i)=>`<option value="${k}" ${x.day===k?"selected":""}>${dayLbl(k,i)}</option>`).join("")}</select><input type="time" value="${esc(x.time||"")}" data-act="trpltime" data-trip="${t.id}" data-id="${x.id}" aria-label="Time"><select data-act="trplkind" data-trip="${t.id}" data-id="${x.id}" aria-label="Kind">${[["place","📍 Place"],["booking","🎫 Booking"],["note","Note"]].map(([v,l])=>`<option value="${v}" ${x.kind===v?"selected":""}>${l}</option>`).join("")}</select><button type="button" class="btn sm" data-act="trpledit" data-id="">Done</button></li>`
+    :`<li><button type="button" class="pltime mono small" data-act="trpledit" data-id="${x.id}" title="Change the day, time or kind">${x.time?esc(x.time):"··"}</button><span class="grow">${{booking:"🎫 ",place:"📍 ",note:""}[x.kind]||""}${inl("trplan",x.id,t.id,x.text,"")}</span><button type="button" class="x" data-act="trplandel" data-trip="${t.id}" data-id="${x.id}" aria-label="Remove">×</button></li>`;
+  const block=(k,label)=>{const L=plan.filter(x=>(x.day||"")===k).sort(plSort);const fid="pla-"+(k||"any");
+    return `<div class="plday"><div class="plhead"><b class="small">${label}</b>${L.length?`<span class="muted small">${L.length}</span>`:""}</div>${L.length?`<ul class="list">${L.map(row).join("")}</ul>`:""}
+      <form class="addrow pladd" data-form="trplanday" data-id="${t.id}" data-day="${k}"><input type="text" id="${fid}" placeholder="${L.length?"Add more":"e.g. 10:00 Old town walk; lunch at the market; sunset"}" autocomplete="off" aria-label="Add to ${label}"><button class="btn ghost sm">Add</button></form></div>`};
+  const D=S.trDraft&&S.trDraft.id===t.id?S.trDraft:null;
+  const draft=!SAMPLE?"":D&&D.state==="loading"?`<p class="muted small">Claude is drafting your days…</p>`:D&&D.state==="ready"?`<div class="pldraft"><b class="small">Claude's suggestions</b><ul class="list">${D.rows.map((r,i)=>`<li><input type="checkbox" class="check" data-act="trdraftrow" data-i="${i}" ${r.on?"checked":""} aria-label="Keep"><span class="mono muted small" style="width:96px;flex:none">${r.day?`Day ${days.indexOf(r.day)+1}`:"Any day"}${r.time?" "+r.time:""}</span><span class="grow">${{booking:"🎫 ",place:"📍 ",note:""}[r.kind]||""}${esc(r.text)}</span></li>`).join("")}</ul><div class="btnrow"><button type="button" class="btn" data-act="trdraftadd" data-id="${t.id}">Add ${D.rows.filter(r=>r.on).length}</button><button type="button" class="linkbtn subtle" data-act="trdraftcancel">Cancel</button></div></div>`
+    :`<div class="pltools">${D&&D.state==="error"?`<p class="small" style="margin:0">${esc(D.err)}</p>`:""}<input type="text" id="trdraft-wish" data-act="trdraftwish" value="${esc(S.trDraftWish||"")}" placeholder="What you're into (optional): food, beaches, slow mornings…" aria-label="What you'd like"><button type="button" class="btn ghost sm" data-act="trdraft" data-id="${t.id}">✨ Draft my days with Claude</button></div>`;
+  const paste=S.trPaste===t.id?`<form class="gimport" data-form="trplanpaste" data-id="${t.id}"><label class="small muted" for="trpaste">Paste or write the whole plan. Start each day with “Day 1”, a weekday or a date; put a time first if there is one.</label>
+      <textarea id="trpaste" rows="7" placeholder="Day 1&#10;14:00 Check in at the hotel · ref 7KQ2&#10;Dinner by the harbour&#10;Day 2: 9am boat trip; beach; 20:00 dinner at Nikos"></textarea><div class="btnrow"><button class="btn">Add to the plan</button><button type="button" class="linkbtn subtle" data-act="trpaste" data-id="${t.id}">Cancel</button></div></form>`
+    :`<button type="button" class="linkbtn subtle tiny" data-act="trpaste" data-id="${t.id}">📋 Paste a whole plan</button>`;
+  return `${days.length?days.map((k,i)=>block(k,dayLbl(k,i))).join("")+block("",days.length?"Any day / ideas":"Ideas"):`<p class="muted small" style="margin:0">Add dates above to plan day by day.</p>${block("","Ideas")}`}
+    <div class="plfoot">${paste}${draft}</div>`}
 function tripPage(t){
   const st=trStatus(t),days=t.start&&t.end&&nights(t)<=60?[...Array(nights(t)+1)].map((_,i)=>addDays(t.start,i)):[];
   const todos=(t.todos||[]).slice().sort((a,b)=>(+b.daysBefore||0)-(+a.daysBefore||0));const pack=t.pack||[];const plan=(t.plan||[]).slice().sort((a,b)=>((a.day||"9")+(a.time||"")).localeCompare((b.day||"9")+(b.time||"")));
@@ -3756,10 +3805,7 @@ function tripPage(t){
     <form class="addrow" data-form="trpack" data-id="${t.id}"><input type="text" id="pk-new" placeholder="${isVisit(t)?"e.g. Fresh sheets on the bed":"Add something to pack"}" autocomplete="off"><button class="btn">Add</button></form>
     <div class="chips"><span class="muted small">Add a set</span>${Object.keys(isVisit(t)?VISIT_TEMPLATES:PACK_TEMPLATES).map(k=>`<button type="button" class="chip" data-act="trtpl" data-id="${t.id}" data-k="${esc(k)}">+ ${esc(k)}</button>`).join("")}${trItems().filter(x=>x.id!==t.id&&isVisit(x)===isVisit(t)&&(x.pack||[]).length).slice(0,2).map(x=>`<button type="button" class="chip" data-act="trcopy" data-id="${t.id}" data-from="${x.id}">Copy from ${esc(x.title)}</button>`).join("")}</div>
     ${pack.some(x=>x.done)?`<div><button type="button" class="linkbtn subtle" data-act="trunpack" data-id="${t.id}">${isVisit(t)?"Untick all (for next time)":"Untick all (for the trip home)"}</button></div>`:""}`)}
-  ${sec("plan","Plan","",`
-    ${plan.length?`<ul class="list">${plan.map(x=>`<li><span class="mono muted small" style="width:86px;flex:none">${x.day?fmtDay(x.day,{weekday:"short",day:"numeric"}):"Any day"}${x.time?` ${esc(x.time)}`:""}</span><span class="grow">${{booking:"🎫 ",place:"📍 ",note:""}[x.kind]||""}${inl("trplan",x.id,t.id,x.text,"")}</span><button type="button" class="x" data-act="trplandel" data-trip="${t.id}" data-id="${x.id}" aria-label="Remove">×</button></li>`).join("")}</ul>`:`<p class="muted small" style="margin:0">Places to see, bookings (times, confirmation codes, links) and notes, day by day.</p>`}
-    <form class="dform" data-form="trplan" data-id="${t.id}"><input type="text" id="pl-text" placeholder="e.g. Flight BA123 · ref XK7Q2P" autocomplete="off">
-      <div class="addrow"><select id="pl-day" aria-label="Day"><option value="">Any day</option>${days.map(k=>`<option value="${k}">${fmtDay(k,{weekday:"short",day:"numeric",month:"short"})}</option>`).join("")}</select><input type="time" id="pl-time" aria-label="Time" style="max-width:110px"><select id="pl-kind" aria-label="Kind"><option value="place">Place</option><option value="booking">Booking</option><option value="note">Note</option></select><button class="btn">Add</button></div></form>`)}
+  ${sec("plan","Plan",(t.plan||[]).length?`<span class="mono muted">${(t.plan||[]).length}</span>`:"",tripPlanHtml(t,days))}
   ${sec("budget","Budget",`<button type="button" class="switch" role="switch" aria-checked="${!!B.on}" aria-label="Track a budget" data-act="trbudget" data-id="${t.id}"><span></span></button>`,B.on?`
     <div class="addrow"><label class="kfl"><span>Budget (£)</span><input type="number" step="any" data-act="trbudgettotal" data-id="${t.id}" id="trb-total" value="${esc(B.total??"")}"></label><div class="stat"><span class="eyebrow">Spent</span><span class="v">${money(spent)}</span></div>${+B.total?`<div class="stat"><span class="eyebrow">Left</span><span class="v">${money(+B.total-spent)}</span></div>`:""}</div>
     ${(B.expenses||[]).length?`<ul class="list">${B.expenses.map(x=>`<li>${inl("trexp",x.id,t.id,x.text)}<span class="mono">${money(+x.amount||0)}</span><button type="button" class="x" data-act="trexpdel" data-trip="${t.id}" data-id="${x.id}" aria-label="Remove">×</button></li>`).join("")}</ul>`:""}
@@ -4210,6 +4256,14 @@ document.addEventListener("click",e=>{
   if(a==="trcopy"){const from=trFind(b.dataset.from);if(!from)return;editTrip(id,t=>{const have=new Set((t.pack||[]).map(x=>x.text.toLowerCase()));t.pack=[...(t.pack||[]),...(from.pack||[]).filter(x=>!have.has(x.text.toLowerCase())).map(x=>({id:uid(),text:x.text,done:false}))]})}
   if(a==="trunpack")editTrip(id,t=>{(t.pack||[]).forEach(x=>x.done=false)});
   if(a==="trpackdel"){const tid=b.dataset.trip;editTrip(tid,t=>{t.pack=(t.pack||[]).filter(x=>x.id!==id)})}
+  if(a==="trpledit"){S.trPlEdit=b.dataset.id||null;render(true);return}
+  if(a==="trpaste"){S.trPaste=S.trPaste===id?null:id;render(true);if(S.trPaste)setTimeout(()=>{const t=document.getElementById("trpaste");if(t)t.focus()},0);return}
+  if(a==="trdraft"){const t=trItems().find(x=>x.id===id);if(!t)return;const w=document.getElementById("trdraft-wish");if(w)S.trDraftWish=w.value;
+    const days=t.start&&t.end&&nights(t)<=60?[...Array(nights(t)+1)].map((_,i)=>addDays(t.start,i)):[];planDraft(t,days);return}
+  if(a==="trdraftrow"){const r=S.trDraft&&S.trDraft.rows[+b.dataset.i];if(r){r.on=b.checked;render(true)}return}
+  if(a==="trdraftcancel"){S.trDraft=null;render(true);return}
+  if(a==="trdraftadd"){const D=S.trDraft;if(!D)return;const items=D.rows.filter(r=>r.on).map(r=>({id:uid(),day:r.day,time:r.time,text:r.text,kind:r.kind}));S.trDraft=null;
+    if(items.length)editTrip(id,x=>{x.plan=[...(x.plan||[]),...items]});toast(items.length?`Added ${items.length} to the plan`:"Nothing added");return}
   if(a==="trplandel"){const tid=b.dataset.trip;editTrip(tid,t=>{t.plan=(t.plan||[]).filter(x=>x.id!==id)})}
   if(a==="trexpdel"){const tid=b.dataset.trip;editTrip(tid,t=>{t.budget.expenses=(t.budget.expenses||[]).filter(x=>x.id!==id)})}
   if(a==="trstatus"){const k=b.dataset.k;editTrip(id,t=>{t.status=k;if(k!=="past")delete t.memory});if(k==="upcoming")trSyncTasks(id)}
@@ -4462,6 +4516,9 @@ document.addEventListener("change",e=>{
     if(b.checked)pushUndo({kind:"rtdone",rid:id,label:"Ticked a routine"});
     if(b.checked){const r=rtList().find(x=>x.id===id);const st=r?rtStreak(r):0;toast(st>1?`✓ ${r.title} · ${st} in a row`:"✓ Done for today")}}
   if(b.dataset.act==="rtfield"){const val=b.value.trim();const r=rtList().find(x=>x.id===id);if(!r)return;if(!val){b.value=r.title;toast("A routine needs a name");return}if(val!==r.title)editSettings(st=>{const x=st.routines.find(y=>y.id===id);if(x)x.title=val},{silent:true})}
+  if(["trplday","trpltime","trplkind"].includes(b.dataset.act)){const f={trplday:"day",trpltime:"time",trplkind:"kind"}[b.dataset.act];const tid=b.dataset.trip,iid=b.dataset.id;
+    editTrip(tid,x=>{const it=(x.plan||[]).find(y=>y.id===iid);if(it)it[f]=b.value});return}
+  if(b.dataset.act==="trdraftwish"){S.trDraftWish=b.value;return}
   if(b.dataset.act==="hwday"){const ws=b.dataset.w,i=+b.dataset.i,t=b.value;if(!SESS[t])return;editSettings(st=>{const hw=st.hw={...(st.hw||{})};hw.plans={...(hw.plans||{})};const pl=planFor(ws);pl[i]=t;hw.plans[ws]=pl;if(hw.emph&&hw.emph[ws]){hw.emph={...hw.emph};delete hw.emph[ws]}})}
   if(b.dataset.act==="rtauto")editSettings(st=>{const x=st.routines.find(y=>y.id===id);if(x)x.auto=b.value||""});
   if(b.dataset.act==="todo")editSettings(s=>{const t=s.todos.find(t=>t.id===id);if(t)t.done=b.checked});
@@ -4651,6 +4708,12 @@ document.addEventListener("submit",e=>{
   if(f==="tradd"){const t=v("tradd");if(!t)return;clear("tradd");const id=uid();editDoc("trips",d=>{d.items=[...(d.items||[]),{id,title:t,status:"idea",place:"",emoji:S.trKind==="visit"?"🏡":"🧳",...(S.trKind==="visit"?{kind:"visit"}:{}),todos:[],pack:[],plan:[],added:today()}]});S.tripOpen=id;render(true);return}
   if(f==="trtodo"){const tid=form.dataset.id,t=v("trt-new"),n=Math.max(0,parseInt(v("trt-days"))||0);if(!t)return;clear("trt-new");editTrip(tid,x=>{x.todos=[...(x.todos||[]),{id:uid(),title:t,daysBefore:n,done:false}]});trSyncTasks(tid);return}
   if(f==="trpack"){const tid=form.dataset.id,t=v("pk-new");if(!t)return;clear("pk-new");editTrip(tid,x=>{x.pack=[...(x.pack||[]),{id:uid(),text:t,done:false}]});setTimeout(()=>{const el=document.getElementById("pk-new");if(el)el.focus()},0);return}
+  if(f==="trplanday"){const tid=form.dataset.id,day=form.dataset.day||"";const inp=form.querySelector("input");const raw=inp?inp.value:"";if(!raw.trim())return;
+    const items=raw.split(";").map(plItem).filter(Boolean).map(x=>({id:uid(),...x,day}));inp.value="";const fid=inp.id;
+    editTrip(tid,x=>{x.plan=[...(x.plan||[]),...items]});if(items.length>1)toast(`Added ${items.length}`);setTimeout(()=>{const i=document.getElementById(fid);if(i)i.focus()},0);return}
+  if(f==="trplanpaste"){const tid=form.dataset.id,t=trItems().find(x=>x.id===tid);if(!t)return;const days=t.start&&t.end&&nights(t)<=60?[...Array(nights(t)+1)].map((_,i)=>addDays(t.start,i)):[];
+    const items=planParse(v("trpaste"),days).map(x=>({id:uid(),...x}));if(!items.length){toast("Nothing to add");return}
+    editTrip(tid,x=>{x.plan=[...(x.plan||[]),...items]});S.trPaste=null;const nd=new Set(items.map(x=>x.day).filter(Boolean)).size;toast(`Added ${items.length} to the plan${nd?` across ${nd} day${nd>1?"s":""}`:""}`);return}
   if(f==="trplan"){const tid=form.dataset.id,t=v("pl-text");if(!t)return;const it={id:uid(),text:t,day:v("pl-day"),time:v("pl-time"),kind:v("pl-kind")||"place"};clear("pl-text");editTrip(tid,x=>{x.plan=[...(x.plan||[]),it]});return}
   if(f==="trexp"){const tid=form.dataset.id,t=v("tre-text"),amt=parseFloat(v("tre-amt"));if(!t||!(amt>=0))return;clear("tre-text");clear("tre-amt");editTrip(tid,x=>{x.budget={...(x.budget||{on:true}),expenses:[...((x.budget||{}).expenses||[]),{id:uid(),text:t,amount:Math.round(amt*100)/100}]}});return}
   if(f==="trmemory"){const tid=form.dataset.id,mem=v("tr-memory");const t=trFind(tid);if(!t)return;editTrip(tid,x=>{x.memory=mem||"✓";x.status="past"});
